@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "5653775462",
+    "project_id": "helmef-b84a6",
+    "storage_bucket": "helmef-b84a6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:5653775462:android:6b33fb1f3a1dc202ad99a7",
+        "android_client_info": {
+          "package_name": "com.community.helmef"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "5653775462-mhvd4atrlbomcu7q2qps6ltmlkqf5rtc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.community.helmef",
+            "certificate_hash": "65c49e4e0cc5d282cb2f113379390dc0fd66ba3f"
+          }
+        },
+        {
+          "client_id": "5653775462-ob6167s8qnjdpvdogrojkh5fg9lh1g70.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAjjCjoLLZqAtwMFVGDq7gfGDavNWd-aX8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "5653775462-ob6167s8qnjdpvdogrojkh5fg9lh1g70.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
