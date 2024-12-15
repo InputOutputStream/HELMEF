@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/list"
+    android:orientation="vertical"
+    android:clipToPadding="false"
+    tools:context=".ui.logout.LogoutDialogFragment">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="250dp">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/background_acc" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:alpha=".8"
+            android:background="#000" />
+
+        <TextView
+            android:id="@+id/text_title_logout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:text="Voulez vous vraiment nous quittez ?"
+            android:textAllCaps="true"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/text_title_logout"
+            android:layout_centerInParent="true"
+            android:paddingLeft="16dp"
+            android:paddingRight="14dp"
+            android:text="Vous êtes sur le point de vous déconnecter !"
+            android:textColor="@color/white" />
+
+    </RelativeLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/cancelLogoutButton"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="Non revenir sur la carte"
+        android:textAllCaps="false"
+        android:layout_marginTop="16dp"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        style="@style/Widget.MaterialComponents.Button"
+        />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/logOut"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="Oui me déconnecter"
+        android:textAllCaps="false"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
+        android:textColor="#F00"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        />
+
+</LinearLayout>

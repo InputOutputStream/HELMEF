@@ -11,11 +11,20 @@ import com.google.android.material.textfield.TextInputLayout
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
+import com.google.firebase.auth.GoogleAuthProvider
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount
+import com.google.android.gms.auth.api.signin.GoogleSignInClient
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions
+import com.google.android.gms.common.api.ApiException
+import com.google.android.gms.tasks.Task
 
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var auth: FirebaseAuth
     private lateinit var firestore: FirebaseFirestore
+    private lateinit var googleSignInClient: GoogleSignInClient
+    private val RC_SIGN_IN = 100
 
     // UI Components
     private lateinit var emailInput: TextInputEditText
@@ -34,7 +43,6 @@ class LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
-        // Firebase initialization
         auth = FirebaseAuth.getInstance()
         firestore = FirebaseFirestore.getInstance()
 
@@ -52,46 +60,78 @@ class LoginActivity : AppCompatActivity() {
         countryDropdown = findViewById(R.id.autoCompleteTextViewCountry)
 
         setupCountryDropdown()
-        setupUI()
+        setupGoogleSignIn()
+        setupEmailLogin()
     }
 
-    private fun setupUI() {
-        connectButton.setOnClickListener {
-            handleEmailLogin()
-        }
+    private fun setupGoogleSignIn() {
+        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+            .requestIdToken(getString(R.string.default_web_client_id))
+            .requestEmail()
+            .build()
+
+        googleSignInClient = GoogleSignIn.getClient(this, gso)
 
         googleSignInButton.setOnClickListener {
-            Toast.makeText(this, "Connexion Google non implémentée", Toast.LENGTH_SHORT).show()
+            val signInIntent = googleSignInClient.signInIntent
+            startActivityForResult(signInIntent, RC_SIGN_IN)
         }
     }
 
-    private fun handleEmailLogin() {
-        val email = emailInput.text.toString().trim()
-        if (!isValidEmail(email)) {
-            emailInput.error = "Veuillez entrer une adresse email valide."
-            return
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == RC_SIGN_IN) {
+            val task: Task<GoogleSignInAccount> = GoogleSignIn.getSignedInAccountFromIntent(data)
+            try {
+                val account = task.getResult(ApiException::class.java)
+                firebaseAuthWithGoogle(account)
+            } catch (e: ApiException) {
+                showToast("Erreur lors de la connexion Google : ${e.localizedMessage}")
+            }
         }
+    }
 
-        progressBar.visibility = View.VISIBLE
+    private fun firebaseAuthWithGoogle(account: GoogleSignInAccount?) {
+        val credential = GoogleAuthProvider.getCredential(account?.idToken, null)
+        auth.signInWithCredential(credential).addOnCompleteListener { task ->
+            if (task.isSuccessful) {
+                val currentUser = auth.currentUser
+                val email = currentUser?.email ?: return@addOnCompleteListener
+                handleFirestoreUser(email, "google", account?.displayName ?: "Utilisateur")
+            } else {
+                showToast("Erreur d'authentification Firebase avec Google")
+            }
+        }
+    }
 
-        firestore.collection("users").document(email).get()
-            .addOnSuccessListener { document ->
-                progressBar.visibility = View.GONE
-                if (document.exists()) {
-                    handleExistingUser(document.getString("SignUpMethod") ?: "", email)
-                } else {
-                    handleNewUser(email)
+    private fun setupEmailLogin() {
+        connectButton.setOnClickListener {
+            val email = emailInput.text.toString().trim()
+            if (!isValidEmail(email)) {
+                emailInputLayout.error = "Adresse email invalide"
+                return@setOnClickListener
+            }
+
+            progressBar.visibility = View.VISIBLE
+            firestore.collection("users").document(email).get()
+                .addOnSuccessListener { document ->
+                    progressBar.visibility = View.GONE
+                    if (document.exists()) {
+                        handleExistingUser(email, document.getString("SignUpMethod") ?: "email")
+                    } else {
+                        handleNewUser(email)
+                    }
                 }
-            }
-            .addOnFailureListener {
-                progressBar.visibility = View.GONE
-                Toast.makeText(this, "Erreur lors de la connexion à la base de données.", Toast.LENGTH_SHORT).show()
-            }
+                .addOnFailureListener {
+                    progressBar.visibility = View.GONE
+                    showToast("Erreur lors de l'accès à la base de données")
+                }
+        }
     }
 
-    private fun handleExistingUser(signUpMethod: String, email: String) {
+    private fun handleExistingUser(email: String, signUpMethod: String) {
         if (signUpMethod == "google") {
-            Toast.makeText(this, "Veuillez vous connecter via Google.", Toast.LENGTH_SHORT).show()
+            showToast("Veuillez vous connecter via Google")
         } else {
             showPasswordInput()
             connectButton.setOnClickListener {
@@ -99,14 +139,13 @@ class LoginActivity : AppCompatActivity() {
                 if (password.isNotEmpty()) {
                     loginUser(email, password)
                 } else {
-                    passwordInput.error = "Veuillez entrer votre mot de passe"
+                    passwordInputLayout.error = "Veuillez entrer votre mot de passe"
                 }
             }
         }
     }
 
     private fun handleNewUser(email: String) {
-        // Hide email input, show password and country fields
         emailInputLayout.visibility = View.GONE
         googleSignInButton.visibility = View.GONE
         layoutVisibilityComposable.visibility = View.VISIBLE
@@ -116,11 +155,15 @@ class LoginActivity : AppCompatActivity() {
             val password = passwordInput.text.toString().trim()
             val country = countryDropdown.text.toString().trim()
 
+            if (password.isEmpty()) {
+                passwordInputLayout.error = "Mot de passe requis"
+            }
+            if (country.isEmpty()) {
+                showToast("Pays requis")
+            }
+
             if (password.isNotEmpty() && country.isNotEmpty()) {
                 registerUser(email, password, country)
-            } else {
-                if (password.isEmpty()) passwordInput.error = "Veuillez entrer un mot de passe."
-                if (country.isEmpty()) Toast.makeText(this, "Veuillez entrer votre pays.", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -131,10 +174,9 @@ class LoginActivity : AppCompatActivity() {
             .addOnCompleteListener { task ->
                 progressBar.visibility = View.GONE
                 if (task.isSuccessful) {
-                    Toast.makeText(this, "Connexion réussie", Toast.LENGTH_SHORT).show()
                     navigateToMainActivity()
                 } else {
-                    Toast.makeText(this, "Échec de la connexion. Vérifiez vos identifiants.", Toast.LENGTH_SHORT).show()
+                    showToast("Identifiants incorrects")
                 }
             }
     }
@@ -145,30 +187,39 @@ class LoginActivity : AppCompatActivity() {
             .addOnCompleteListener { task ->
                 progressBar.visibility = View.GONE
                 if (task.isSuccessful) {
-                    val user = mapOf(
-                        "email" to email,
-                        "country" to country,
-                        "SignUpMethod" to "email"
-                    )
-                    firestore.collection("users").document(email).set(user, SetOptions.merge())
-                        .addOnSuccessListener {
-                            Toast.makeText(this, "Compte créé avec succès.", Toast.LENGTH_SHORT).show()
-                            navigateToMainActivity()
-                        }
-                        .addOnFailureListener {
-                            Toast.makeText(this, "Erreur lors de l'enregistrement des données.", Toast.LENGTH_SHORT).show()
-                        }
+                    handleFirestoreUser(email, "email", country = country)
                 } else {
-                    Toast.makeText(this, "Erreur lors de la création du compte.", Toast.LENGTH_SHORT).show()
+                    showToast("Erreur lors de la création du compte")
                 }
             }
     }
 
+    private fun handleFirestoreUser(email: String, method: String, displayName: String = "", country: String = "") {
+        val user = mapOf(
+            "email" to email,
+            "SignUpMethod" to method,
+            "displayName" to displayName,
+            "country" to country
+        )
+
+        firestore.collection("users").document(email).set(user, SetOptions.merge())
+            .addOnSuccessListener {
+                navigateToMainActivity()
+            }
+            .addOnFailureListener {
+                showToast("Erreur lors de l'enregistrement des données utilisateur")
+            }
+    }
+
+    private fun navigateToMainActivity() {
+        setLoginState(true)
+        startActivity(Intent(this, MainActivity::class.java))
+        finish()
+    }
+
     private fun setupCountryDropdown() {
         val adapter = ArrayAdapter.createFromResource(
-            this,
-            R.array.country_array,
-            android.R.layout.simple_dropdown_item_1line
+            this, R.array.country_array, android.R.layout.simple_dropdown_item_1line
         )
         countryDropdown.setAdapter(adapter)
     }
@@ -179,10 +230,17 @@ class LoginActivity : AppCompatActivity() {
         ouVisibility.visibility = View.GONE
     }
 
-    private fun navigateToMainActivity() {
-        startActivity(Intent(this, MainActivity::class.java))
-        finish()
+    private fun setLoginState(isLoggedIn: Boolean) {
+        val sharedPreferences = getSharedPreferences("UserPreferences", MODE_PRIVATE)
+        with(sharedPreferences.edit()) {
+            putBoolean("isLoggedIn", isLoggedIn)
+            apply()
+        }
     }
 
     private fun isValidEmail(email: String) = Patterns.EMAIL_ADDRESS.matcher(email).matches()
+
+    private fun showToast(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    }
 }

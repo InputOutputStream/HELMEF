@@ -68,4 +68,7 @@ dependencies {
     implementation (libs.glide)
     annotationProcessor (libs.compiler)
 
+    implementation (libs.google.firebase.auth)
+    implementation (libs.play.services.auth)
+
 }
