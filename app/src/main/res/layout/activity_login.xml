@@ -13,7 +13,7 @@
         android:id="@+id/toplayout"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="5">
+        android:layout_weight="4">
 
         <ImageView
             android:id="@+id/id_img_header_login"
@@ -76,12 +76,12 @@
             android:paddingTop="24dp"
             android:paddingBottom="32dp">
 
-            <TextView
+            <ImageView
                 android:id="@+id/croixRetour"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="X"
+                android:src="@drawable/baseline_close_24"
                 android:textAppearance="@style/TextAppearance.AppCompat.SearchResult.Title" />
 
             <TextView
@@ -131,7 +131,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:ems="10"
-                android:hint="Entrez votre mot de passe"
+                android:hint="Mot de passe"
                 android:inputType="textPassword" />
 
         </com.google.android.material.textfield.TextInputLayout>
@@ -191,7 +191,7 @@
             style="@style/Widget.Material3.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="32dp"
             android:text="Connexion"
             android:textSize="16sp"
             android:textStyle="bold" />
