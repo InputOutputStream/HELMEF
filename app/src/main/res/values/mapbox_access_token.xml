@@ -2,3 +2,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="mapbox_access_token" translatable="false" tools:ignore="UnusedResources">pk.eyJ1IjoiYWxjeW9uZWUiLCJhIjoiY200bzh5bXF6MGQ0eTJrcjJ6anVlZ3I3cSJ9.DO5i9eAsvAkBotg4KTbJjw</string>
 </resources>
+
