@@ -1,7 +1,9 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
-    alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin)
+
+    // Add the Google services Gradle plugin
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -50,8 +52,28 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
-    implementation(libs.play.services.maps)
+    implementation(libs.firebase.auth.ktx)
+    implementation("org.postgresql:postgresql:42.7.4")
+    implementation("com.mapbox.maps:android:11.8.1")
+    testImplementation(kotlin("test"))
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+
+    // Import the Firebase BoM
+    implementation(platform(libs.firebase.bom))
+
+    // When using the BoM, don't specify versions in Firebase dependencies
+    implementation(libs.firebase.analytics)
+
+    implementation (libs.firebase.auth)
+    implementation (libs.firebase.firestore)
+
+    implementation (libs.glide)
+    annotationProcessor (libs.compiler)
+
+    implementation (libs.google.firebase.auth)
+    implementation (libs.play.services.auth)
+
 }

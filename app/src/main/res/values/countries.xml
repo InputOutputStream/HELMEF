@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="country_array">
+        <item>Afghanistan</item>
+        <item>Afrique du Sud</item>
+        <item>Albanie</item>
+        <item>Algérie</item>
+        <item>Allemagne</item>
+        <item>Andorre</item>
+        <item>Angola</item>
+        <item>Arabie Saoudite</item>
+        <item>Argentine</item>
+        <item>Australie</item>
+        <item>Autriche</item>
+        <item>Bangladesh</item>
+        <item>Belgique</item>
+        <item>Bénin</item>
+        <item>Bolivie</item>
+        <item>Botswana</item>
+        <item>Brésil</item>
+        <item>Bulgarie</item>
+        <item>Burkina Faso</item>
+        <item>Burundi</item>
+        <item>Cabo Verde</item>
+        <item>Cameroun</item>
+        <item>Canada</item>
+        <item>Centrafrique</item>
+        <item>Chad</item>
+        <item>Chili</item>
+        <item>Chine</item>
+        <item>Colombie</item>
+        <item>Comores</item>
+        <item>Corée du Sud</item>
+        <item>Côte d\'Ivoire</item>
+        <item>Croatie</item>
+        <item>Cuba</item>
+        <item>Danemark</item>
+        <item>Djibouti</item>
+        <item>Dominican Republic</item>
+        <item>Égypte</item>
+        <item>Émirats Arabes Unis</item>
+        <item>Équateur</item>
+        <item>Érythrée</item>
+        <item>Espagne</item>
+        <item>Estonie</item>
+        <item>Eswatini</item>
+        <item>Éthiopie</item>
+        <item>États-Unis</item>
+        <item>Finlande</item>
+        <item>France</item>
+        <item>Gabon</item>
+        <item>Gambie</item>
+        <item>Ghana</item>
+        <item>Grèce</item>
+        <item>Guatemala</item>
+        <item>Guinée</item>
+        <item>Guinée-Bissau</item>
+        <item>Honduras</item>
+        <item>Hongrie</item>
+        <item>Inde</item>
+        <item>Indonésie</item>
+        <item>Irak</item>
+        <item>Iran</item>
+        <item>Irlande</item>
+        <item>Islande</item>
+        <item>Israël</item>
+        <item>Italie</item>
+        <item>Japon</item>
+        <item>Jordanie</item>
+        <item>Kenya</item>
+        <item>Koweït</item>
+        <item>Lesotho</item>
+        <item>Libéria</item>
+        <item>Libye</item>
+        <item>Lituanie</item>
+        <item>Luxembourg</item>
+        <item>Madagascar</item>
+        <item>Malawi</item>
+        <item>Malaisie</item>
+        <item>Mali</item>
+        <item>Maurice</item>
+        <item>Mauritanie</item>
+        <item>Mexique</item>
+        <item>Mozambique</item>
+        <item>Namibie</item>
+        <item>Népal</item>
+        <item>Netherlands</item>
+        <item>Nouvelle-Zélande</item>
+        <item>Niger</item>
+        <item>Nigeria</item>
+        <item>Norvège</item>
+        <item>Pakistan</item>
+        <item>Panama</item>
+        <item>Paraguay</item>
+        <item>Pérou</item>
+        <item>Philippines</item>
+        <item>Pologne</item>
+        <item>Portugal</item>
+        <item>Qatar</item>
+        <item>République Tchèque</item>
+        <item>Roumanie</item>
+        <item>Royaume-Uni</item>
+        <item>Russie</item>
+        <item>Rwanda</item>
+        <item>Sao Tomé et Principe</item>
+        <item>Senegal</item>
+        <item>Serbie</item>
+        <item>Seychelles</item>
+        <item>Sierra Leone</item>
+        <item>Singapour</item>
+        <item>Slovaquie</item>
+        <item>Slovénie</item>
+        <item>Somalie</item>
+        <item>Soudan</item>
+        <item>Sri Lanka</item>
+        <item>Suisse</item>
+        <item>Syrie</item>
+        <item>Tanzanie</item>
+        <item>Tchad</item>
+        <item>Thaïlande</item>
+        <item>Togo</item>
+        <item>Tunisie</item>
+        <item>Turquie</item>
+        <item>Ukraine</item>
+        <item>Uruguay</item>
+        <item>Venezuela</item>
+        <item>Vietnam</item>
+        <item>Zambie</item>
+        <item>Zimbabwe</item>
+
+    </string-array>
+</resources>

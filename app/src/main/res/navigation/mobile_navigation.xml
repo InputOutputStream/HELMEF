@@ -22,4 +22,13 @@
         android:name="com.community.helmef.ui.slideshow.SlideshowFragment"
         android:label="@string/menu_slideshow"
         tools:layout="@layout/fragment_slideshow" />
+
+    <dialog
+        android:id="@+id/logout_fragment_dialog"
+        android:name="com.community.helmef.ui.logout.LogoutDialogFragment"
+        android:label="Se déconnecter"
+        tools:layout="@layout/fragment_logout"
+        android:orderInCategory="100"
+        app:showAsAction="ifRoom"/>
+
 </navigation>
