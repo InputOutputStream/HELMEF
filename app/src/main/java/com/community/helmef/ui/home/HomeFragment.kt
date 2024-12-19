@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.community.helmef.IAActivity
+import com.community.helmef.MapsActivity
 import com.community.helmef.databinding.FragmentHomeBinding
 
 class HomeFragment : Fragment() {
@@ -39,6 +40,11 @@ class HomeFragment : Fragment() {
         //supprimer le texte de recherche lorsqu'on clique sur la croix
         binding.boutonDeleteSearch.setOnClickListener {
             binding.searchBarHome.text.clear()
+        }
+
+        binding.idMaps.setOnClickListener{
+            val intent = Intent(requireContext(), MapsActivity::class.java)
+            startActivity(intent)
         }
 
         return root
