@@ -54,8 +54,22 @@ dependencies {
     implementation(libs.androidx.navigation.ui.ktx)
     implementation(libs.firebase.auth.ktx)
     implementation("org.postgresql:postgresql:42.7.4")
-    implementation("com.mapbox.maps:android:11.8.1")
+    //implementation("com.mapbox.maps:android:11.8.1")
+
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+
+    implementation("io.ktor:ktor-server-core:2.3.4")
+    implementation("io.ktor:ktor-server-netty:2.3.4")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.4")
+    implementation("org.jetbrains.exposed:exposed-core:0.41.1")
+    implementation("org.jetbrains.exposed:exposed-dao:0.41.1")
+    implementation("org.jetbrains.exposed:exposed-jdbc:0.41.1")
+    implementation("org.postgresql:postgresql:42.6.0")
+    implementation("ch.qos.logback:logback-classic:1.4.11")
+
     testImplementation(kotlin("test"))
+
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

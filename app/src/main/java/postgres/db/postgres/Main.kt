@@ -1,6 +1,10 @@
 package postgres.db.postgres
-
+import kotlin.math.*
 import java.sql.DriverManager
+import java.util.PriorityQueue
+
+
+
 
 object Main {
     @JvmStatic
@@ -22,16 +26,19 @@ object Main {
 
         }
 
-        val dict = get_store()
+        /*val dict = get_store()
         //println(dict)
         for (key in dict.keys) {
             println("$key give "+ dict[key])
-        }
+        }*/
+
+        println(haversine(1.1, 1.3, 2.7, 2.8))
+        GetNodeList(11.4998273, 3.8589519)
     }
 
 
-    fun get_store() : MutableMap<String, String> {
-        val dict = mutableMapOf<String, String>()
+    fun get_store() : MutableMap<String, List<Double>> {
+        val dict = mutableMapOf<String, List<Double>>()
         val Connection  = DriverManager.getConnection("jdbc:postgresql://localhost:5432/helpmef", "helpmef", "helpmefmdp")
         Connection.createStatement().use { stm ->
             val query = "select *from boutique"
@@ -39,11 +46,59 @@ object Main {
                 while(r.next()) {
                     val latitude = r.getString("latitude")
                     val longitude =r.getString("longitude")
-                    dict[r.getString("nom")] = "$latitude&&$longitude"
+                    val sep = "-"
+                    val carac = "$latitude-$longitude"
+                    dict[r.getString("nom")] = carac.split(sep)
+                        .mapNotNull {
+                            it.toDoubleOrNull() // Convertit en Double ou retourne null si échec
+                        }
+                    //println(dict[r.getString("nom")])
                 }
             }
         }
 
         return dict
     }
+
+    fun haversine(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
+        val R = 6371.0 // Rayon de la Terre en kilomètres
+
+        // Convertir les degrés en radians
+        val lat1Rad = Math.toRadians(lat1)
+        val lon1Rad = Math.toRadians(lon1)
+        val lat2Rad = Math.toRadians(lat2)
+        val lon2Rad = Math.toRadians(lon2)
+
+        // Calculer les différences
+        val dlat = lat2Rad - lat1Rad
+        val dlon = lon2Rad - lon1Rad
+
+        // Appliquer la formule de Haversine
+        val a = sin(dlat / 2).pow(2) + cos(lat1Rad) * cos(lat2Rad) * sin(dlon / 2).pow(2)
+        val c = 2 * atan2(sqrt(a), sqrt(1 - a))
+
+        // Calculer la distance
+        return R * c
+    }
+
+
+    fun GetNodeList(CurrentLongitude : Double, CurrentLatitude: Double): MutableList<Noeud> {
+        val dict = get_store() //récupération de toutes les boutiques
+        val R = 6371.0 // Rayon de la Terre en kilomètres
+        val Liste: MutableList<Noeud> = mutableListOf()
+        for(key in dict.keys){
+            val lat = dict[key]!![0]
+            val lon = dict[key]!![1]
+            val distance = haversine(CurrentLatitude, CurrentLongitude, lat, lon)
+            val noeud = Noeud(lat, lon, key)
+            Liste.add(noeud)
+            println("$distance et $R on a $lat et $lon")
+        }
+
+
+        return Liste
+
+    }
 }
+
+
