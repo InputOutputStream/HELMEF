@@ -73,8 +73,4 @@ dependencies {
     implementation (libs.google.firebase.auth)
     implementation (libs.play.services.auth)
 
-    implementation(libs.android)
-    // If you're using compose also add the compose extension
-    implementation(libs.maps.compose)
-
 }
