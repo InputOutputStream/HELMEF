@@ -1,6 +1,8 @@
 package postgres.db.postgres
+import java.sql.Connection // Pour la connexion à la base de données
 import kotlin.math.*
 import java.sql.DriverManager
+import com.community.helmef.model.Boutique
 import java.util.PriorityQueue
 
 
@@ -8,6 +10,9 @@ import java.util.PriorityQueue
 
 object Main {
     @JvmStatic
+
+    val Connexion  = DriverManager.getConnection("jdbc:postgresql://localhost:5432/helpmef", "helpmef", "helpmefmdp")
+
 
     fun main(args: Array<String>) {
         val Connection  = DriverManager.getConnection("jdbc:postgresql://localhost:5432/helpmef", "helpmef", "helpmefmdp")
@@ -34,6 +39,15 @@ object Main {
 
         println(haversine(1.1, 1.3, 2.7, 2.8))
         GetNodeList(11.4998273, 3.8589519)
+    }
+
+    fun getConnection() : Connection {
+        val URL = "jdbc:postgresql://localhost:5432/helpmef"
+        val USER = "helpmef"
+        val PASSWORD = "helpmefmdp"
+
+        return DriverManager.getConnection(URL, USER, PASSWORD)
+
     }
 
 
