@@ -12,8 +12,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.community.helmef.BoutiqueAdapter
 import com.community.helmef.IAActivity
 import com.community.helmef.databinding.FragmentHomeBinding
-
-data class Boutique(
+import com.community.helmef.service.BoutiqueService
+data class Boutiques(
     val nom: String,
     val categorie: String,
     val articles: String
@@ -24,46 +24,47 @@ class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
 
-    private val boutiqueList = listOf(
-        Boutique("Rosa Beauty", "Mode", "Robe, Sac, Chaussures"),
-        Boutique("Kamdem Computer", "Électronique", "Téléphone, Ordinateur, Casque"),
-        Boutique("Santa Lucia", "Alimentation", "Pain, Lait, Fromage"),
-        Boutique("Tagne All", "Bricolage", "Marteau, Clou, Scie, Ecrou, rondelle"),
-        Boutique("Sportify Pro", "Sport", "Ballon, Raquette, Vélos"),
-        Boutique("Déco Chic", "Décoration", "Vase, Tableau, Bougie"),
-        Boutique("Livre & Co", "Livres", "Roman, Manga, BD"),
-        Boutique("Kid's Paradise", "Jouets", "Puzzle, Poupée, Voiture"),
-        Boutique("Green Garden", "Jardinage", "Plante, Engrais, Pot"),
-        Boutique("MediCare", "Pharmacie", "Médicaments, Vitamines, Bandages"),
-        Boutique("Fashion Hub", "Mode", "T-shirts, Jeans, Vestes, Accessoires, Robes, Lunettes, Montres, Écharpes"),
-        Boutique("Tech World", "Électronique", "Smartphones, Tablettes, Écouteurs, Chargeurs, Batteries, Télévisions"),
-        Boutique("Fresh Market", "Alimentation", "Fruits, Légumes, Jus, Fromages, Charcuteries, Pain, Yaourts"),
-        Boutique("ProTools", "Bricolage", "Visseuse, Perceuse, Marteau, Niveau à bulle, Pince, Tournevis, Ruban adhésif"),
-        Boutique("Sportland", "Sport", "Haltères, Gants de boxe, Tapis de yoga, Balles de tennis, Vélos, Casques, Vêtements sportifs"),
-        Boutique("Artistic Touch", "Décoration", "Bougies, Lampes, Coussins, Plantes décoratives, Rideaux, Vases, Miroirs"),
-        Boutique("Book Nook", "Livres", "Roman, Science-fiction, Fantasy, Polars, Biographies, Livres de cuisine, Bandes dessinées, Poésie"),
-        Boutique("Kids' Corner", "Jouets", "Puzzles, Poupées, Figurines, Jeux de société, Voitures miniatures, Légos"),
-        Boutique("Nature & Care", "Jardinage", "Fleurs, Pots de fleurs, Terreau, Engrais, Arrosoirs, Ciseaux de jardinage, Gants de jardin"),
-        Boutique("PharmaPlus", "Pharmacie", "Aspirines, Crèmes, Pansements, Sirop pour la toux, Vitamines, Suppositoires, Gels désinfectants"),
-        Boutique("Urban Styles", "Mode", "Casquettes, Sneakers, Sweats, Shorts, Bijoux, Bonnets"),
-        Boutique("Pixel Tech", "Électronique", "PC Gaming, Écrans, Imprimantes, Souris, Claviers, SSD, Microphones"),
-        Boutique("Gourmet Express", "Alimentation", "Poissons, Riz, Sauces, Épices, Thé, Café, Biscuits"),
-        Boutique("MasterCraft", "Bricolage", "Scie électrique, Échelles, Outillage électrique, Ruban à mesurer, Clé à molette"),
-        Boutique("Adventure Gear", "Sport", "Chaussures de randonnée, Tentes, Sacs à dos, Lampes frontales, Vêtements thermiques, Bottes"),
-        Boutique("Elegant Wear", "Mode", "Jupes, Robes, Ceintures, Colliers, Gants, Vestes en cuir, Chaussures, Bagues"),
-        Boutique("Digital Hub", "Électronique", "Caméras, Claviers, Smartphones, Écouteurs, Power banks, Moniteurs, Drones"),
-        Boutique("Daily Fresh", "Alimentation", "Légumes, Fruits, Viande, Poissons, Fromages, Beurre, Pâtes, Céréales"),
-        Boutique("FixIt Pro", "Bricolage", "Colle, Vis, Marteaux, Perceuses, Outillage électrique, Gants, Rubans, Équerres"),
-        Boutique("ActiveLife", "Sport", "Vélos, Tapis de course, Haltères, Bandes élastiques, Ballons, Chaussures de sport"),
-        Boutique("Home Décor", "Décoration", "Rideaux, Lampes, Tapis, Meubles, Tableaux, Bougies, Horloges, Plantes artificielles"),
-        Boutique("Page Turners", "Livres", "Romans historiques, Thrillers, Essais, Manuels, Recueils de poésie, Encyclopédies, Magazines"),
-        Boutique("Play World", "Jouets", "Jeux de construction, Voitures téléguidées, Peluches, Jeux éducatifs, Trains miniatures, Figurines"),
-        Boutique("Green Touch", "Jardinage", "Arbres fruitiers, Rosiers, Semences, Sécateurs, Pots en terre cuite, Arrosoirs, Filets"),
-        Boutique("WellCare", "Pharmacie", "Sirop, Antiseptiques, Gels, Bandages, Crèmes, Thermomètres, Masques, Compresses")
+    private val boutiqueList = listOf(*BoutiqueService().chargeBdBoutique().toTypedArray())
+    /*listOf(
+        Boutiques("Kamdem Computer", "Électronique", "Téléphone, Ordinateur, Casque"),
+        Boutiques("Santa Lucia", "Alimentation", "Pain, Lait, Fromage"),
+        Boutiques("Rosa Beauty", "Mode", "Robe, Sac, Chaussures"),
+        Boutiques("Tagne All", "Bricolage", "Marteau, Clou, Scie, Ecrou, rondelle"),
+        Boutiques("Sportify Pro", "Sport", "Ballon, Raquette, Vélos"),
+        Boutiques("Déco Chic", "Décoration", "Vase, Tableau, Bougie"),
+        Boutiques("Livre & Co", "Livres", "Roman, Manga, BD"),
+        Boutiques("Kid's Paradise", "Jouets", "Puzzle, Poupée, Voiture"),
+        Boutiques("Green Garden", "Jardinage", "Plante, Engrais, Pot"),
+        Boutiques("MediCare", "Pharmacie", "Médicaments, Vitamines, Bandages"),
+        Boutiques("Fashion Hub", "Mode", "T-shirts, Jeans, Vestes, Accessoires, Robes, Lunettes, Montres, Écharpes"),
+        Boutiques("Tech World", "Électronique", "Smartphones, Tablettes, Écouteurs, Chargeurs, Batteries, Télévisions"),
+        Boutiques("Fresh Market", "Alimentation", "Fruits, Légumes, Jus, Fromages, Charcuteries, Pain, Yaourts"),
+        Boutiques("ProTools", "Bricolage", "Visseuse, Perceuse, Marteau, Niveau à bulle, Pince, Tournevis, Ruban adhésif"),
+        Boutiques("Sportland", "Sport", "Haltères, Gants de boxe, Tapis de yoga, Balles de tennis, Vélos, Casques, Vêtements sportifs"),
+        Boutiques("Artistic Touch", "Décoration", "Bougies, Lampes, Coussins, Plantes décoratives, Rideaux, Vases, Miroirs"),
+        Boutiques("Book Nook", "Livres", "Roman, Science-fiction, Fantasy, Polars, Biographies, Livres de cuisine, Bandes dessinées, Poésie"),
+        Boutiques("Kids' Corner", "Jouets", "Puzzles, Poupées, Figurines, Jeux de société, Voitures miniatures, Légos"),
+        Boutiques("Nature & Care", "Jardinage", "Fleurs, Pots de fleurs, Terreau, Engrais, Arrosoirs, Ciseaux de jardinage, Gants de jardin"),
+        Boutiques("PharmaPlus", "Pharmacie", "Aspirines, Crèmes, Pansements, Sirop pour la toux, Vitamines, Suppositoires, Gels désinfectants"),
+        Boutiques("Urban Styles", "Mode", "Casquettes, Sneakers, Sweats, Shorts, Bijoux, Bonnets"),
+        Boutiques("Pixel Tech", "Électronique", "PC Gaming, Écrans, Imprimantes, Souris, Claviers, SSD, Microphones"),
+        Boutiques("Gourmet Express", "Alimentation", "Poissons, Riz, Sauces, Épices, Thé, Café, Biscuits"),
+        Boutiques("MasterCraft", "Bricolage", "Scie électrique, Échelles, Outillage électrique, Ruban à mesurer, Clé à molette"),
+        Boutiques("Adventure Gear", "Sport", "Chaussures de randonnée, Tentes, Sacs à dos, Lampes frontales, Vêtements thermiques, Bottes"),
+        Boutiques("Elegant Wear", "Mode", "Jupes, Robes, Ceintures, Colliers, Gants, Vestes en cuir, Chaussures, Bagues"),
+        Boutiques("Digital Hub", "Électronique", "Caméras, Claviers, Smartphones, Écouteurs, Power banks, Moniteurs, Drones"),
+        Boutiques("Daily Fresh", "Alimentation", "Légumes, Fruits, Viande, Poissons, Fromages, Beurre, Pâtes, Céréales"),
+        Boutiques("FixIt Pro", "Bricolage", "Colle, Vis, Marteaux, Perceuses, Outillage électrique, Gants, Rubans, Équerres"),
+        Boutiques("ActiveLife", "Sport", "Vélos, Tapis de course, Haltères, Bandes élastiques, Ballons, Chaussures de sport"),
+        Boutiques("Home Décor", "Décoration", "Rideaux, Lampes, Tapis, Meubles, Tableaux, Bougies, Horloges, Plantes artificielles"),
+        Boutiques("Page Turners", "Livres", "Romans historiques, Thrillers, Essais, Manuels, Recueils de poésie, Encyclopédies, Magazines"),
+        Boutiques("Play World", "Jouets", "Jeux de construction, Voitures téléguidées, Peluches, Jeux éducatifs, Trains miniatures, Figurines"),
+        Boutiques("Green Touch", "Jardinage", "Arbres fruitiers, Rosiers, Semences, Sécateurs, Pots en terre cuite, Arrosoirs, Filets"),
+        Boutiques("WellCare", "Pharmacie", "Sirop, Antiseptiques, Gels, Bandages, Crèmes, Thermomètres, Masques, Compresses")
 
-    )
+    )*/
 
-    private val filteredList = mutableListOf<Boutique>()
+    private val filteredList = mutableListOf<Boutiques>()
     private lateinit var adapter: BoutiqueAdapter
 
     override fun onCreateView(

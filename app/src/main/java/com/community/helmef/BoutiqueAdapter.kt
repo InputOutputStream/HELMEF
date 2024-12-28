@@ -5,10 +5,10 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.community.helmef.R
-import com.community.helmef.ui.home.Boutique
+import com.community.helmef.ui.home.Boutiques
 
 class BoutiqueAdapter(
-    private val items: List<Boutique>,
+    private val items: List<Boutiques>,
     private val onArticleClick: (String) -> Unit // Callback pour renvoyer l'article sélectionné
 ) : RecyclerView.Adapter<BoutiqueAdapter.BoutiqueViewHolder>() {
 
