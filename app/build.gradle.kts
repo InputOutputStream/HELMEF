@@ -72,4 +72,7 @@ dependencies {
     implementation (libs.google.firebase.auth)
     implementation (libs.play.services.auth)
 
+    implementation ("com.opencsv:opencsv:5.7.1")
+
+
 }
