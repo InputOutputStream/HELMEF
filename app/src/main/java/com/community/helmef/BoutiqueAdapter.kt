@@ -26,14 +26,14 @@ class BoutiqueAdapter(
 
     override fun onBindViewHolder(holder: BoutiqueViewHolder, position: Int) {
         val boutique = items[position]
-        holder.nomBoutique.text = boutique.nom
+        holder.nomBoutique.text = boutique.nomBoutique
         holder.descriptionBoutique.text = boutique.categorie
         holder.exempleArticles.text = boutique.articles
 
         // Gestion du clic
         holder.itemView.setOnClickListener {
             // Renvoyer le premier article correspondant trouvé
-            val article = boutique.articles.split(",").find { it.trim().lowercase().contains(boutique.nom.lowercase()) }
+            val article = boutique.articles.split(",").find { it.trim().lowercase().contains(boutique.nomBoutique.lowercase()) }
             onArticleClick(article?.trim() ?: boutique.articles)
         }
     }
