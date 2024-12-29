@@ -13,6 +13,13 @@ import com.community.helmef.BoutiqueAdapter
 import com.community.helmef.IAActivity
 import com.community.helmef.databinding.FragmentHomeBinding
 import com.community.helmef.service.BoutiqueService
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+
+
 data class Boutiques(
     val nom: String,
     val categorie: String,
@@ -24,7 +31,9 @@ class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
 
-    private val boutiqueList = listOf(*BoutiqueService().chargeBdBoutique().toTypedArray())
+    //private val boutiqueList = listOf(*BoutiqueService().chargeBdBoutique().toTypedArray())
+
+    private val boutiqueList = mutableListOf<Boutiques>()
     /*listOf(
         Boutiques("Kamdem Computer", "Électronique", "Téléphone, Ordinateur, Casque"),
         Boutiques("Santa Lucia", "Alimentation", "Pain, Lait, Fromage"),
@@ -64,10 +73,11 @@ class HomeFragment : Fragment() {
 
     )*/
 
+    //private val boutiqueList = mutableListOf<Boutiques>()
     private val filteredList = mutableListOf<Boutiques>()
     private lateinit var adapter: BoutiqueAdapter
 
-    override fun onCreateView(
+   /*override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -128,6 +138,29 @@ class HomeFragment : Fragment() {
         return root
     }
 
+
+
+    private fun loadBoutiques() {
+        // Utiliser les coroutines pour exécuter l'appel à la base de données sur un thread IO
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val boutiques = BoutiqueService().chargeBdBoutique()
+
+                // Mettre à jour l'interface utilisateur sur le thread principal
+                withContext(Dispatchers.Main) {
+                    boutiqueList.clear()
+                    boutiqueList.addAll(boutiques)
+                    adapter.notifyDataSetChanged() // Notifie l'adaptateur pour mettre à jour le RecyclerView
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+                // Gérer les erreurs (par exemple, afficher un Toast à l'utilisateur)
+            }
+        }
+    }
+
+
+
     private fun setupRecyclerView() {
         adapter = BoutiqueAdapter(filteredList) { selectedArticle ->
             // Compléter la barre de recherche avec l'article sélectionné
@@ -147,4 +180,120 @@ class HomeFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
+
+    */
+
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentHomeBinding.inflate(inflater, container, false)
+        val root: View = binding.root
+
+        setupRecyclerView()
+        loadBoutiques() // Charger les boutiques depuis la base de données
+
+        // Lorsqu'on clique ou focus sur la barre de recherche
+        binding.searchBarHome.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus) {
+                binding.layoutPresentation.visibility = View.GONE
+                binding.recyclerViewSearchResults.visibility = View.VISIBLE
+            } else if (binding.searchBarHome.text.isEmpty()) {
+                // Restaure le layout de présentation si la barre est vide et perd le focus
+                showPresentationLayout()
+            }
+        }
+
+        // Gérer la suppression du texte via boutonDeleteSearch
+        binding.boutonDeleteSearch.setOnClickListener {
+            binding.searchBarHome.text.clear() // Supprime le texte
+            binding.searchBarHome.clearFocus() // Enlève le focus
+            showPresentationLayout()
+        }
+
+        // TextWatcher pour surveiller les changements dans la barre de recherche
+        binding.searchBarHome.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val query = s.toString().lowercase()
+                filteredList.clear()
+                if (query.isNotEmpty()) {
+                    filteredList.addAll(
+                        boutiqueList.filter { boutique ->
+                            boutique.articles.lowercase().contains(query)
+                        }
+                    )
+                    binding.layoutPresentation.visibility = View.GONE
+                    binding.recyclerViewSearchResults.visibility = View.VISIBLE
+                } else {
+                    // Si la recherche est vide, restaurer la présentation
+                    showPresentationLayout()
+                }
+                adapter.notifyDataSetChanged()
+            }
+
+            override fun afterTextChanged(s: Editable?) {}
+        })
+
+        // Navigation vers l'activité de l'IA
+        binding.sectionIA.setOnClickListener {
+            val intent = Intent(requireContext(), IAActivity::class.java)
+            startActivity(intent)
+        }
+
+        return root
+    }
+
+    /**
+     * Charger les boutiques depuis la base de données en utilisant des coroutines
+     */
+    private fun loadBoutiques() {
+        // Lancer une coroutine sur un thread IO
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val boutiques = BoutiqueService().chargeBdBoutique()
+
+                // Passer au thread principal pour mettre à jour l'interface utilisateur
+                withContext(Dispatchers.Main) {
+                    boutiqueList.clear()
+                    boutiqueList.addAll(boutiques)
+                    filteredList.clear()
+                    filteredList.addAll(boutiques)
+                    adapter.notifyDataSetChanged() // Notifie l'adaptateur pour mettre à jour RecyclerView
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+                // Gérer les erreurs ici (par exemple, afficher un Toast à l'utilisateur si nécessaire)
+            }
+        }
+    }
+
+    /**
+     * Configurer le RecyclerView et son adaptateur
+     */
+    private fun setupRecyclerView() {
+        adapter = BoutiqueAdapter(filteredList) { selectedArticle ->
+            // Compléter la barre de recherche avec l'article sélectionné
+            binding.searchBarHome.setText(selectedArticle)
+            binding.searchBarHome.setSelection(selectedArticle.length) // Met le curseur à la fin
+        }
+        binding.recyclerViewSearchResults.layoutManager = LinearLayoutManager(requireContext())
+        binding.recyclerViewSearchResults.adapter = adapter
+    }
+
+    /**
+     * Restaurer le layout de présentation par défaut
+     */
+    private fun showPresentationLayout() {
+        binding.layoutPresentation.visibility = View.VISIBLE
+        binding.recyclerViewSearchResults.visibility = View.GONE
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
 }
