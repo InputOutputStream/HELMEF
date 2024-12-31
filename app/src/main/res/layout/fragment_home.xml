@@ -65,16 +65,24 @@
     </LinearLayout>
 
     <!-- RecyclerView pour les résultats -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerViewSearchResults"
-        android:layout_marginTop="8dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
+    <androidx.cardview.widget.CardView
+        android:id="@+id/idCardviewrecyclerSearchResults"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/layout2"
-        tools:listitem="@layout/item_boutique"
-        android:visibility="visible" />
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="16dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:visibility="gone">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewSearchResults"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:listitem="@layout/item_boutique"
+            android:visibility="visible" />
+    </androidx.cardview.widget.CardView>
 
     <ScrollView
         android:layout_width="match_parent"

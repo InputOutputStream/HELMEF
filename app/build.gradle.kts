@@ -51,16 +51,13 @@ android {
 }
 
 dependencies {
-
+    //implementation("androidx.navigation:navigation-fragment-ktx:2.8.5")
+    //implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
-    implementation(libs.androidx.lifecycle.livedata.ktx)
-    implementation(libs.androidx.lifecycle.viewmodel.ktx)
-    implementation(libs.androidx.navigation.fragment.ktx)
-    implementation(libs.androidx.navigation.ui.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -80,14 +77,21 @@ dependencies {
     implementation (libs.google.firebase.auth)
     implementation (libs.play.services.auth)
 
+    implementation("io.ktor:ktor-client-core:3.0.3")
+    implementation("io.ktor:ktor-client-cio:3.0.3")
+
+    // Navigation component
+    implementation("androidx.navigation:navigation-fragment-ktx:2.7.3")
+    implementation("androidx.navigation:navigation-ui-ktx:2.7.3")
+    implementation(libs.opencsv)
 
     //venu de graqsl integration.
-    implementation("org.postgresql:postgresql:42.7.4")
+    //implementation("org.postgresql:postgresql:42.7.4")
     //implementation("com.mapbox.maps:android:11.8.1")
 
-    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    /*implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
-    implementation("com.expediagroup", "graphql-kotlin-spring-server", "3.6.8")
+    //implementation("com.expediagroup", "graphql-kotlin-spring-server", "3.6.8")
 
     implementation("io.ktor:ktor-server-core:2.3.4")
     implementation("io.ktor:ktor-server-netty:2.3.4")
@@ -108,6 +112,6 @@ dependencies {
     // Coroutines (optionnel pour suspend functions avec Room)
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
+*/
 
-    //implementation(libs.opencsv)
 }

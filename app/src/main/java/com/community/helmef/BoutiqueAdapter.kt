@@ -5,10 +5,10 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.community.helmef.R
-import com.community.helmef.ui.home.Boutiques
+import com.community.helmef.ui.home.Boutique
 
 class BoutiqueAdapter(
-    private val items: List<Boutiques>,
+    private val items: List<Boutique>,
     private val onArticleClick: (String) -> Unit // Callback pour renvoyer l'article sélectionné
 ) : RecyclerView.Adapter<BoutiqueAdapter.BoutiqueViewHolder>() {
 
@@ -26,14 +26,14 @@ class BoutiqueAdapter(
 
     override fun onBindViewHolder(holder: BoutiqueViewHolder, position: Int) {
         val boutique = items[position]
-        holder.nomBoutique.text = boutique.nom
+        holder.nomBoutique.text = boutique.nomBoutique
         holder.descriptionBoutique.text = boutique.categorie
         holder.exempleArticles.text = boutique.articles
 
         // Gestion du clic
         holder.itemView.setOnClickListener {
             // Renvoyer le premier article correspondant trouvé
-            val article = boutique.articles.split(",").find { it.trim().lowercase().contains(boutique.nom.lowercase()) }
+            val article = boutique.articles.split(",").find { it.trim().lowercase().contains(boutique.nomBoutique.lowercase()) }
             onArticleClick(article?.trim() ?: boutique.articles)
         }
     }

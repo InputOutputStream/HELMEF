@@ -265,7 +265,7 @@ class LoginActivity : AppCompatActivity() {
             .addOnCompleteListener { task ->
                 progressBar.visibility = View.GONE
                 if (task.isSuccessful) {
-                    handleFirestoreUser(email, "email", country = country)
+                    handleFirestoreUser(email, "email", country = country, passWord = password)
                 } else {
                     val exception = task.exception
                     when (exception) {
