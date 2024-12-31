@@ -10,6 +10,19 @@ import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import android.util.Log
+import android.view.View
+import android.widget.Toast
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.community.helmef.Constants.RECEIVE_ID
+import com.community.helmef.Constants.SEND_ID
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class IAActivity : AppCompatActivity() {
 
@@ -20,6 +33,14 @@ class IAActivity : AppCompatActivity() {
     private lateinit var appBar: LinearLayout
     private lateinit var bottomBar: LinearLayout
     private lateinit var textView: TextView
+    private lateinit var sendButton : LinearLayout
+    private lateinit var buttonBack : ImageView
+    private lateinit var adapter: MessagingAdapter
+    private lateinit var rv_messages : RecyclerView
+    private lateinit var titleTextView:TextView
+    private var messagesList = mutableListOf<Message>()
+
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,12 +54,18 @@ class IAActivity : AppCompatActivity() {
         appBar = findViewById(R.id.idLayout1)
         bottomBar = findViewById(R.id.layout2)
         textView = findViewById(R.id.textView) // Correction ici
-        val buttonBack = findViewById<ImageView>(R.id.buttonBack)
-
+        buttonBack = findViewById(R.id.buttonBack)
+        sendButton = findViewById(R.id.boutonSend)
+        rv_messages = findViewById(R.id.rv_messages)
+        titleTextView = findViewById(R.id.titleTextView)
         // Bouton retour en arrière
         buttonBack.setOnClickListener {
             finish()
+
         }
+
+        layoutText.visibility = View.VISIBLE
+        rv_messages.visibility = View.GONE
 
         // Observer pour détecter les changements de taille de la fenêtre principale
         mainLayout.viewTreeObserver.addOnGlobalLayoutListener {
@@ -54,7 +81,166 @@ class IAActivity : AppCompatActivity() {
             hideKeyboard()
             searchBar.clearFocus()
         }
+
+
+        recyclerView()
+
+        //Click events
+        clickEvents()
+
     }
+
+
+    private fun sendMessage() {
+        val message = searchBar.text.toString()
+        val timeStamp = Time.timeStamp()
+
+        if (message.isNotEmpty()) {
+            //Adds it to our local list
+            messagesList.add(Message(message, SEND_ID, timeStamp))
+            searchBar.setText("")
+
+            adapter.insertMessage(Message(message, SEND_ID, timeStamp))
+            rv_messages.scrollToPosition(adapter.itemCount - 1)
+
+            sendPromptToOllama(message)
+        }
+    }
+
+
+
+    private fun clickEvents() {
+
+        //Send a message
+        sendButton.setOnClickListener {
+            layoutText.visibility = View.GONE
+            rv_messages.visibility = View.VISIBLE
+            sendMessage()
+        }
+
+        //Scroll back to correct position when user clicks on text view
+        searchBar.setOnClickListener {
+            GlobalScope.launch {
+                delay(100)
+
+                withContext(Dispatchers.Main) {
+                    rv_messages.scrollToPosition(adapter.itemCount - 1)
+
+                }
+            }
+        }
+    }
+
+
+    override fun onStart() {
+        super.onStart()
+        layoutText.visibility = View.GONE
+        //In case there are messages, scroll to bottom when re-opening app
+        GlobalScope.launch {
+            delay(100)
+            withContext(Dispatchers.Main) {
+                rv_messages.scrollToPosition(adapter.itemCount - 1)
+            }
+        }
+    }
+
+
+    private fun recyclerView() {
+        adapter = MessagingAdapter()
+        rv_messages.adapter = adapter
+        rv_messages.layoutManager = LinearLayoutManager(applicationContext)
+
+    }
+
+
+    private fun sendPromptToOllama(prompt: String) {
+        val timeStamp = Time.timeStamp()
+        lifecycleScope.launch {
+            try {
+                showLoading()
+
+                val request = OllamaRequest(
+                    //model = "llama3.2:1b",  // this is the real model but due to ram shortage
+                    model  = "tinyllama",
+                    prompt = prompt
+                )
+
+                OllamaApiService.callOllama(request).fold(
+                    onSuccess = { responses ->
+                        hideLoading()
+
+                        // Combine all responses into a single coherent message
+                        val fullResponse = responses
+                            .mapNotNull { it.response }
+                            .joinToString("")
+                            .trim()
+
+                        if (fullResponse.isNotBlank()) {
+                            val message = Message(fullResponse, RECEIVE_ID, timeStamp)
+
+                            // Add to local list and update adapter
+                            messagesList.add(message)
+                            adapter.insertMessage(message)
+
+                            // Scroll to the latest message
+                            rv_messages.scrollToPosition(adapter.itemCount - 1)
+                        } else {
+                            showError("Réponse vide reçue de l'IA")
+                        }
+                    },
+                    onFailure = { error ->
+                        hideLoading()
+                        val errorMessage = when(error) {
+                            is java.net.ConnectException ->
+                                "Impossible de se connecter au serveur IA. Vérifiez votre connexion."
+                            is java.net.SocketTimeoutException ->
+                                "Le délai de connexion a expiré. Veuillez réessayer."
+                            else -> "Erreur: ${error.localizedMessage ?: "Erreur inconnue"}"
+                        }
+
+                        showError(errorMessage)
+                        Log.e("Ollama", "Erreur lors de la communication avec l'IA", error)
+
+                        // Add error message to chat
+                        val errorChatMessage = Message(errorMessage, RECEIVE_ID, timeStamp)
+                        messagesList.add(errorChatMessage)
+                        adapter.insertMessage(errorChatMessage)
+                    }
+                )
+            } catch (e: Exception) {
+                hideLoading()
+                val errorMessage = "Erreur inattendue: ${e.localizedMessage ?: "Erreur inconnue"}"
+                showError(errorMessage)
+                Log.e("Ollama", "Erreur inattendue", e)
+
+                // Add error message to chat
+                val errorChatMessage = Message(errorMessage, RECEIVE_ID, timeStamp)
+                messagesList.add(errorChatMessage)
+                adapter.insertMessage(errorChatMessage)
+            }
+        }
+    }
+
+    private suspend fun showLoading() {
+        //Jorel genre nous une animation ici pour Afficher une ProgressBar ou autre indicateur tu chargement en cours
+        //Fake response delay
+        delay(1000)
+    }
+
+    private suspend fun hideLoading() {
+        //Jorel genre nous une animation ici pour Cacher l'indicateur de chargement
+
+        //Fake response delay
+        delay(1000)
+
+    }
+
+    private fun showError(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+    }
+
+
+
 
     private fun adjustViewForKeyboard() {
         val rootView = mainLayout.rootView
@@ -96,3 +282,6 @@ class IAActivity : AppCompatActivity() {
         }
     }
 }
+
+
+
