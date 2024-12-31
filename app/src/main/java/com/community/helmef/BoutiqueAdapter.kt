@@ -16,6 +16,7 @@ class BoutiqueAdapter(
         val nomBoutique: TextView = view.findViewById(R.id.nomBoutique)
         val descriptionBoutique: TextView = view.findViewById(R.id.descriptionBoutique)
         val exempleArticles: TextView = view.findViewById(R.id.exempleArticles)
+        val idDistance: TextView = view.findViewById(R.id.idDistance)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BoutiqueViewHolder {
@@ -29,6 +30,7 @@ class BoutiqueAdapter(
         holder.nomBoutique.text = boutique.nomBoutique
         holder.descriptionBoutique.text = boutique.categorie
         holder.exempleArticles.text = boutique.articles
+        holder.idDistance.text = String.format("%.2f mètres", boutique.distance) // Afficher en km
 
         // Gestion du clic
         holder.itemView.setOnClickListener {

@@ -74,5 +74,6 @@ dependencies {
 
     implementation (libs.opencsv)
 
-
+    implementation("io.ktor:ktor-client-core:3.0.3")
+    implementation("io.ktor:ktor-client-cio:3.0.3")
 }
