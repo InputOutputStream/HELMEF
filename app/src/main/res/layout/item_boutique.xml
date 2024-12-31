@@ -45,10 +45,21 @@
         android:layout_marginEnd="8dp"
         android:textSize="10sp" />
 
+    <TextView
+        android:id="@+id/idDistance"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:layout_marginStart="8dp"
+        android:layout_toEndOf="@+id/icLocation"
+        android:layout_below="@+id/exempleArticles"
+        android:textSize="10sp"
+        android:text="2Km"/>
+
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="@color/black"
         android:layout_marginTop="4dp"
-        android:layout_below="@+id/exempleArticles"/>
+        android:layout_below="@+id/idDistance"/>
 </RelativeLayout>
