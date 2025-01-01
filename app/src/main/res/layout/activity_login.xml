@@ -52,6 +52,7 @@
             android:gravity="center"
             android:padding="16dp"
             android:text="HELMEF"
+            style="@style/TextColor"
             android:textColor="#000"
             android:textSize="32sp"
             android:textStyle="bold" />
@@ -109,6 +110,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:ems="10"
+                style="@style/TextColor"
                 android:hint="Entrez votre adresse mail"
                 android:inputType="textEmailAddress"
                 android:visibility="visible"/>
@@ -201,6 +203,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
+            style="@style/TextColor"
             android:padding="10dp"
             android:text="ou"/>
         <com.google.android.material.button.MaterialButton
@@ -229,6 +232,7 @@
             android:layout_gravity="center"
             android:gravity="center"
             android:textSize="10sp"
+            style="@style/TextColor"
             android:text="En continuant, vous acceptez les conditions d\'utilisation de HELMEF et reconnaissez avoir lu notre Politique de confidentialité."
             android:textAlignment="center"
             android:visibility="visible"

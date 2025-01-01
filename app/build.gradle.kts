@@ -1,13 +1,19 @@
+import com.android.build.api.dsl.Packaging
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
 
     // Add the Google services Gradle plugin
+    //id("org.jetbrains.kotlin.android") version "2.0.0"
+    id("org.jetbrains.kotlin.androi") version "1.8.0"
     id("com.google.gms.google-services")
     id("kotlin-kapt")// depuis graphql_integration
-    kotlin("plugin.serialization") version "1.9.0"
     alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin)
+    kotlin("plugin.serialization") version "2.1.0"  // Utilisez la même version que votre kotlin
+
 }
+
 
 android {
     namespace = "com.community.helmef"
@@ -24,7 +30,7 @@ android {
     }
 
     buildTypes {
-        release {
+        getByName("release") {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -41,12 +47,20 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        compose = true
     }
-    packaging {
-        resources{
-            excludes += "META-INF/*"
-        }
 
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.5.3"
+    }
+
+    // Bloc packaging pour exclure les fichiers en conflit
+    packaging {
+        resources {
+            excludes.add("META-INF/io.netty.versions.properties")
+            excludes.add("META-INF/INDEX.LIST")
+            excludes.add("META-INF/*.kotlin_module") // Ajoutez d'autres fichiers si nécessaire
+        }
     }
 }
 
@@ -62,9 +76,48 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
+
+
+
+    implementation ("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+    implementation ("androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1")
+    implementation ("androidx.lifecycle:lifecycle-livedata-ktx:2.5.1")
+
+    implementation("androidx.lifecycle:lifecycle-common-java8:2.8.7")
+    implementation("androidx.activity:activity-compose:1.9.3")
+
+
+    implementation(libs.androidx.lifecycle.runtime.ktx)//
+    implementation(libs.androidx.activity.compose)
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.ui)
+    implementation(libs.androidx.ui.graphics)
+    implementation(libs.androidx.ui.tooling.preview)
+    implementation(libs.androidx.material3)
+    implementation(libs.androidx.appcompat)
+
+
+
+
+    implementation(libs.android)
+    implementation(libs.maps.compose)
+    implementation(libs.firebase.crashlytics.buildtools)
+    implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.androidx.lifecycle.runtime.ktx.v261)
+    implementation(libs.cronet.embedded)
+    implementation(libs.transportation.consumer)
+    implementation(libs.retrofit)
+
+    implementation("com.mapbox.mapboxsdk:mapbox-sdk-services:5.9.0-alpha.1")
+
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.ui.test.junit4)
+    debugImplementation(libs.androidx.ui.tooling)
+    debugImplementation(libs.androidx.ui.test.manifest)
 
     // Import the Firebase BoM
     implementation(platform(libs.firebase.bom))
@@ -80,42 +133,41 @@ dependencies {
 
     implementation (libs.google.firebase.auth)
     implementation (libs.play.services.auth)
+    implementation (libs.opencsv)
+
 
     implementation("io.ktor:ktor-client-core:3.0.3")
     implementation("io.ktor:ktor-client-cio:3.0.3")
+    implementation("io.ktor:ktor-client-content-negotiation:2.0.0")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.7")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
 
-    // Navigation component
+    implementation("io.ktor:ktor-server-core:2.3.7")
+    implementation("io.ktor:ktor-server-netty:2.3.4")
+    implementation("io.ktor:ktor-server-content-negotiation:2.3.7")
+    implementation("io.ktor:ktor-client-content-negotiation:2.0.0")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.7")
+
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+
+    implementation("org.jetbrains.kotlin:kotlin-stdlib:2.0.21")
+
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
+
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
+
+    /*implementation ("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+    implementation ("androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1")
+    implementation ("androidx.lifecycle:lifecycle-livedata-ktx:2.5.1")
+
+    implementation("androidx.lifecycle:lifecycle-common-java8:2.8.7")*/
+
     implementation("androidx.navigation:navigation-fragment-ktx:2.7.3")
     implementation("androidx.navigation:navigation-ui-ktx:2.7.3")
-    implementation(libs.opencsv)
-
-    //venu de graqsl integration.
-    //implementation("org.postgresql:postgresql:42.7.4")
-    //implementation("com.mapbox.maps:android:11.8.1")
-
-    /*implementation("com.squareup.retrofit2:retrofit:2.9.0")
-    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
-    //implementation("com.expediagroup", "graphql-kotlin-spring-server", "3.6.8")
-
-    implementation("io.ktor:ktor-server-core:2.3.4")
-    implementation("io.ktor:ktor-server-netty:2.3.4")
-    implementation("io.ktor:ktor-serialization-kotlinx-json:2.3.7")
-    implementation("io.ktor:ktor-server-content-negotiation:2.3.7")
-    implementation("org.jetbrains.exposed:exposed-core:0.41.1")
-    implementation("org.jetbrains.exposed:exposed-dao:0.41.1")
-    implementation("org.jetbrains.exposed:exposed-jdbc:0.41.1")
-    implementation("ch.qos.logback:logback-classic:1.4.11")
 
 
-    testImplementation(kotlin("test"))
-
-    implementation("androidx.room:room-runtime:2.5.2")
-    kapt("androidx.room:room-compiler:2.5.2")
-    implementation("androidx.room:room-ktx:2.5.2")
-
-    // Coroutines (optionnel pour suspend functions avec Room)
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
-*/
+    //implementation(libs.mapbox.android.navigation)
 
 }

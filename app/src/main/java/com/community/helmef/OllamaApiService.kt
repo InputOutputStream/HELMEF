@@ -1,0 +1,172 @@
+package com.community.helmef
+
+/**
+ * Here is the client, normally it should send requests to the ollama
+ * server un background turning to obtain a response for that is generated text
+ * */
+
+import io.ktor.client.*
+import io.ktor.client.call.body
+import io.ktor.client.engine.cio.*
+import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.request.*
+import io.ktor.serialization.kotlinx.json.*
+import io.ktor.http.ContentType
+import io.ktor.http.contentType
+import io.ktor.utils.io.ByteReadChannel
+import io.ktor.utils.io.cancel
+import io.ktor.utils.io.readAvailable
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.json.Json
+
+
+object OllamaApiService {
+    private val client = HttpClient(CIO) {
+        install(io.ktor.client.plugins.contentnegotiation.ContentNegotiation) {
+            json(kotlinx.serialization.json.Json {
+                ignoreUnknownKeys = true
+                prettyPrint = true
+                isLenient = true // Adds more lenient JSON parsing
+            })
+        }
+
+        install(HttpTimeout) {
+            requestTimeoutMillis = 100000
+            connectTimeoutMillis = 50000
+            socketTimeoutMillis = 100000 // Added socket timeout
+
+        }
+    }
+
+
+    suspend fun callOllama(request: OllamaRequest): Result<List<OllamaResponse>> = runCatching {
+        val responseChannel = client.post("http://37.60.244.227:11434/api/generate") {
+            contentType(ContentType.Application.Json)
+            setBody(request)
+        }.body<ByteReadChannel>()
+
+        val responses = mutableListOf<OllamaResponse>()
+        val buffer = ByteArray(1024)
+        val stringBuilder = StringBuilder()
+
+        try {
+            while (!responseChannel.isClosedForRead) {
+                val bytesRead = responseChannel.readAvailable(buffer, 0, buffer.size)
+                if (bytesRead == -1) break
+
+                val chunk = buffer.decodeToString(endIndex = bytesRead)
+                stringBuilder.append(chunk)
+
+                // Process complete lines
+                val lines = stringBuilder.toString().split("\n")
+                if (lines.size > 1) {
+                    // Process all complete lines except the last one
+                    lines.dropLast(1).forEach { line ->
+                        if (line.isNotBlank()) {
+                            try {
+                                val response = Json.decodeFromString<OllamaResponse>(line)
+                                responses.add(response)
+                                println("Processed response: $response")
+                            } catch (e: Exception) {
+                                println("Error parsing line: $line")
+                                e.printStackTrace()
+                            }
+                        }
+                    }
+                    // Keep the last line in the StringBuilder
+                    stringBuilder.clear()
+                    stringBuilder.append(lines.last())
+                }
+            }
+
+            // Process any remaining data
+            val remaining = stringBuilder.toString()
+            if (remaining.isNotBlank()) {
+                try {
+                    val response = Json.decodeFromString<OllamaResponse>(remaining)
+                    responses.add(response)
+                } catch (e: Exception) {
+                    println("Error parsing remaining data: $remaining")
+                    e.printStackTrace()
+                }
+            }
+        } finally {
+            responseChannel.cancel()
+        }
+
+        responses
+    }
+
+    // Alternative streaming approach using Flow
+    fun streamOllama(request: OllamaRequest): Flow<OllamaResponse> = flow {
+        val responseChannel = client.post("http://37.60.244.227:11434/api/generate") {
+            contentType(ContentType.Application.Json)
+            setBody(request)
+        }.body<ByteReadChannel>()
+
+        val buffer = ByteArray(1024)
+        val stringBuilder = StringBuilder()
+
+        try {
+            while (!responseChannel.isClosedForRead) {
+                val bytesRead = responseChannel.readAvailable(buffer, 0, buffer.size)
+                if (bytesRead == -1) break
+
+                val chunk = buffer.decodeToString(endIndex = bytesRead)
+                stringBuilder.append(chunk)
+
+                val lines = stringBuilder.toString().split("\n")
+                if (lines.size > 1) {
+                    lines.dropLast(1).forEach { line ->
+                        if (line.isNotBlank()) {
+                            try {
+                                val response = Json.decodeFromString<OllamaResponse>(line)
+                                emit(response)
+                            } catch (e: Exception) {
+                                println("Error parsing line: $line")
+                            }
+                        }
+                    }
+                    stringBuilder.clear()
+                    stringBuilder.append(lines.last())
+                }
+            }
+        } finally {
+            responseChannel.cancel()
+        }
+    }
+}
+
+
+// Updated data classes to handle streaming responses
+@Serializable
+data class OllamaRequest(
+    val model: String,
+    val prompt: String,
+    val stream: Boolean = true, // Set to true for streaming
+    val options: OllamaOptions? = null
+)
+
+@Serializable
+data class OllamaResponse(
+    val model: String? = null,
+    @SerialName("created_at")
+    val createdAt: String? = null,
+    val response: String? = null,
+    val done: Boolean = false
+) {
+    override fun toString(): String {
+        return response ?: ""
+    }
+}
+
+@Serializable
+data class OllamaOptions(
+    val temperature: Float? = null,
+    val top_p: Float? = null,
+    val top_k: Int? = null,
+    val num_predict: Int? = null
+)
