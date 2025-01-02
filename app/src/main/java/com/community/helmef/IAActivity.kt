@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.community.helmef.Constants.RECEIVE_ID
 import com.community.helmef.Constants.SEND_ID
+import com.community.helmef.OllamaApiService.streamGemini
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
@@ -103,7 +104,7 @@ class IAActivity : AppCompatActivity() {
             adapter.insertMessage(Message(message, SEND_ID, timeStamp))
             rv_messages.scrollToPosition(adapter.itemCount - 1)
 
-            sendPromptToOllama(message)
+            sendPromptToGemini(message)
         }
     }
 
@@ -153,7 +154,7 @@ class IAActivity : AppCompatActivity() {
     }
 
 
-    private fun sendPromptToOllama(prompt: String) {
+    /*private fun sendPromptToOllama(prompt: String) {
         val timeStamp = Time.timeStamp()
         lifecycleScope.launch {
             try {
@@ -217,6 +218,57 @@ class IAActivity : AppCompatActivity() {
                 val errorChatMessage = Message(errorMessage, RECEIVE_ID, timeStamp)
                 messagesList.add(errorChatMessage)
                 adapter.insertMessage(errorChatMessage)
+            }
+        }
+    }*/
+
+    private fun addErrorMessageToChat(errorMessage: String) {
+        val timeStamp = Time.timeStamp()
+        val errorChatMessage = Message(errorMessage, RECEIVE_ID, timeStamp)
+        messagesList.add(errorChatMessage)
+        adapter.insertMessage(errorChatMessage)
+    }
+    //ici la même foction mais pour Gemini
+
+    private fun sendPromptToGemini(prompt: String) {
+        val timeStamp = Time.timeStamp()
+        lifecycleScope.launch {
+            try {
+                showLoading()
+
+                val request = GeminiRequest(
+                    contents = listOf(
+                        GeminiRequest.Content(
+                            parts = listOf(
+                                GeminiRequest.Content.Part(text = prompt)
+                            )
+                        )
+                    )
+                )
+
+                streamGemini(request, "AIzaSyDg2hkWKEinAhO0DmNJab3SMU-oSm3Twj8").collect { response ->
+                    hideLoading()
+
+                    val fullResponse = response.result?.trim()
+
+                    if (!fullResponse.isNullOrBlank()) {
+                        val message = Message(fullResponse, RECEIVE_ID, timeStamp)
+                        messagesList.add(message)
+                        adapter.insertMessage(message)
+                        rv_messages.scrollToPosition(adapter.itemCount - 1)
+                    } else if (response.error != null) {
+                        val errorMessage = "Erreur: ${response.error}"
+                        showError(errorMessage)
+                        addErrorMessageToChat(errorMessage)
+                    }
+                }
+
+            } catch (e: Exception) {
+                hideLoading()
+                val errorMessage = "Erreur inattendue: ${e.localizedMessage ?: "Erreur inconnue"}"
+                showError(errorMessage)
+                Log.e("Gemini", "Erreur inattendue", e)
+                addErrorMessageToChat(errorMessage)
             }
         }
     }

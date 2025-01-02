@@ -13,6 +13,7 @@ import io.ktor.client.request.*
 import io.ktor.serialization.kotlinx.json.*
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
+import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.utils.io.ByteReadChannel
 import io.ktor.utils.io.cancel
 import io.ktor.utils.io.readAvailable
@@ -138,6 +139,91 @@ object OllamaApiService {
             responseChannel.cancel()
         }
     }
+
+
+
+
+
+    suspend fun callGemini(request: GeminiRequest, apiKey: String): GeminiResponse {
+        // Initialisation du client Ktor
+        val client = HttpClient(CIO) {
+            install(HttpTimeout) {
+                requestTimeoutMillis = 30_000 // Timeout de 30 secondes
+            }
+            install(ContentNegotiation) {
+                json(Json { ignoreUnknownKeys = true; prettyPrint = true })
+            }
+        }
+
+        val url =
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=$apiKey"
+
+        return try {
+            // Effectuer la requête HTTP POST
+            val response: GeminiResponse = client.post(url) {
+                contentType(ContentType.Application.Json)
+                setBody(request)
+            }.body()
+
+            // Fermer le client après utilisation
+            client.close()
+            response
+        } catch (e: Exception) {
+            // Gestion des erreurs
+            client.close()
+            GeminiResponse(error = "Error: ${e.message}")
+        }
+    }
+
+
+
+    fun streamGemini(request: GeminiRequest, apiKey: String): Flow<GeminiResponse> = flow {
+        val client = HttpClient(CIO) {
+            install(HttpTimeout) {
+                requestTimeoutMillis = 30_000
+            }
+            install(ContentNegotiation) {
+                json(Json { ignoreUnknownKeys = true; prettyPrint = true })
+            }
+        }
+
+        val responseChannel = client.post("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=$apiKey") {
+            contentType(ContentType.Application.Json)
+            setBody(request)
+        }.body<ByteReadChannel>()
+
+        val buffer = ByteArray(1024)
+        val stringBuilder = StringBuilder()
+
+        try {
+            while (!responseChannel.isClosedForRead) {
+                val bytesRead = responseChannel.readAvailable(buffer, 0, buffer.size)
+                if (bytesRead == -1) break
+
+                val chunk = buffer.decodeToString(endIndex = bytesRead)
+                stringBuilder.append(chunk)
+
+                val lines = stringBuilder.toString().split("\n")
+                if (lines.size > 1) {
+                    lines.dropLast(1).forEach { line ->
+                        if (line.isNotBlank()) {
+                            try {
+                                val response = Json.decodeFromString<GeminiResponse>(line)
+                                emit(response)
+                            } catch (e: Exception) {
+                                println("Error parsing line: $line")
+                            }
+                        }
+                    }
+                    stringBuilder.clear()
+                    stringBuilder.append(lines.last())
+                }
+            }
+        } finally {
+            responseChannel.cancel()
+            client.close()
+        }
+    }
 }
 
 
@@ -169,4 +255,29 @@ data class OllamaOptions(
     val top_p: Float? = null,
     val top_k: Int? = null,
     val num_predict: Int? = null
+)
+
+
+
+//voici Gemini gata ici
+
+@Serializable
+data class GeminiRequest(
+    val contents: List<Content>
+) {
+    @Serializable
+    data class Content(
+        val parts: List<Part>
+    ) {
+        @Serializable
+        data class Part(
+            val text: String
+        )
+    }
+}
+
+@Serializable
+data class GeminiResponse(
+    @SerialName("result") val result: String? = null,
+    @SerialName("error") val error: String? = null
 )

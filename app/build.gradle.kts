@@ -3,12 +3,12 @@ import com.android.build.api.dsl.Packaging
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
-
+    //alias(libs.plugins.compose.compiler) //composer
+    id("org.jetbrains.kotlin.plugin.compose") version "2.0.0" // this version matches your Kotlin version
     // Add the Google services Gradle plugin
     //id("org.jetbrains.kotlin.android") version "2.0.0"
-    id("org.jetbrains.kotlin.androi") version "1.8.0"
     id("com.google.gms.google-services")
-    id("kotlin-kapt")// depuis graphql_integration
+    //id("kotlin-kapt")// depuis graphql_integration
     alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin)
     kotlin("plugin.serialization") version "2.1.0"  // Utilisez la même version que votre kotlin
 
@@ -62,6 +62,16 @@ android {
             excludes.add("META-INF/*.kotlin_module") // Ajoutez d'autres fichiers si nécessaire
         }
     }
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+}
+
+composeCompiler {
+    reportsDestination = layout.buildDirectory.dir("compose_compiler")
+    stabilityConfigurationFile = rootProject.layout.projectDirectory.file("stability_config.conf")
 }
 
 dependencies {
@@ -109,6 +119,7 @@ dependencies {
     implementation(libs.retrofit)
 
     implementation("com.mapbox.mapboxsdk:mapbox-sdk-services:5.9.0-alpha.1")
+    implementation("com.mapbox.maps:android:11.8.1")
 
 
     testImplementation(libs.junit)
