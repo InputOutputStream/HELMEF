@@ -135,7 +135,9 @@ dependencies {
             exclude(group = "org.chromium.net", module = "cronet-api")
         }
         implementation("com.mapbox.extension:maps-compose:11.9.0")
-        implementation("com.mapbox.mapboxsdk:mapbox-sdk-services:6.15.0")
+        //implementation("com.mapbox.mapboxsdk:mapbox-sdk-services:6.15.0")
+        implementation("com.mapbox.mapboxsdk:mapbox-sdk-services:5.9.0-alpha.1")
+
 
         // Add explicit Cronet dependencies
         implementation("org.chromium.net:cronet-api:113.5672.61")
