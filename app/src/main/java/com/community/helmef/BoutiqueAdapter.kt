@@ -9,7 +9,7 @@ import com.community.helmef.ui.home.Boutique
 
 class BoutiqueAdapter(
     private val items: List<Boutique>,
-    private val onArticleClick: (String) -> Unit // Callback pour renvoyer l'article sélectionné
+    private val onBoutiqueClick: (Double, Double) -> Unit // Callback pour renvoyer les coordonnées de la boutique
 ) : RecyclerView.Adapter<BoutiqueAdapter.BoutiqueViewHolder>() {
 
     inner class BoutiqueViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -34,9 +34,10 @@ class BoutiqueAdapter(
 
         // Gestion du clic
         holder.itemView.setOnClickListener {
-            // Renvoyer le premier article correspondant trouvé
-            val article = boutique.articles.split(",").find { it.trim().lowercase().contains(boutique.nomBoutique.lowercase()) }
-            onArticleClick(article?.trim() ?: boutique.articles)
+            // Passer les coordonnées de la boutique dans le callback
+            val latitude = boutique.latitude.toDoubleOrNull() ?: 0.0
+            val longitude = boutique.longitude.toDoubleOrNull() ?: 0.0
+            onBoutiqueClick(latitude, longitude)
         }
     }
 

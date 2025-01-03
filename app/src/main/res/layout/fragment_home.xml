@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".ui.home.HomeFragment">
+
+    <com.mapbox.maps.MapView
+        android:id="@+id/mapView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_centerInParent="true" />
+
 
     <LinearLayout
         android:id="@+id/layout2"
@@ -42,7 +50,6 @@
             android:paddingStart="8dp"
             style="@style/TextColor"
             android:textColorHint="#B3B3B3"
-            android:textColor="@color/black"
             android:inputType="text"
             android:textSize="18sp"
             android:layout_gravity="center" />
@@ -61,12 +68,21 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                app:tint="?attr/iconTint"
                 android:src="@drawable/baseline_close_24" />
         </LinearLayout>
     </LinearLayout>
 
+    <Button
+        android:id="@+id/showPathButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Show Path"
+        android:layout_below="@+id/layout2"
+        android:layout_margin="16dp"/>
+
     <!-- RecyclerView pour les résultats -->
-    <FrameLayout
+    <ScrollView
         android:id="@+id/idCardviewrecyclerSearchResults"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -75,6 +91,7 @@
         android:layout_marginBottom="16dp"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
+        android:scrollbars="none"
         android:visibility="gone">
 
         <androidx.recyclerview.widget.RecyclerView
@@ -82,40 +99,37 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             tools:listitem="@layout/item_boutique"
+            android:scrollbars="none"
             android:visibility="visible" />
-    </FrameLayout>
+    </ScrollView>
 
-    <ScrollView
+    <RelativeLayout
+        android:id="@+id/layoutPresentation"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:layout_below="@+id/layout2"
         android:layout_marginTop="8dp">
 
-        <RelativeLayout
-            android:id="@+id/layoutPresentation"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
 
-            <LinearLayout
-                android:id="@+id/sectionIA"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_marginBottom="16dp"
-                android:layout_alignParentRight="true"
-                android:layout_marginTop="32dp"
-                android:layout_marginEnd="16dp"
-                android:background="@drawable/search_bar_background"
-                android:contentDescription="bouton flottant"
-                android:orientation="horizontal">
+        <LinearLayout
+            android:id="@+id/sectionIA"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginBottom="16dp"
+            android:layout_alignParentRight="true"
+            android:layout_marginTop="32dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/search_bar_background"
+            android:contentDescription="bouton flottant"
+            android:orientation="horizontal">
 
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_margin="2dp"
-                    app:tint="?attr/iconTint"
-                    android:src="@drawable/artificial_intelligence_ai_icon"/>
-            </LinearLayout>
-        </RelativeLayout>
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="2dp"
+                app:tint="?attr/iconTint"
+                android:src="@drawable/artificial_intelligence_ai_icon"/>
+        </LinearLayout>
+    </RelativeLayout>
 
-    </ScrollView>
 </RelativeLayout>

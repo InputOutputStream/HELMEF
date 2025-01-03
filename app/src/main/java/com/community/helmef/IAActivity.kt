@@ -1,6 +1,8 @@
 package com.community.helmef
 
 import android.os.Bundle
+import android.util.Log
+import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.ImageView
@@ -8,11 +10,9 @@ import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import android.util.Log
-import android.view.View
-import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -196,7 +196,6 @@ class IAActivity : AppCompatActivity() {
         }
         return sb.toString().trim()
     }
-
 
     /*private fun sendPromptToOllama(prompt: String) {
         val timeStamp = Time.timeStamp()
