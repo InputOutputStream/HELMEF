@@ -41,14 +41,19 @@ object OllamaApiService {
         }
     }
 
+    suspend fun callEdenAi(request: EdenAiRequest): Result<List<EdenAiResponse>> = runCatching {
+        val responseChannel =
+            client.post("https://api.edenai.run/v2/aiproducts/askyoda/v2/cad60164-5829-47f1-b525-24fcc63d35ba/ask_llm") {
+                contentType(ContentType.Application.Json)
+                header(
+                    "Authorization",
+                    "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMTMzOGFiMjMtNDQwOC00YTc4LWEyNWMtOGVjYjFkMzdhM2IxIiwidHlwZSI6ImFwaV90b2tlbiJ9.BNF3ijoCpc2LgvuhDj4LIprCnGwPxiRLxtuegSjpQro"
+                )
+                setBody(request)
+            }.body<ByteReadChannel>()
 
-    suspend fun callOllama(request: OllamaRequest): Result<List<OllamaResponse>> = runCatching {
-        val responseChannel = client.post("http://37.60.244.227:11434/api/generate") {
-            contentType(ContentType.Application.Json)
-            setBody(request)
-        }.body<ByteReadChannel>()
 
-        val responses = mutableListOf<OllamaResponse>()
+        val responses = mutableListOf<EdenAiResponse>()
         val buffer = ByteArray(1024)
         val stringBuilder = StringBuilder()
 
@@ -67,7 +72,7 @@ object OllamaApiService {
                     lines.dropLast(1).forEach { line ->
                         if (line.isNotBlank()) {
                             try {
-                                val response = Json.decodeFromString<OllamaResponse>(line)
+                                val response = Json.decodeFromString<EdenAiResponse>(line)
                                 responses.add(response)
                                 println("Processed response: $response")
                             } catch (e: Exception) {
@@ -86,7 +91,7 @@ object OllamaApiService {
             val remaining = stringBuilder.toString()
             if (remaining.isNotBlank()) {
                 try {
-                    val response = Json.decodeFromString<OllamaResponse>(remaining)
+                    val response = Json.decodeFromString<EdenAiResponse>(remaining)
                     responses.add(response)
                 } catch (e: Exception) {
                     println("Error parsing remaining data: $remaining")
@@ -100,12 +105,17 @@ object OllamaApiService {
         responses
     }
 
+
     // Alternative streaming approach using Flow
-    fun streamOllama(request: OllamaRequest): Flow<OllamaResponse> = flow {
-        val responseChannel = client.post("http://37.60.244.227:11434/api/generate") {
-            contentType(ContentType.Application.Json)
-            setBody(request)
-        }.body<ByteReadChannel>()
+    fun streamEdenAi(request: EdenAiRequest): Flow<EdenAiResponse> = flow {
+        val responseChannel =
+            client.post("https://api.edenai.run/v2/aiproducts/askyoda/v2/cad60164-5829-47f1-b525-24fcc63d35ba/ask_llm") {
+                contentType(ContentType.Application.Json)
+                setBody(request)
+                headers {
+                    append("Authorization", "\"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMTMzOGFiMjMtNDQwOC00YTc4LWEyNWMtOGVjYjFkMzdhM2IxIiwidHlwZSI6ImFwaV90b2tlbiJ9.BNF3ijoCpc2LgvuhDj4LIprCnGwPxiRLxtuegSjpQro") // Replace with your API key
+                }
+            }.body<ByteReadChannel>()
 
         val buffer = ByteArray(1024)
         val stringBuilder = StringBuilder()
@@ -123,7 +133,7 @@ object OllamaApiService {
                     lines.dropLast(1).forEach { line ->
                         if (line.isNotBlank()) {
                             try {
-                                val response = Json.decodeFromString<OllamaResponse>(line)
+                                val response = Json.decodeFromString<EdenAiResponse>(line)
                                 emit(response)
                             } catch (e: Exception) {
                                 println("Error parsing line: $line")
@@ -140,33 +150,21 @@ object OllamaApiService {
     }
 }
 
-
 // Updated data classes to handle streaming responses
 @Serializable
-data class OllamaRequest(
-    val model: String,
-    val prompt: String,
-    val stream: Boolean = true, // Set to true for streaming
-    val options: OllamaOptions? = null
+data class EdenAiRequest(
+    val query: String,
+    val llm_provider: String,
+    val llm_model: String,
+    val k: Int,
+    val filter_documents: Map<String, String>? = null,
+    val max_tokens: Int? = null,
+    val temperature: Float? = null
 )
 
 @Serializable
-data class OllamaResponse(
-    val model: String? = null,
-    @SerialName("created_at")
-    val createdAt: String? = null,
+data class EdenAiResponse(
+    val success: Boolean,
     val response: String? = null,
-    val done: Boolean = false
-) {
-    override fun toString(): String {
-        return response ?: ""
-    }
-}
-
-@Serializable
-data class OllamaOptions(
-    val temperature: Float? = null,
-    val top_p: Float? = null,
-    val top_k: Int? = null,
-    val num_predict: Int? = null
+    val error: String? = null
 )

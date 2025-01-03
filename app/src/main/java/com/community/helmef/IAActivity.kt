@@ -1,6 +1,8 @@
 package com.community.helmef
 
 import android.os.Bundle
+import android.util.Log
+import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.ImageView
@@ -8,11 +10,9 @@ import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import android.util.Log
-import android.view.View
-import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -103,7 +103,7 @@ class IAActivity : AppCompatActivity() {
             adapter.insertMessage(Message(message, SEND_ID, timeStamp))
             rv_messages.scrollToPosition(adapter.itemCount - 1)
 
-            sendPromptToOllama(message)
+            sendPromptToEdenAi(message)
         }
     }
 
@@ -120,7 +120,7 @@ class IAActivity : AppCompatActivity() {
 
         //Scroll back to correct position when user clicks on text view
         searchBar.setOnClickListener {
-            GlobalScope.launch {
+            lifecycleScope.launch {
                 delay(100)
 
                 withContext(Dispatchers.Main) {
@@ -136,7 +136,7 @@ class IAActivity : AppCompatActivity() {
         super.onStart()
         layoutText.visibility = View.GONE
         //In case there are messages, scroll to bottom when re-opening app
-        GlobalScope.launch {
+        lifecycleScope.launch {
             delay(100)
             withContext(Dispatchers.Main) {
                 rv_messages.scrollToPosition(adapter.itemCount - 1)
@@ -153,19 +153,22 @@ class IAActivity : AppCompatActivity() {
     }
 
 
-    private fun sendPromptToOllama(prompt: String) {
+    private fun sendPromptToEdenAi(prompt: String) {
         val timeStamp = Time.timeStamp()
         lifecycleScope.launch {
             try {
                 showLoading()
 
-                val request = OllamaRequest(
+                val request = EdenAiRequest(
                     //model = "llama3.2:1b",  // this is the real model but due to ram shortage
-                    model  = "tinyllama",
-                    prompt = prompt
+                    query = prompt,
+                    llm_provider = "openai",
+                    llm_model = "gpt-4",
+                    k = 3,
+                    temperature = 0.7f
                 )
 
-                OllamaApiService.callOllama(request).fold(
+                OllamaApiService.callEdenAi(request).fold(
                     onSuccess = { responses ->
                         hideLoading()
 
