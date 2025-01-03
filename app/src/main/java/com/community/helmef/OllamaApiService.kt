@@ -23,6 +23,8 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.json.Json
 
+import com.opencsv.CSVReader
+
 
 object OllamaApiService {
     private val client = HttpClient(CIO) {

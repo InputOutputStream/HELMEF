@@ -24,6 +24,10 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.opencsv.CSVReader
+import java.io.File
+import java.io.FileReader
+
 
 class IAActivity : AppCompatActivity() {
 
@@ -103,8 +107,8 @@ class IAActivity : AppCompatActivity() {
 
             adapter.insertMessage(Message(message, SEND_ID, timeStamp))
             rv_messages.scrollToPosition(adapter.itemCount - 1)
-
-            sendPromptToGemini(message)
+            val filePaths = listOf("articles.csv", "boutiques.csv", "boutiques_categories.csv", "categories.csv")
+            sendPromptToGeminiWithCsv(message, filePaths)
         }
     }
 
@@ -151,6 +155,46 @@ class IAActivity : AppCompatActivity() {
         rv_messages.adapter = adapter
         rv_messages.layoutManager = LinearLayoutManager(applicationContext)
 
+    }
+
+
+
+
+    fun readCsvFiles(filePaths: List<String>): List<Map<String, String>> {
+        val allData = mutableListOf<Map<String, String>>()
+
+        filePaths.forEach { filePath ->
+            val file = File(filePath)
+            if (file.exists()) {
+                val reader = CSVReader(FileReader(file))
+                val headers = reader.readNext()  // Lire les en-têtes de colonnes
+                var nextLine: Array<String>?
+                while (reader.readNext().also { nextLine = it } != null) {
+                    // Associez chaque valeur de ligne avec l'en-tête correspondant
+                    val row = mutableMapOf<String, String>()
+                    for (i in headers.indices) {
+                        row[headers[i]] = nextLine!![i]
+                    }
+                    allData.add(row)
+                }
+                reader.close()
+            }
+        }
+
+        return allData
+    }
+
+
+
+    private fun formatCsvData(csvData: List<Map<String, String>>): String {
+        val sb = StringBuilder()
+        csvData.forEach { row ->
+            row.forEach { (key, value) ->
+                sb.append("$key: $value, ")
+            }
+            sb.append("\n")
+        }
+        return sb.toString().trim()
     }
 
 
@@ -230,22 +274,36 @@ class IAActivity : AppCompatActivity() {
     }
     //ici la même foction mais pour Gemini
 
-    private fun sendPromptToGemini(prompt: String) {
+    private fun sendPromptToGeminiWithCsv(prompt: String, filePaths: List<String>) {
         val timeStamp = Time.timeStamp()
         lifecycleScope.launch {
+            val csvData = readCsvFiles(filePaths)
+            val formattedCsvData = formatCsvData(csvData)
+
+            // Ajouter les données CSV au prompt
+            val fullPrompt = "$prompt\n\nDonnées CSV :\n$formattedCsvData"
             try {
                 showLoading()
 
+                // Lire et formater les fichiers CSV
+                //val csvData = readCsvFiles(filePaths)
+                //val formattedCsvData = formatCsvData(csvData)
+
+                // Ajouter les données CSV au prompt
+                //val fullPrompt = "$prompt\n\nDonnées CSV :\n$formattedCsvData"
+
+                // Créer la requête Gemini avec le prompt et les données CSV
                 val request = GeminiRequest(
                     contents = listOf(
                         GeminiRequest.Content(
                             parts = listOf(
-                                GeminiRequest.Content.Part(text = prompt)
+                                GeminiRequest.Content.Part(text = fullPrompt)
                             )
                         )
                     )
                 )
 
+                // Envoi de la requête à Gemini
                 streamGemini(request, "AIzaSyDg2hkWKEinAhO0DmNJab3SMU-oSm3Twj8").collect { response ->
                     hideLoading()
 
@@ -257,7 +315,7 @@ class IAActivity : AppCompatActivity() {
                         adapter.insertMessage(message)
                         rv_messages.scrollToPosition(adapter.itemCount - 1)
                     } else if (response.error != null) {
-                        val errorMessage = "Erreur: ${response.error}"
+                        val errorMessage = "Erreur $fullPrompt: ${response.error}"
                         showError(errorMessage)
                         addErrorMessageToChat(errorMessage)
                     }
@@ -265,7 +323,7 @@ class IAActivity : AppCompatActivity() {
 
             } catch (e: Exception) {
                 hideLoading()
-                val errorMessage = "Erreur inattendue: ${e.localizedMessage ?: "Erreur inconnue"}"
+                val errorMessage = "Erreur inattendue $fullPrompt: ${e.localizedMessage ?: "Erreur inconnue"}"
                 showError(errorMessage)
                 Log.e("Gemini", "Erreur inattendue", e)
                 addErrorMessageToChat(errorMessage)
