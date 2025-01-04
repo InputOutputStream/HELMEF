@@ -1,5 +1,3 @@
-
-
 package com.community.helmef.ui.home
 
 import android.Manifest
@@ -152,7 +150,6 @@ class HomeFragment : Fragment() {
         // Initialize MapView
         mapView = binding.root.findViewById(R.id.mapView)
 
-
         // Load map style and add destination marker
         mapView?.getMapboxMap()?.loadStyleUri(
             Style.MAPBOX_STREETS
@@ -163,11 +160,17 @@ class HomeFragment : Fragment() {
 
         // Check and request location permissions
         locationPermissionHelper.checkPermissions {
-            // Configure location component once permissions are granted
-            // Add destination marker
-            addAnnotationToMap(destinationPoint)
-            routeDrawn = 0;
-            setupLocationComponent()
+
+            // Initialiser la localisation de l'utilisateur
+            getUserLocation { location ->
+                userLocation = Point.fromLngLat(location.longitude, location.latitude)
+                Log.d("HomeFragment", "User location initialized: $userLocation")
+                // Configure location component once permissions are granted
+                // Add destination marker
+                addAnnotationToMap(destinationPoint)
+                routeDrawn = 0;
+                setupLocationComponent()
+            }
         }
 
         // Lorsqu'on clique ou focus sur la barre de recherche
@@ -227,20 +230,42 @@ class HomeFragment : Fragment() {
         return root
     }
 
+//    private fun setupLocationComponent(): Unit {
+//        val locationComponentPlugin = mapView?.location
+//        locationComponentPlugin?.updateSettings {
+//            enabled = true // Activer la localisation
+//            pulsingEnabled = true // Activer l'animation de localisation
+//        }
+//
+//        // Récupérer la dernière position connue
+//        val lastKnownLocation = locationComponentPlugin?.locationProvider?.lastKnownLocation
+//        if (lastKnownLocation != null) {
+//            userLocation = Point.fromLngLat(lastKnownLocation.longitude, lastKnownLocation.latitude)
+//        } else {
+//            // Valeurs par défaut si la localisation est indisponible
+//            userLocation = Point.fromLngLat(0.0, 0.0)
+//        }
+//    }
+
+
+    //Click sur un element du recyclerView gerer ici
     private fun setupRecyclerView() {
         adapter = BoutiqueAdapter(filteredList) { boutiqueLat, boutiqueLng ->
-            // Obtenir la position actuelle de l'utilisateur
-            getUserLocation { userLocation ->
-                if (userLocation != null) {
-                    val userPoint = Point.fromLngLat(userLocation.longitude, userLocation.latitude)
-                    val boutiquePoint = Point.fromLngLat(boutiqueLng, boutiqueLat)
+            // Vérifier que la localisation de l'utilisateur est disponible
+            if (::userLocation.isInitialized) {
+                val userPoint = userLocation
+                val boutiquePoint = Point.fromLngLat(boutiqueLng, boutiqueLat)
+                var contenuRecherche = "$boutiqueLat + $boutiqueLng"
 
-                    // Appeler la fonction drawRoute avec les coordonnées
-                    drawRoute(userPoint, boutiquePoint)
-                } else {
-                    // Gérer le cas où la position de l'utilisateur est introuvable
-                    showToast("Impossible de récupérer votre position.")
-                }
+                // Dessiner la route
+                drawRoute(userPoint, boutiquePoint)
+                binding.searchBarHome.setText(contenuRecherche)
+
+                // Masquer le RecyclerView après le clic
+                binding.idCardviewrecyclerSearchResults.visibility = View.GONE
+            } else {
+                // Gérer le cas où la localisation de l'utilisateur n'est pas encore initialisée
+                Toast.makeText(requireContext(), "Position actuelle introuvable.", Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -329,6 +354,7 @@ class HomeFragment : Fragment() {
             onLocationReceived(location)
         } else {
             // Gérer le cas où aucune localisation n'est disponible
+            showToast("Impossible d'obtenir la position de l'utilisateur")
             Log.e("HomeFragment", "Impossible d'obtenir la localisation actuelle")
         }
     }
@@ -503,21 +529,21 @@ class HomeFragment : Fragment() {
 
                             val distanceInMeters = route.distance() ?: 0.0
                             val distanceInKm = distanceInMeters / 1000
-                          /*  Toast.makeText(
-                                this@HomeFragment,
-                                "Route distance: %.2f km".format(distanceInKm),
-                                Toast.LENGTH_SHORT
-                            ).show()*/
+                            /*  Toast.makeText(
+                                  this@HomeFragment,
+                                  "Route distance: %.2f km".format(distanceInKm),
+                                  Toast.LENGTH_SHORT
+                              ).show()*/
                         }
                     }
                 }
 
                 override fun onFailure(call: Call<DirectionsResponse>, t: Throwable) {
-                   /* Toast.makeText(
-                        this@HomeFragment,
-                        "Error fetching route: ${t.message}",
-                        Toast.LENGTH_SHORT
-                    ).show()*/
+                    /* Toast.makeText(
+                         this@HomeFragment,
+                         "Error fetching route: ${t.message}",
+                         Toast.LENGTH_SHORT
+                     ).show()*/
                 }
             })
     }

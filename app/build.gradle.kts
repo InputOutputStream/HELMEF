@@ -101,19 +101,18 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycleVersion")
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:$lifecycleVersion")
     implementation("androidx.lifecycle:lifecycle-common-java8:$lifecycleVersion")
-
+    implementation("androidx.activity:activity-compose:1.9.3")
     // Navigation Components
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
 
 
 
-    implementation ("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+    /*implementation ("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
     implementation ("androidx.lifecycle:lifecycle-viewmodel-ktx:2.5.1")
     implementation ("androidx.lifecycle:lifecycle-livedata-ktx:2.5.1")
+    implementation("androidx.lifecycle:lifecycle-common-java8:2.8.7")*/
 
-    implementation("androidx.lifecycle:lifecycle-common-java8:2.8.7")
-    implementation("androidx.activity:activity-compose:1.9.3")
 
 
     implementation(libs.androidx.lifecycle.runtime.ktx)//
@@ -160,10 +159,10 @@ dependencies {
     // Ktor
     val ktorVersion = "3.0.3"
     implementation("io.ktor:ktor-client-core:$ktorVersion")
-
     implementation("io.ktor:ktor-client-cio:$ktorVersion")
     implementation("io.ktor:ktor-client-content-negotiation:$ktorVersion")
     implementation("io.ktor:ktor-serialization-kotlinx-json:$ktorVersion")
+
 
     // Kotlin Coroutines
     val coroutinesVersion = "1.7.3"
@@ -229,6 +228,8 @@ dependencies {
 
     implementation("androidx.navigation:navigation-fragment-ktx:2.7.3")
     implementation("androidx.navigation:navigation-ui-ktx:2.7.3")
+
+    implementation("com.google.ai.client.generativeai:generativeai:0.9.0")
 
 
     //implementation(libs.mapbox.android.navigation)

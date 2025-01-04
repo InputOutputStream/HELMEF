@@ -19,13 +19,5 @@ fun main() {
         )
     )
 
-    CoroutineScope(Dispatchers.Main).launch {
-        streamGemini(request, apiKey).collect { response ->
-            if (response.error != null) {
-                println("Erreur : ${response.error}")
-            } else {
-                println("Résultat : ${response.result}")
-            }
-        }
-    }
+
 }

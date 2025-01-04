@@ -5,6 +5,8 @@ package com.community.helmef
  * server un background turning to obtain a response for that is generated text
  * */
 
+import com.google.ai.client.generativeai.type.UsageMetadata
+import com.google.ai.client.generativeai.type.content
 import io.ktor.client.*
 import io.ktor.client.call.body
 import io.ktor.client.engine.cio.*
@@ -143,10 +145,7 @@ object OllamaApiService {
     }
 
 
-
-
-
-    suspend fun callGemini(request: GeminiRequest, apiKey: String): GeminiResponse {
+    /*  suspend fun callGemini(request: GeminiRequest, apiKey: String): GeminiResponse {
         // Initialisation du client Ktor
         val client = HttpClient(CIO) {
             install(HttpTimeout) {
@@ -175,11 +174,10 @@ object OllamaApiService {
             client.close()
             GeminiResponse(error = "Error: ${e.message}")
         }
-    }
+    }*/
 
 
-
-    fun streamGemini(request: GeminiRequest, apiKey: String): Flow<GeminiResponse> = flow {
+    fun streamGemini(request: GeminiRequest, apiKey: String): Flow<GeminiResult> = flow {
         val client = HttpClient(CIO) {
             install(HttpTimeout) {
                 requestTimeoutMillis = 30_000
@@ -189,13 +187,14 @@ object OllamaApiService {
             }
         }
 
-        val responseChannel = client.post("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=$apiKey") {
-            contentType(ContentType.Application.Json)
-            setBody(request)
-        }.body<ByteReadChannel>()
+        val responseChannel =
+            client.post("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=$apiKey") {
+                contentType(ContentType.Application.Json)
+                setBody(request)
+            }.body<ByteReadChannel>()
 
         val buffer = ByteArray(1024)
-        val stringBuilder = StringBuilder()
+        val fullResponse = StringBuilder()
 
         try {
             while (!responseChannel.isClosedForRead) {
@@ -203,25 +202,31 @@ object OllamaApiService {
                 if (bytesRead == -1) break
 
                 val chunk = buffer.decodeToString(endIndex = bytesRead)
-                stringBuilder.append(chunk)
+                fullResponse.append(chunk)
 
-                val lines = stringBuilder.toString().split("\n")
-                if (lines.size > 1) {
-                    lines.dropLast(1).forEach { line ->
-                        if (line.isNotBlank()) {
-                            try {
-                                val response = Json.decodeFromString<GeminiResponse>(line)
-                                emit(response)
-                            } catch (e: Exception) {
-                                println("Error parsing line: $line")
-                            }
-                        }
-                    }
-                    stringBuilder.clear()
-                    stringBuilder.append(lines.last())
-                }
+
             }
-        } finally {
+            val response = Json.decodeFromString<GeminiResponse>(fullResponse.toString())
+
+            emit(GeminiResult.success(response))
+        } catch (e: Exception) {
+            while (!responseChannel.isClosedForRead) {
+                val bytesRead = responseChannel.readAvailable(buffer, 0, buffer.size)
+                if (bytesRead == -1) break
+
+                val chunk = buffer.decodeToString(endIndex = bytesRead)
+                fullResponse.append(chunk)
+
+            }
+            val response = Json.decodeFromString<GeminiError>(fullResponse.toString())
+            emit(GeminiResult.Error(response))
+            //emit(GeminiResponse(error = response.error))/*candidates.content.parts.forEach { part ->
+                //emit(GeminiResponse(candidates = response.candidates, modelVersion = response.modelVersion, usageMetadata = response.usageMetadata))*/
+        }
+        catch(innerException : Exception) {
+            emit(GeminiResult.two(error = "Erreur lors du décodage"))
+        }
+        finally {
             responseChannel.cancel()
             client.close()
         }
@@ -279,7 +284,122 @@ data class GeminiRequest(
 }
 
 @Serializable
+data class candidates(
+    val finishReason : String,
+    val avgLogprobs : Double,
+    val content : Content
+) {
+    @Serializable
+    data class Content(
+        val parts : List<Part>,
+        val role : String
+    ){
+        @Serializable
+        data class Part(
+            val text : String
+        )
+    }
+}
+
+
+@Serializable
 data class GeminiResponse(
-    @SerialName("result") val result: String? = null,
-    @SerialName("error") val error: String? = null
-)
+    val candidates : List<candidates>,
+    val modelVersion : String,
+    val usageMetadata : usageMetadatas,
+){
+    @Serializable
+    data class usageMetadatas(
+        val promptTokenCount: Int,
+        val candidatesTokenCount: Int,
+        val totalTokenCount : Int
+    )
+}
+
+
+
+
+@Serializable
+data class GeminiError(
+    val error : Error
+){
+    @Serializable
+    data class Error(
+        val code : Int,
+        val message : String,
+        val status : String,
+        val details : List<Details>
+    ) {
+        @Serializable
+        data class Details(
+            val details1 : Details1,
+            val details2 : Details2
+        ){
+            @Serializable
+            data class Details2(
+                val type : String,
+                val locale : String,
+                val message : String,
+            )
+
+        }
+    }
+}
+@Serializable
+data class  Details1(
+    val type: String,
+    val reason : String,
+    val domain : String,
+    val Metadata : metadatas
+){
+    @Serializable
+    data class metadatas(
+        val service : String
+    )
+}
+
+
+sealed class GeminiResult{
+    data class success(val response : GeminiResponse):GeminiResult()
+    data class Error(val error : GeminiError) : GeminiResult()
+    data class two(val error : String): GeminiResult()
+}
+
+
+
+
+
+// val lines = fullResponse.toString().split("\n")
+/*if (lines.size > 1) {
+    lines.dropLast(1).forEach { line ->
+        if (line.isNotBlank()) {
+            try {
+                val response = Json.decodeFromString<GeminiResponse>(line)
+                emit(response)
+            } catch (e: Exception) {
+                println("Error parsing line: $line")
+            }
+        }
+    }
+    stringBuilder.clear()
+    stringBuilder.append(lines.last())
+}*/
+
+
+
+
+// val lines = fullResponse.toString().split("\n")
+/*if (lines.size > 1) {
+    lines.dropLast(1).forEach { line ->
+        if (line.isNotBlank()) {
+            try {
+                val response = Json.decodeFromString<GeminiResponse>(line)
+                emit(response)
+            } catch (e: Exception) {
+                println("Error parsing line: $line")
+            }
+        }
+    }
+    stringBuilder.clear()
+    stringBuilder.append(lines.last())
+}*/
