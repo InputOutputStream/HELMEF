@@ -5,13 +5,16 @@ plugins {
 
     // Add the dependency for the Google services Gradle plugin
     id("com.google.gms.google-services") version "4.4.2" apply false
-    //alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin) apply false
+    alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin) apply false
+
+    alias(libs.plugins.compose.compiler) apply false // compose
 }
 
 buildscript {
     repositories {
         google()
         mavenCentral()
+        //maven { url 'https://api.mapbox.com/downloads/v2/releases/maven' }
     }
     dependencies {
         classpath ("com.android.tools.build:gradle:8.1.4")

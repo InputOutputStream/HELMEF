@@ -23,6 +23,13 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.lifecycle.ViewModel
+import com.community.helmef.ui.home.Boutique
+import com.google.ai.client.generativeai.GenerativeModel
+import com.google.firebase.firestore.FirebaseFirestore
+import com.community.helmef.OllamaApiService.streamGemini
+import io.ktor.util.reflect.instanceOf
+
 
 class IAActivity : AppCompatActivity() {
 
@@ -40,7 +47,12 @@ class IAActivity : AppCompatActivity() {
     private lateinit var titleTextView:TextView
     private var messagesList = mutableListOf<Message>()
 
+    private val boutiqueList = mutableListOf<Boutique>()
 
+
+    val modelName = "gemini-1.5-flash"
+    val apiKey= "AIzaSyDg2hkWKEinAhO0DmNJab3SMU-oSm3Twj8"
+    //val generativeModel : GenerativeModel = GenerativeModel(modelName = modelName, apiKey = Constants.apiKey)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -88,11 +100,50 @@ class IAActivity : AppCompatActivity() {
         //Click events
         clickEvents()
 
+        fetchBoutiquesFromFirestore()
+
     }
+
+
+
+
+
+
+    private fun fetchBoutiquesFromFirestore() {
+        val firestore = FirebaseFirestore.getInstance()
+        firestore.collection("Boutiques").get()
+            .addOnSuccessListener { documents ->
+                for (document in documents) {
+                    val nomBoutique = document.getString("nomBoutique") ?: ""
+                    val latitude = document.getDouble("latitude")?.toString() ?: ""
+                    val longitude = document.getDouble("longitude")?.toString() ?: ""
+                    val nomCategorie = document.getString("nomCategorie") ?: ""
+                    val listArticles = document.get("listArticles") as? List<Map<String, Any>> ?: emptyList()
+                    val articleNames = listArticles.map { it["nomProduit"] as? String ?: "" }
+                    val articleNamesString = articleNames.joinToString(", ")
+
+                    val boutique = Boutique(
+                        nomBoutique = nomBoutique,
+                        categorie = nomCategorie,
+                        articles = articleNamesString,
+                        latitude = latitude,
+                        longitude = longitude
+                    )
+                    boutiqueList.add(boutique)
+                }
+
+            }
+            .addOnFailureListener { exception ->
+                Log.e("HomeFragment", "Erreur lors de la récupération des boutiques", exception)
+            }
+    }
+
 
 
     private fun sendMessage() {
         val message = searchBar.text.toString()
+        fetchBoutiquesFromFirestore()
+        val context = getContextFrom()
         val timeStamp = Time.timeStamp()
 
         if (message.isNotEmpty()) {
@@ -103,7 +154,7 @@ class IAActivity : AppCompatActivity() {
             adapter.insertMessage(Message(message, SEND_ID, timeStamp))
             rv_messages.scrollToPosition(adapter.itemCount - 1)
 
-            sendPromptToEdenAi(message)
+            sendPromptToGeminiWithCsv(message)
         }
     }
 
@@ -153,22 +204,19 @@ class IAActivity : AppCompatActivity() {
     }
 
 
-    private fun sendPromptToEdenAi(prompt: String) {
+    private fun sendPromptToOllama(prompt: String) {
         val timeStamp = Time.timeStamp()
         lifecycleScope.launch {
             try {
                 showLoading()
 
-                val request = EdenAiRequest(
+                val request = OllamaRequest(
                     //model = "llama3.2:1b",  // this is the real model but due to ram shortage
-                    query = prompt,
-                    llm_provider = "openai",
-                    llm_model = "gpt-4",
-                    k = 3,
-                    temperature = 0.7f
+                    model  = "tinyllama",
+                    prompt = prompt
                 )
 
-                OllamaApiService.callEdenAi(request).fold(
+                OllamaApiService.callOllama(request).fold(
                     onSuccess = { responses ->
                         hideLoading()
 
@@ -223,6 +271,156 @@ class IAActivity : AppCompatActivity() {
             }
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    private fun addErrorMessageToChat(errorMessage: String) {
+        val timeStamp = Time.timeStamp()
+        val errorChatMessage = Message(errorMessage, RECEIVE_ID, timeStamp)
+        messagesList.add(errorChatMessage)
+        adapter.insertMessage(errorChatMessage)
+    }
+    //ici la même foction mais pour Gemini
+
+    fun getContextFrom() : String{
+        val contexte = StringBuilder()
+        fetchBoutiquesFromFirestore()
+        contexte.append("réponds à ce que je t'ai demandé plus haut et ne considère pas tout ce que j'ecris à partir dici comme question à répondre" +
+                "fournis moi les réponses en restant dans le contexte de ce que je te donnerai ci après." +
+                "Donc si je demande une boutique, avec des specification du feras le tri à partir des données d'en dessous\n\n\n " +
+                "\n\n\n\nVoici la list des boutiques \n\n")
+        for (boutique in boutiqueList){
+            contexte.append("Nom de la boutique : ${boutique.nomBoutique}\n")
+            contexte.append("Catégorie : ${boutique.categorie}\n")
+            contexte.append("Articles : ${boutique.articles}\n")
+            contexte.append("Latitude : ${boutique.latitude}\n")
+            contexte.append("Longitude : ${boutique.longitude}\n\n\n\n")
+
+        }
+
+        contexte.append("\n\n\n\n\nAvec  la liste de toutes informations tu vas répondre corectement aux questions qui te serot posées sans jamais" +
+                "t en éloigner. Soit attentif")
+
+        return contexte.toString()
+    }
+    private fun sendPromptToGeminiWithCsv(prompt: String) {
+        val timeStamp = Time.timeStamp()
+        lifecycleScope.launch {
+            //val csvData = readCsvFiles(filePaths)
+            //val formattedCsvData = formatCsvData(csvData)
+
+            // Ajouter les données CSV au prompt
+            val fullPrompt = getContextFrom()
+            try {
+                showLoading()
+
+                // Lire et formater les fichiers CSV
+                //val csvData = readCsvFiles(filePaths)
+                //val formattedCsvData = formatCsvData(csvData)
+
+                // Ajouter les données CSV au prompt
+                //val fullPrompt = "$prompt\n\nDonnées CSV :\n$formattedCsvData"
+
+                // Créer la requête Gemini avec le prompt et les données CSV
+                val request = GeminiRequest(
+                    contents = listOf(
+                        GeminiRequest.Content(
+                            parts = listOf(
+                                GeminiRequest.Content.Part(text = prompt +"\n\n\n\n\n" + fullPrompt)
+                            )
+                        )
+                    )
+                )
+
+                // Envoi de la requête à Gemini
+                streamGemini(request, "AIzaSyDg2hkWKEinAhO0DmNJab3SMU-oSm3Twj8").collect { response ->
+                    hideLoading()
+
+                    when(response){
+                        is GeminiResult.success ->{
+                            val fullResponse = response.response.candidates!![0].content.parts!![0].text?.trim()
+
+                            if (!fullResponse.isNullOrBlank()) {
+                                val message = Message(fullResponse, RECEIVE_ID, timeStamp)
+
+                                // Add to local list and update adapter
+                                messagesList.add(message)
+                                adapter.insertMessage(message)
+
+                                // Scroll to the latest message
+                                rv_messages.scrollToPosition(adapter.itemCount - 1)
+                            }
+                        }
+                        is GeminiResult.Error -> {
+                            if(response.error.error.message != null){
+                                val errorMessage = "Erreur : ${response.error.error.message}"
+                                showError(errorMessage)
+                                addErrorMessageToChat(errorMessage)
+                            }
+                        }
+                        is GeminiResult.two -> {
+                            val errorMessage = response.error
+                            showError(errorMessage)
+                            addErrorMessageToChat(errorMessage)
+                        }
+                    }
+                    /*if(response is GeminiResponse){
+                        val fullResponse = response.candidates.content.parts!![0].text?.trim()
+
+                        if (!fullResponse.isNullOrBlank()) {
+                            val message = Message(fullResponse, RECEIVE_ID, timeStamp)
+
+                            // Add to local list and update adapter
+                            messagesList.add(message)
+                            adapter.insertMessage(message)
+
+                            // Scroll to the latest message
+                            rv_messages.scrollToPosition(adapter.itemCount - 1)
+                        }
+                    }
+                    else if (response is GeminiError) {
+                        if(response.error.message != null){
+                            val errorMessage = "Erreur : ${response.error}"
+                            showError(errorMessage)
+                            addErrorMessageToChat(errorMessage)
+                        }
+                    }*/
+                }
+
+            } catch (e: Exception) {
+                hideLoading()
+                val errorMessage = "Erreur inattendue : ${e.localizedMessage ?: "Erreur inconnue"}"
+                showError(errorMessage)
+                Log.e("Gemini", "Erreur inattendue", e)
+                addErrorMessageToChat(errorMessage)
+            }
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     private suspend fun showLoading() {
         //Jorel genre nous une animation ici pour Afficher une ProgressBar ou autre indicateur tu chargement en cours
@@ -285,6 +483,5 @@ class IAActivity : AppCompatActivity() {
         }
     }
 }
-
 
 

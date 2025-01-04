@@ -240,20 +240,20 @@ class HomeFragment : Fragment() {
 
                 //if(routeDrawn == 0)
                 //{
-                    // Dessiner la route
-                    addAnnotationToMap(lon = boutiqueLng,
-                        lat = boutiqueLat,
-                        drawableResId = R.drawable.red_marker,
-                        labelText = nomBoutique
-                    )
-                    startPathOverview()
+                // Dessiner la route
+                addAnnotationToMap(lon = boutiqueLng,
+                    lat = boutiqueLat,
+                    drawableResId = R.drawable.red_marker,
+                    labelText = nomBoutique
+                )
+                startPathOverview()
 
-                    destinationLon = boutiqueLng
-                    destinationLat = boutiqueLat
+                destinationLon = boutiqueLng
+                destinationLat = boutiqueLat
 
-                    destinationPoint = boutiquePoint
-                    drawRoute(userPoint, boutiquePoint, generateRandomColor())
-                    routeDrawn = 1
+                destinationPoint = boutiquePoint
+                drawRoute(userPoint, boutiquePoint, generateRandomColor())
+                routeDrawn = 1
                 //}
 
                 binding.searchBarHome.setText(contenuRecherche)
@@ -574,21 +574,21 @@ class HomeFragment : Fragment() {
 
                             val distanceInMeters = route.distance() ?: 0.0
                             val distanceInKm = distanceInMeters / 1000
-                          /*  Toast.makeText(
-                                this@HomeFragment,
-                                "Route distance: %.2f km".format(distanceInKm),
-                                Toast.LENGTH_SHORT
-                            ).show()*/
+                            /*  Toast.makeText(
+                                  this@HomeFragment,
+                                  "Route distance: %.2f km".format(distanceInKm),
+                                  Toast.LENGTH_SHORT
+                              ).show()*/
                         }
                     }
                 }
 
                 override fun onFailure(call: Call<DirectionsResponse>, t: Throwable) {
-                   /* Toast.makeText(
-                        this@HomeFragment,
-                        "Error fetching route: ${t.message}",
-                        Toast.LENGTH_SHORT
-                    ).show()*/
+                    /* Toast.makeText(
+                         this@HomeFragment,
+                         "Error fetching route: ${t.message}",
+                         Toast.LENGTH_SHORT
+                     ).show()*/
                 }
             })
     }
