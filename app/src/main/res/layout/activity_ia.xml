@@ -18,6 +18,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:tint="?attr/iconTint"
+            android:layout_marginTop="8dp"
             android:foreground="?android:attr/selectableItemBackground"
             android:src="@drawable/baseline_arrow_back_ios_new_24"
             android:layout_gravity="center"
@@ -34,7 +35,9 @@
             android:layout_height="wrap_content"
             android:text="HELMEF Chatbot"
             style="@style/TextColor"
+            android:layout_marginTop="8dp"
             android:layout_gravity="center"
+            android:gravity="center"
             android:textStyle="bold"
             android:textSize="18sp"
             android:layout_marginStart="24dp" />
@@ -44,6 +47,12 @@
             android:layout_height="1dp"
             android:layout_weight="1" />
     </LinearLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_below="@id/idLayout1"
+        android:background="@color/black_sombre"
+        android:layout_marginTop="4dp"/>
 
     <!-- Zone de contenu -->
     <ScrollView
@@ -62,12 +71,11 @@
             android:gravity="center">
 
             <TextView
-                android:id="@+id/textView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="16dp"
                 style="@style/TextColor"
-                android:text="Comment puis-je vous aider ?"
+                android:text="Décris un object et je te donne son nom"
                 android:textSize="20sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -96,7 +104,6 @@
             style="@style/TextColor"
             android:paddingEnd="16dp"
             android:textColorHint="#B3B3B3"
-            android:textColor="@color/black"
             android:inputType="text"
             android:textSize="14sp"
             android:layout_gravity="center" />
@@ -130,11 +137,12 @@
         android:layout_below="@+id/idLayout1"
         tools:itemCount="4"
         android:layout_marginTop="8dp"
-        android:visibility="visible"
+        android:visibility="gone"
         tools:listitem="@layout/message_item" />
+
     <View
         android:layout_width="match_parent"
-        android:layout_height="10dp"
+        android:layout_height="8dp"
         android:background="#42A5F5"
         android:id="@+id/dark_divider"/>
 
