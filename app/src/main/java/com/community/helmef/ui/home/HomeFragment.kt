@@ -113,6 +113,10 @@ class HomeFragment : Fragment() {
     private var mapView: MapView? = null
 
     private lateinit var locationPermissionHelper: LocationPermissionHelper
+    private var annotationApi = mapView?.annotations
+    private var pointAnnotationManager = annotationApi?.createPointAnnotationManager()
+    // Create a LineManager if it doesn't exist
+    private var lineAnnotationManager = mapView?.annotations?.createPolylineAnnotationManager()
 
     // Destination coordinates (example)
     private val destinationLon = 11.4436362
@@ -163,7 +167,13 @@ class HomeFragment : Fragment() {
         locationPermissionHelper.checkPermissions {
             // Configure location component once permissions are granted
             // Add destination marker
-            addAnnotationToMap(destinationPoint)
+            addAnnotationToMap(
+                 lon = destinationLon,
+                 lat = destinationLat,
+                 drawableResId = R.drawable.red_marker,
+                 labelText = "Destination"
+            )
+
             routeDrawn = 0;
             setupLocationComponent()
         }
@@ -300,6 +310,9 @@ class HomeFragment : Fragment() {
         }
     }
 
+    private var lastLocation: Location? = null
+    private val MIN_DISTANCE_THRESHOLD = 10f // meters
+    private val MIN_ACCURACY_THRESHOLD = 20f // meters
 
     @SuppressLint("MissingPermission")
     private fun getUserLocation(onLocationReceived: (Location) -> Unit) {
@@ -323,11 +336,11 @@ class HomeFragment : Fragment() {
         val location = locationManager?.getLastKnownLocation(LocationManager.GPS_PROVIDER)
             ?: locationManager?.getLastKnownLocation(LocationManager.NETWORK_PROVIDER)
 
-        if (location != null) {
-            onLocationReceived(location)
-        } else {
-            // Gérer le cas où aucune localisation n'est disponible
-            Log.e("HomeFragment", "Impossible d'obtenir la localisation actuelle")
+        if (location != null && location.accuracy <= MIN_ACCURACY_THRESHOLD) {
+            if (lastLocation == null || location.distanceTo(lastLocation!!) >= MIN_DISTANCE_THRESHOLD) {
+                lastLocation = location
+                onLocationReceived(location)
+            }
         }
     }
 
@@ -434,8 +447,6 @@ class HomeFragment : Fragment() {
     }
 
     private fun addAnnotationToMap(point: Point) {
-        val annotationApi = mapView?.annotations
-        val pointAnnotationManager = annotationApi?.createPointAnnotationManager()
 
         // Convert drawable to bitmap
         val bitmap = BitmapFactory.decodeResource(resources, R.drawable.red_marker)
@@ -520,9 +531,26 @@ class HomeFragment : Fragment() {
             })
     }
 
+
+    private fun clearExistingRouteAndMarkers() {
+        // Clear existing route
+        lineAnnotationManager?.let {
+            it.deleteAll()
+            mapView?.annotations?.removeAnnotationManager(it)
+        }
+
+        // Clear existing markers
+        pointAnnotationManager?.let {
+            it.deleteAll()
+            mapView?.annotations?.removeAnnotationManager(it)
+        }
+
+        // Reset managers
+        lineAnnotationManager = mapView?.annotations?.createPolylineAnnotationManager()
+        pointAnnotationManager = mapView?.annotations?.createPointAnnotationManager()
+    }
+
     private fun drawLine(routeGeometry: String) {
-        // Create a LineManager if it doesn't exist
-        val lineAnnotationManager = mapView?.annotations?.createPolylineAnnotationManager()
 
         // Decode the polyline
         val coordinates = PolylineUtils.decode(routeGeometry, 6)
