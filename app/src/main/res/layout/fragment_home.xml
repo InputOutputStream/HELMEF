@@ -11,7 +11,10 @@
         android:id="@+id/mapView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_centerInParent="true"/>
+        android:layout_centerInParent="true">
+
+
+    </com.mapbox.maps.MapView>
 
 
     <LinearLayout
@@ -130,6 +133,26 @@
                 app:tint="?attr/iconTint"
                 android:src="@drawable/artificial_intelligence_ai_icon"/>
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/distanceTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/distance_text_background"
+            android:elevation="4dp"
+            android:gravity="center"
+            android:layout_marginTop="60dp"
+            android:layout_marginLeft="10dp"
+            android:padding="8dp"
+            android:shadowColor="#66000000"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="4"
+            android:text="Distance: 0 km"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
     </RelativeLayout>
+
 
 </RelativeLayout>
