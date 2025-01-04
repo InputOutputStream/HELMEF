@@ -96,6 +96,7 @@ import com.community.helmef.R
 import com.community.helmef.databinding.ActivityLocationComponentBinding
 import com.community.helmef.databinding.FragmentHomeBinding
 import com.google.firebase.firestore.FirebaseFirestore
+import kotlin.random.Random
 
 data class Boutique(
     val nomBoutique: String,
@@ -115,9 +116,9 @@ class HomeFragment : Fragment() {
     private lateinit var locationPermissionHelper: LocationPermissionHelper
 
     // Destination coordinates (example)
-    private val destinationLon = 11.4436362
-    private val destinationLat = 3.8705187
-    private val destinationPoint = Point.fromLngLat(destinationLon, destinationLat)
+    private var destinationLon = 11.4436362
+    private var destinationLat = 3.8705187
+    private var destinationPoint = Point.fromLngLat(destinationLon, destinationLat)
     private lateinit var userLocation : Point
     private var routeDrawn: Int = 0
 
@@ -164,10 +165,14 @@ class HomeFragment : Fragment() {
             // Initialiser la localisation de l'utilisateur
             getUserLocation { location ->
                 userLocation = Point.fromLngLat(location.longitude, location.latitude)
+                destinationPoint = userLocation
+
+                destinationLat = location.latitude
+                destinationLon = location.longitude
+
                 Log.d("HomeFragment", "User location initialized: $userLocation")
                 // Configure location component once permissions are granted
                 // Add destination marker
-                addAnnotationToMap(destinationPoint)
                 routeDrawn = 0;
                 setupLocationComponent()
             }
@@ -217,48 +222,40 @@ class HomeFragment : Fragment() {
             startActivity(intent)
         }
 
-        // Add button to trigger path overview
-        binding.showPathButton.setOnClickListener {
-            startPathOverview()
-            if(routeDrawn == 0)
-            {
-                drawRoute(userLocation, destinationPoint)
-                routeDrawn = 1
-            }
-        }
+
 
         return root
     }
 
-//    private fun setupLocationComponent(): Unit {
-//        val locationComponentPlugin = mapView?.location
-//        locationComponentPlugin?.updateSettings {
-//            enabled = true // Activer la localisation
-//            pulsingEnabled = true // Activer l'animation de localisation
-//        }
-//
-//        // Récupérer la dernière position connue
-//        val lastKnownLocation = locationComponentPlugin?.locationProvider?.lastKnownLocation
-//        if (lastKnownLocation != null) {
-//            userLocation = Point.fromLngLat(lastKnownLocation.longitude, lastKnownLocation.latitude)
-//        } else {
-//            // Valeurs par défaut si la localisation est indisponible
-//            userLocation = Point.fromLngLat(0.0, 0.0)
-//        }
-//    }
 
 
     //Click sur un element du recyclerView gerer ici
     private fun setupRecyclerView() {
-        adapter = BoutiqueAdapter(filteredList) { boutiqueLat, boutiqueLng ->
+        adapter = BoutiqueAdapter(filteredList) { boutiqueLat, boutiqueLng, nomBoutique ->
             // Vérifier que la localisation de l'utilisateur est disponible
             if (::userLocation.isInitialized) {
                 val userPoint = userLocation
                 val boutiquePoint = Point.fromLngLat(boutiqueLng, boutiqueLat)
                 var contenuRecherche = "$boutiqueLat + $boutiqueLng"
 
-                // Dessiner la route
-                drawRoute(userPoint, boutiquePoint)
+                //if(routeDrawn == 0)
+                //{
+                    // Dessiner la route
+                    addAnnotationToMap(lon = boutiqueLng,
+                        lat = boutiqueLat,
+                        drawableResId = R.drawable.red_marker,
+                        labelText = nomBoutique
+                    )
+                    startPathOverview()
+
+                    destinationLon = boutiqueLng
+                    destinationLat = boutiqueLat
+
+                    destinationPoint = boutiquePoint
+                    drawRoute(userPoint, boutiquePoint, generateRandomColor())
+                    routeDrawn = 1
+                //}
+
                 binding.searchBarHome.setText(contenuRecherche)
 
                 // Masquer le RecyclerView après le clic
@@ -271,6 +268,14 @@ class HomeFragment : Fragment() {
 
         binding.recyclerViewSearchResults.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerViewSearchResults.adapter = adapter
+    }
+
+    private fun generateRandomColor(): String {
+        val random = Random.Default
+        val red = random.nextInt(0, 256)
+        val green = random.nextInt(0, 256)
+        val blue = random.nextInt(0, 256)
+        return String.format("#%02X%02X%02X", red, green, blue)
     }
 
     private fun showToast(message: String) {
@@ -359,42 +364,78 @@ class HomeFragment : Fragment() {
         }
     }
 
+
     companion object {
         private const val LOCATION_PERMISSION_REQUEST_CODE = 1001
+        private const val MIN_DISPLACEMENT_METERS = 2 // Minimum movement to update
+        private const val MAX_DISPLACEMENT_METERS = 3 // Maximum acceptable sudden movement
+        private const val MIN_UPDATE_INTERVAL_MS = 2000L // Minimum time between updates
+        private const val SUDDEN_MOVEMENT_THRESHOLD_MS = 2000L // Time window to check for sudden movements
     }
+
+    private var lastUpdateTime = 0L
+    private var lastPosition: Point? = null
+    private var lastValidPosition: Point? = null // Keep track of last valid position
 
     private fun setupLocationComponent() {
         mapView?.mapboxMap?.loadStyle(Style.STANDARD) { _ ->
-            // Enable location component
             val locationComponentPlugin = mapView?.location
             locationComponentPlugin?.enabled = true
 
-            // Configure location puck (position indicator)
             locationComponentPlugin?.locationPuck = LocationPuck2D(
-                topImage = ImageHolder.from(R.drawable.mapbox_user_icon), // Main position indicator
-                bearingImage = ImageHolder.from(R.drawable.mapbox_user_bearing_icon), // User direction
-                shadowImage = ImageHolder.from(R.drawable.mapbox_user_shadow_icon) // Shadow effect
+                //topImage = ImageHolder.from(R.drawable.mapbox_user_icon),
+                bearingImage = ImageHolder.from(R.drawable.mapbox_user_bearing_icon),
+                shadowImage = ImageHolder.from(R.drawable.mapbox_user_shadow_icon)
             )
 
-            // Optional: Center camera on user's location
             locationComponentPlugin?.addOnIndicatorPositionChangedListener { point ->
+                val currentTime = System.currentTimeMillis()
 
-                if (currentCameraPhase == CameraPhase.FOLLOWING_USER) {
-                    followUser(point)
+                // Check minimum update interval
+                if (currentTime - lastUpdateTime < MIN_UPDATE_INTERVAL_MS) {
+                    return@addOnIndicatorPositionChangedListener
                 }
 
-                // Add listener for position changes
-                handleLocationUpdate(point)
+                if (lastPosition != null) {
+                    val distance = calculateDistance(lastPosition!!, point)
+                    val timeDelta = currentTime - lastUpdateTime
+
+                    // Ignore sudden large movements within short time window
+                    if (distance > MAX_DISPLACEMENT_METERS && timeDelta < SUDDEN_MOVEMENT_THRESHOLD_MS) {
+                        Log.d("Location", "Ignored sudden movement of $distance meters in $timeDelta ms")
+                        return@addOnIndicatorPositionChangedListener
+                    }
+
+                    // Ignore small movements
+                    if (distance < MIN_DISPLACEMENT_METERS) {
+                        return@addOnIndicatorPositionChangedListener
+                    }
+
+                    // Movement seems valid, update last valid position
+                    lastValidPosition = point
+                } else {
+                    // First position is considered valid
+                    lastValidPosition = point
+                }
+
+                // Update tracking variables
+                lastPosition = point
+                lastUpdateTime = currentTime
+
+                if (currentCameraPhase == CameraPhase.FOLLOWING_USER) {
+                    followUser(lastValidPosition ?: point)
+                }
+
+                handleLocationUpdate(lastValidPosition ?: point)
                 mapView?.mapboxMap?.easeTo(
                     CameraOptions.Builder()
-                        .center(point)
-                        .zoom(20.0) // Adjust zoom level as needed
+                        .center(lastValidPosition ?: point)
+                        .zoom(20.0)
                         .build()
                 )
             }
         }
     }
-
 
 //..........................................................................................................
 
@@ -405,18 +446,35 @@ class HomeFragment : Fragment() {
                 // Phase 1: Zoom out to show both points
                 currentCameraPhase = CameraPhase.SHOWING_PATH
                 showEntirePath(userPoint, destinationPoint)
-                delay(4000) // Show entire path for 7 seconds
+                delay(5000) // Show entire path for 7 seconds
 
                 // Phase 2: Move to destination
                 currentCameraPhase = CameraPhase.SHOWING_DESTINATION
                 animateToDestination(destinationPoint)
-                delay(3000) // Show destination for 3 seconds
+                delay(5000) // Animate road for 5 seconds
 
                 // Phase 3: Return to user
                 currentCameraPhase = CameraPhase.FOLLOWING_USER
                 animateToUser(userPoint)
+                delay(5000) // Show destination for 3 seconds
+
+                //Phase 4: Zoom to user
+                currentCameraPhase = CameraPhase.RETURNING_TO_USER
+                zoomToUser(userPoint)
             }
         }
+    }
+
+    private fun followUser(point: Point) {
+        mapView?.mapboxMap?.easeTo(
+            CameraOptions.Builder()
+                .center(point)
+                .zoom(16.0)
+                .build(),
+            MapAnimationOptions.mapAnimationOptions {
+                duration(500)
+            }
+        )
     }
 
 
@@ -427,11 +485,11 @@ class HomeFragment : Fragment() {
         mapView?.mapboxMap?.easeTo(
             CameraOptions.Builder()
                 .center(bounds.center())
-                .zoom(15.0)
+                .zoom(16.0)
                 .padding(EdgeInsets(50.0, 50.0, 50.0, 50.0))
                 .build(),
             MapAnimationOptions.mapAnimationOptions {
-                duration(1500)
+                duration(5000)
             }
         )
     }
@@ -441,10 +499,10 @@ class HomeFragment : Fragment() {
         mapView?.mapboxMap?.easeTo(
             CameraOptions.Builder()
                 .center(point)
-                .zoom(18.0)
+                .zoom(16.0)
                 .build(),
             MapAnimationOptions.mapAnimationOptions {
-                duration(3000)
+                duration(5000)
             }
         )
     }
@@ -453,29 +511,27 @@ class HomeFragment : Fragment() {
         mapView?.mapboxMap?.easeTo(
             CameraOptions.Builder()
                 .center(point)
-                .zoom(20.0)
+                .zoom(16.0)
                 .build(),
             MapAnimationOptions.mapAnimationOptions {
-                duration(3000)
+                duration(5000)
             }
         )
     }
 
-    private fun addAnnotationToMap(point: Point) {
-        val annotationApi = mapView?.annotations
-        val pointAnnotationManager = annotationApi?.createPointAnnotationManager()
-
-        // Convert drawable to bitmap
-        val bitmap = BitmapFactory.decodeResource(resources, R.drawable.red_marker)
-
-        // Create pointAnnotationOptions
-        val pointAnnotationOptions = PointAnnotationOptions()
-            .withPoint(point)
-            .withIconImage(bitmap)  // Now passing a Bitmap instead of ByteArray
-
-        // Add the resulting annotation to the map
-        pointAnnotationManager?.create(pointAnnotationOptions)
+    private fun zoomToUser(point: Point)
+    {
+        mapView?.mapboxMap?.easeTo(
+            CameraOptions.Builder()
+                .center(point)
+                .zoom(18.0)
+                .build(),
+            MapAnimationOptions.mapAnimationOptions {
+                duration(5000)
+            }
+        )
     }
+
 
     private fun loadDrawableFromResources(resourceId: Int): ByteArray {
         val drawable = AppCompatResources.getDrawable(requireContext(), resourceId)
@@ -493,20 +549,9 @@ class HomeFragment : Fragment() {
 
 
 
-    private fun followUser(point: Point) {
-        mapView?.mapboxMap?.easeTo(
-            CameraOptions.Builder()
-                .center(point)
-                .zoom(18.0)
-                .build(),
-            MapAnimationOptions.mapAnimationOptions {
-                duration(500)
-            }
-        )
-    }
 
     //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-    private fun drawRoute(userPoint: Point, destinationPoint: Point) {
+    private fun drawRoute(userPoint: Point, destinationPoint: Point, lineColor: String) {
         MapboxDirections.builder()
             .baseUrl("https://api.mapbox.com")
             .accessToken(getString(R.string.mapbox_access_token))
@@ -525,7 +570,7 @@ class HomeFragment : Fragment() {
                         val routes = response.body()!!.routes()
                         if (routes.isNotEmpty()) {
                             val route = routes.first()
-                            route.geometry()?.let { drawLine(it) }
+                            route.geometry()?.let { drawLine(it, lineColor) }
 
                             val distanceInMeters = route.distance() ?: 0.0
                             val distanceInKm = distanceInMeters / 1000
@@ -548,7 +593,7 @@ class HomeFragment : Fragment() {
             })
     }
 
-    private fun drawLine(routeGeometry: String) {
+    private fun drawLine(routeGeometry: String, lineColor:String) {
         // Create a LineManager if it doesn't exist
         val lineAnnotationManager = mapView?.annotations?.createPolylineAnnotationManager()
 
@@ -559,7 +604,7 @@ class HomeFragment : Fragment() {
         // Create the polyline options
         val polylineAnnotationOptions = PolylineAnnotationOptions()
             .withPoints(coordinates)  // Use withPoints instead of withLineString
-            .withLineColor("#FF0000")
+            .withLineColor(lineColor)
             .withLineWidth(5.0)
 
         // Add the polyline to the map
@@ -586,6 +631,17 @@ class HomeFragment : Fragment() {
     }
 
     // Haversine formula to calculate distance between two points
+    private fun calculateDistance(
+        point1: Point,
+        point2: Point
+    ): Double
+    {
+        return calculateDistance(
+            point1.latitude(), point1.longitude(),
+            point2.latitude(), point2.longitude()
+        )
+    }
+
     private fun calculateDistance(
         lat1: Double, lon1: Double,
         lat2: Double, lon2: Double
