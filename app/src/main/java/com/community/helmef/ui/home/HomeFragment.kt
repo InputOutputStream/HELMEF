@@ -3,7 +3,6 @@ package com.community.helmef.ui.home
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.app.Notification
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -24,7 +23,6 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import android.view.animation.LinearInterpolator
 import android.widget.TextView
 
 import android.widget.Toast
@@ -38,10 +36,8 @@ import com.mapbox.api.directions.v5.MapboxDirections
 import com.mapbox.api.directions.v5.models.DirectionsResponse
 import com.google.firebase.crashlytics.buildtools.reloc.org.apache.commons.io.output.ByteArrayOutputStream
 
-
 import com.mapbox.geojson.utils.PolylineUtils
 import com.mapbox.geojson.Point
-
 
 import com.mapbox.android.core.permissions.PermissionsListener
 import com.mapbox.android.core.permissions.PermissionsManager
@@ -103,9 +99,6 @@ import com.mapbox.maps.plugin.annotation.generated.PointAnnotationManager
 import com.mapbox.maps.plugin.annotation.generated.PolylineAnnotationManager
 import com.mapbox.maps.plugin.gestures.OnMoveListener
 import kotlin.random.Random
-import com.mapbox.maps.plugin.gestures.GesturesPlugin
-import com.mapbox.maps.plugin.locationcomponent.location
-import com.mapbox.maps.plugin.gestures.gestures
 
 data class Boutique(
     val nomBoutique: String,
@@ -151,27 +144,11 @@ class HomeFragment : Fragment() {
     ): View {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         val root: View = binding.root
-
-        binding.idCardviewrecyclerSearchResults.visibility = View.GONE
-
         // Setup location permission helper
         locationPermissionHelper = LocationPermissionHelper(WeakReference(requireActivity()))
 
-        // Check and request location permissions
-        locationPermissionHelper.checkPermissions {
+        binding.idCardviewrecyclerSearchResults.visibility = View.GONE
 
-            // Initialiser la localisation de l'utilisateur
-            getUserLocation { location ->
-                userLocation = Point.fromLngLat(location.longitude, location.latitude)
-                destinationPoint = userLocation
-
-                Log.d("HomeFragment", "User location initialized: $userLocation")
-
-                setupLocationComponent()
-            }
-        }
-
-        setupRecyclerView()
         fetchBoutiquesFromFirestore()
 
         // Initialize MapView
@@ -181,6 +158,19 @@ class HomeFragment : Fragment() {
         mapView?.getMapboxMap()?.loadStyleUri(
             Style.MAPBOX_STREETS
         )
+
+        // Check and request location permissions
+        locationPermissionHelper.checkPermissions {
+
+            // Initialiser la localisation de l'utilisateur
+            getUserLocation { location ->
+                userLocation = Point.fromLngLat(location.longitude, location.latitude)
+                destinationPoint = userLocation
+                setupRecyclerView()
+                Log.d("HomeFragment", "User location initialized: $userLocation")
+                setupLocationComponent()
+            }
+        }
 
         // Lorsqu'on clique ou focus sur la barre de recherche
         binding.searchBarHome.setOnFocusChangeListener { _, hasFocus ->
@@ -248,15 +238,15 @@ class HomeFragment : Fragment() {
 
                 // Dessiner la route
                 addAnnotationToMap(lon = boutiqueLng,
-                        lat = boutiqueLat,
-                        drawableResId = R.drawable.red_marker,
-                        labelText = nomBoutique
+                    lat = boutiqueLat,
+                    drawableResId = R.drawable.red_marker,
+                    labelText = nomBoutique
                 )
 
-                   startPathOverview()
-                    destinationPoint = boutiquePoint
-                    drawRoute(userPoint, boutiquePoint, generateRandomColor())
-                    //handleLocationUpdate(userLocation, destinationPoint)
+                startPathOverview()
+                destinationPoint = boutiquePoint
+                drawRoute(userPoint, boutiquePoint, generateRandomColor())
+                //handleLocationUpdate(userLocation, destinationPoint)
                 binding.searchBarHome.setText(contenuRecherche)
 
                 // Masquer le RecyclerView après le clic
@@ -367,145 +357,82 @@ class HomeFragment : Fragment() {
 
 
     companion object {
-            private const val LOCATION_PERMISSION_REQUEST_CODE = 1001
-            private const val MIN_DISPLACEMENT_METERS = 5       // Une personne qui marche peut facilement se déplacer de 5m
-            private const val MAX_DISPLACEMENT_METERS = 30     // Un déplacement soudain de plus de 30m est suspect
-            private const val MIN_UPDATE_INTERVAL_MS = 5000L   // Mise à jour toutes les 5 secondes (économise la batterie)
-            private const val SUDDEN_MOVEMENT_THRESHOLD_MS = 3000L // Fenêtre de 3 secondes pour détecter les mouvements suspects
+        private const val LOCATION_PERMISSION_REQUEST_CODE = 1001
+        private const val MIN_DISPLACEMENT_METERS = 5       // Une personne qui marche peut facilement se déplacer de 5m
+        private const val MAX_DISPLACEMENT_METERS = 30     // Un déplacement soudain de plus de 30m est suspect
+        private const val MIN_UPDATE_INTERVAL_MS = 5000L   // Mise à jour toutes les 5 secondes (économise la batterie)
+        private const val SUDDEN_MOVEMENT_THRESHOLD_MS = 3000L // Fenêtre de 3 secondes pour détecter les mouvements suspects
     }
 
     private var lastUpdateTime = 0L
     private var lastPosition: Point ? = null
     private var lastValidPosition: Point? = null // Keep track of last valid position
 
-    /*private fun setupLocationComponent() {
-        mapView?.mapboxMap?.loadStyle(Style.STANDARD) { _ ->
+    private var isFollowingUser = true
+    private var lastBearing: Double? = null
+
+    private fun setupLocationComponent() {
+        mapView?.getMapboxMap()?.loadStyle(Style.STANDARD) { style ->
             val locationComponentPlugin = mapView?.location
             locationComponentPlugin?.enabled = true
 
+            // Set up the location puck with bearing
             locationComponentPlugin?.locationPuck = LocationPuck2D(
-                //topImage = ImageHolder.from(R.drawable.mapbox_user_icon),
                 bearingImage = ImageHolder.from(R.drawable.mapbox_user_bearing_icon),
                 shadowImage = ImageHolder.from(R.drawable.mapbox_user_shadow_icon)
             )
 
+            // Handle position updates
             locationComponentPlugin?.addOnIndicatorPositionChangedListener { point ->
-                val currentTime = System.currentTimeMillis()
+                userLocation=point
+                followUser(point)
+                handleLocationUpdate(point, destinationPoint)
 
-                handleLocationUpdate(point , destinationPoint)
-
-                // Check minimum update interval
-                if (currentTime - lastUpdateTime < MIN_UPDATE_INTERVAL_MS) {
-                    return@addOnIndicatorPositionChangedListener
+                if (isFollowingUser && currentCameraPhase == CameraPhase.FOLLOWING_USER) {
+                    followUserWithBearing(point)
                 }
-
-                if (lastPosition != null) {
-                    val distance = calculateDistance(lastPosition!!, point)
-                    val timeDelta = currentTime - lastUpdateTime
-
-                    // Ignore sudden large movements within short time window
-                    if (distance > MAX_DISPLACEMENT_METERS && timeDelta < SUDDEN_MOVEMENT_THRESHOLD_MS) {
-                        Log.d("Location", "Ignored sudden movement of $distance meters in $timeDelta ms")
-                        return@addOnIndicatorPositionChangedListener
-                    }
-
-                    // Ignore small movements
-                    if (distance < MIN_DISPLACEMENT_METERS) {
-                        return@addOnIndicatorPositionChangedListener
-                    }
-
-                    // Movement seems valid, update last valid position
-                    lastValidPosition = point
-                } else {
-                    // First position is considered valid
-                    lastValidPosition = point
-                    userLocation=point
-                }
-
-                // Update tracking variables
-                lastPosition = point
-                lastUpdateTime = currentTime
-
-                if (currentCameraPhase == CameraPhase.FOLLOWING_USER) {
-                    followUser(lastValidPosition ?: point)
-                }
-
-                handleLocationUpdate(lastValidPosition ?: point)
-                mapView?.mapboxMap?.easeTo(
-                    CameraOptions.Builder()
-                        .center(lastValidPosition ?: point)
-                        .zoom(20.0)
-                        .build()
-                )
-            }
-        }
-    }*/
-
-        private var isFollowingUser = true
-        private var lastBearing: Double? = null
-
-        private fun setupLocationComponent() {
-            mapView?.getMapboxMap()?.loadStyle(Style.STANDARD) { style ->
-                val locationComponentPlugin = mapView?.location
-                locationComponentPlugin?.enabled = true
-
-                // Set up the location puck with bearing
-                locationComponentPlugin?.locationPuck = LocationPuck2D(
-                    bearingImage = ImageHolder.from(R.drawable.mapbox_user_bearing_icon),
-                    shadowImage = ImageHolder.from(R.drawable.mapbox_user_shadow_icon)
-                )
-
-                // Handle position updates
-                locationComponentPlugin?.addOnIndicatorPositionChangedListener { point ->
-                    userLocation=point
-                    followUser(point)
-                    handleLocationUpdate(point, destinationPoint)
-
-                    if (isFollowingUser && currentCameraPhase == CameraPhase.FOLLOWING_USER) {
-                        followUserWithBearing(point)
-                    }
-                }
-
-                // Handle bearing updates
-                locationComponentPlugin?.addOnIndicatorBearingChangedListener { bearing ->
-                    lastBearing = bearing
-                    if (isFollowingUser && currentCameraPhase == CameraPhase.FOLLOWING_USER) {
-                            followUserWithBearing(Point.fromLngLat(userLocation.longitude(), userLocation.latitude()), bearing)
-                    }
-                }
-
-                // Enable user interaction to toggle following
-                mapView?.gestures?.addOnMoveListener(object : OnMoveListener {
-                    override fun onMove(detector: MoveGestureDetector): Boolean {
-                        if (isFollowingUser) {
-                            isFollowingUser = false
-                        }
-                        return false
-                    }
-
-                    override fun onMoveBegin(detector: MoveGestureDetector) {}
-                    override fun onMoveEnd(detector: MoveGestureDetector) {}
-                })
-            }
-        }
-
-        private fun followUserWithBearing(point: Point, bearing: Double? = lastBearing) {
-            val cameraBuilder = CameraOptions.Builder()
-                .center(point)
-                .zoom(18.0)
-
-            // Apply bearing if available
-            bearing?.let {
-                cameraBuilder.bearing(it)
             }
 
-            mapView?.getMapboxMap()?.easeTo(
-                cameraBuilder.build(),
-                MapAnimationOptions.mapAnimationOptions {
-                    duration(300)  // Shorter duration for smoother tracking
+            // Handle bearing updates
+            locationComponentPlugin?.addOnIndicatorBearingChangedListener { bearing ->
+                lastBearing = bearing
+                if (isFollowingUser && currentCameraPhase == CameraPhase.FOLLOWING_USER) {
+                    followUserWithBearing(Point.fromLngLat(userLocation.longitude(), userLocation.latitude()), bearing)
                 }
-            )
+            }
+
+            // Enable user interaction to toggle following
+            mapView?.gestures?.addOnMoveListener(object : OnMoveListener {
+                override fun onMove(detector: MoveGestureDetector): Boolean {
+                    if (isFollowingUser) {
+                        isFollowingUser = false
+                    }
+                    return false
+                }
+
+                override fun onMoveBegin(detector: MoveGestureDetector) {}
+                override fun onMoveEnd(detector: MoveGestureDetector) {}
+            })
         }
+    }
+
+    private fun followUserWithBearing(point: Point, bearing: Double? = lastBearing) {
+        val cameraBuilder = CameraOptions.Builder()
+            .center(point)
+            .zoom(18.0)
+
+        // Apply bearing if available
+        bearing?.let {
+            cameraBuilder.bearing(it)
+        }
+
+        mapView?.getMapboxMap()?.easeTo(
+            cameraBuilder.build(),
+            MapAnimationOptions.mapAnimationOptions {
+                duration(300)  // Shorter duration for smoother tracking
+            }
+        )
+    }
 
 //..........................................................................................................
 
@@ -646,7 +573,7 @@ class HomeFragment : Fragment() {
 
                             val distanceInMeters = route.distance() ?: 0.0
                             val distanceInKm = distanceInMeters / 1000
-                             // Consider using a non-Activity context for Toast
+                            // Consider using a non-Activity context for Toast
                             context?.let { ctx ->
                                 Toast.makeText(
                                     ctx,
@@ -659,7 +586,7 @@ class HomeFragment : Fragment() {
                 }
 
                 override fun onFailure(call: Call<DirectionsResponse>, t: Throwable) {
-                      context?.let { ctx ->
+                    context?.let { ctx ->
                         Toast.makeText(
                             ctx,
                             "Error fetching route: ${t.message}",
@@ -1123,3 +1050,68 @@ class LocationComponentActivity : AppCompatActivity(){
         }
     }
 }
+
+
+
+
+/*private fun setupLocationComponent() {
+    mapView?.mapboxMap?.loadStyle(Style.STANDARD) { _ ->
+        val locationComponentPlugin = mapView?.location
+        locationComponentPlugin?.enabled = true
+
+        locationComponentPlugin?.locationPuck = LocationPuck2D(
+            //topImage = ImageHolder.from(R.drawable.mapbox_user_icon),
+            bearingImage = ImageHolder.from(R.drawable.mapbox_user_bearing_icon),
+            shadowImage = ImageHolder.from(R.drawable.mapbox_user_shadow_icon)
+        )
+
+        locationComponentPlugin?.addOnIndicatorPositionChangedListener { point ->
+            val currentTime = System.currentTimeMillis()
+
+            handleLocationUpdate(point , destinationPoint)
+
+            // Check minimum update interval
+            if (currentTime - lastUpdateTime < MIN_UPDATE_INTERVAL_MS) {
+                return@addOnIndicatorPositionChangedListener
+            }
+
+            if (lastPosition != null) {
+                val distance = calculateDistance(lastPosition!!, point)
+                val timeDelta = currentTime - lastUpdateTime
+
+                // Ignore sudden large movements within short time window
+                if (distance > MAX_DISPLACEMENT_METERS && timeDelta < SUDDEN_MOVEMENT_THRESHOLD_MS) {
+                    Log.d("Location", "Ignored sudden movement of $distance meters in $timeDelta ms")
+                    return@addOnIndicatorPositionChangedListener
+                }
+
+                // Ignore small movements
+                if (distance < MIN_DISPLACEMENT_METERS) {
+                    return@addOnIndicatorPositionChangedListener
+                }
+
+                // Movement seems valid, update last valid position
+                lastValidPosition = point
+            } else {
+                // First position is considered valid
+                lastValidPosition = point
+                userLocation=point
+            }
+
+            // Update tracking variables
+            lastPosition = point
+            lastUpdateTime = currentTime
+
+            if (currentCameraPhase == CameraPhase.FOLLOWING_USER) {
+                followUser(lastValidPosition ?: point)
+            }
+
+            mapView?.mapboxMap?.easeTo(
+                CameraOptions.Builder()
+                    .center(lastValidPosition ?: point)
+                    .zoom(20.0)
+                    .build()
+            )
+        }
+    }
+}*/
