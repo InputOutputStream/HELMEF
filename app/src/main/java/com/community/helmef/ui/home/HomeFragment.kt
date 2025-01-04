@@ -113,10 +113,6 @@ class HomeFragment : Fragment() {
     private var mapView: MapView? = null
 
     private lateinit var locationPermissionHelper: LocationPermissionHelper
-    private var annotationApi = mapView?.annotations
-    private var pointAnnotationManager = annotationApi?.createPointAnnotationManager()
-    // Create a LineManager if it doesn't exist
-    private var lineAnnotationManager = mapView?.annotations?.createPolylineAnnotationManager()
 
     // Destination coordinates (example)
     private val destinationLon = 11.4436362
@@ -154,7 +150,6 @@ class HomeFragment : Fragment() {
         // Initialize MapView
         mapView = binding.root.findViewById(R.id.mapView)
 
-
         // Load map style and add destination marker
         mapView?.getMapboxMap()?.loadStyleUri(
             Style.MAPBOX_STREETS
@@ -176,17 +171,6 @@ class HomeFragment : Fragment() {
                 routeDrawn = 0;
                 setupLocationComponent()
             }
-            // Configure location component once permissions are granted
-            // Add destination marker
-            addAnnotationToMap(
-                 lon = destinationLon,
-                 lat = destinationLat,
-                 drawableResId = R.drawable.red_marker,
-                 labelText = "Destination"
-            )
-
-            routeDrawn = 0;
-            setupLocationComponent()
         }
 
         // Lorsqu'on clique ou focus sur la barre de recherche
@@ -246,6 +230,25 @@ class HomeFragment : Fragment() {
         return root
     }
 
+//    private fun setupLocationComponent(): Unit {
+//        val locationComponentPlugin = mapView?.location
+//        locationComponentPlugin?.updateSettings {
+//            enabled = true // Activer la localisation
+//            pulsingEnabled = true // Activer l'animation de localisation
+//        }
+//
+//        // Récupérer la dernière position connue
+//        val lastKnownLocation = locationComponentPlugin?.locationProvider?.lastKnownLocation
+//        if (lastKnownLocation != null) {
+//            userLocation = Point.fromLngLat(lastKnownLocation.longitude, lastKnownLocation.latitude)
+//        } else {
+//            // Valeurs par défaut si la localisation est indisponible
+//            userLocation = Point.fromLngLat(0.0, 0.0)
+//        }
+//    }
+
+
+    //Click sur un element du recyclerView gerer ici
     private fun setupRecyclerView() {
         adapter = BoutiqueAdapter(filteredList) { boutiqueLat, boutiqueLng ->
             // Vérifier que la localisation de l'utilisateur est disponible
@@ -324,9 +327,6 @@ class HomeFragment : Fragment() {
         }
     }
 
-    private var lastLocation: Location? = null
-    private val MIN_DISTANCE_THRESHOLD = 10f // meters
-    private val MIN_ACCURACY_THRESHOLD = 20f // meters
 
     @SuppressLint("MissingPermission")
     private fun getUserLocation(onLocationReceived: (Location) -> Unit) {
@@ -462,6 +462,8 @@ class HomeFragment : Fragment() {
     }
 
     private fun addAnnotationToMap(point: Point) {
+        val annotationApi = mapView?.annotations
+        val pointAnnotationManager = annotationApi?.createPointAnnotationManager()
 
         // Convert drawable to bitmap
         val bitmap = BitmapFactory.decodeResource(resources, R.drawable.red_marker)
@@ -546,26 +548,9 @@ class HomeFragment : Fragment() {
             })
     }
 
-
-    private fun clearExistingRouteAndMarkers() {
-        // Clear existing route
-        lineAnnotationManager?.let {
-            it.deleteAll()
-            mapView?.annotations?.removeAnnotationManager(it)
-        }
-
-        // Clear existing markers
-        pointAnnotationManager?.let {
-            it.deleteAll()
-            mapView?.annotations?.removeAnnotationManager(it)
-        }
-
-        // Reset managers
-        lineAnnotationManager = mapView?.annotations?.createPolylineAnnotationManager()
-        pointAnnotationManager = mapView?.annotations?.createPointAnnotationManager()
-    }
-
     private fun drawLine(routeGeometry: String) {
+        // Create a LineManager if it doesn't exist
+        val lineAnnotationManager = mapView?.annotations?.createPolylineAnnotationManager()
 
         // Decode the polyline
         val coordinates = PolylineUtils.decode(routeGeometry, 6)
