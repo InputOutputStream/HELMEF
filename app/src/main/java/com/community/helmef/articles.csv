@@ -1,0 +1,413 @@
+Articles;Description
+Paracétamol;Médicament utilisé pour réduire la fièvre et soulager la douleur légère à modérée.
+Ibuprofène;Anti-inflammatoire non stéroïdien (AINS) utilisé pour traiter la douleur, l'inflammation et la fièvre.
+Aspirine;Médicament analgésique, antipyrétique et anti-inflammatoire, également utilisé pour fluidifier le sang.
+Antihistaminiques;Médicaments utilisés pour traiter les allergies en bloquant l'action de l'histamine.
+Sirop pour la toux;Solution médicamenteuse destinée à soulager la toux sèche ou grasse.
+Thermomètre;Dispositif utilisé pour mesurer la température corporelle.
+Pansements;Matériaux utilisés pour protéger les plaies et favoriser leur cicatrisation.
+Compresses stériles;Tissus propres et stériles utilisés pour nettoyer ou couvrir une plaie.
+Bandages;Bande de tissu utilisée pour maintenir un pansement ou immobiliser une blessure.
+Désinfectant;Produit utilisé pour éliminer les micro-organismes et désinfecter une surface ou une plaie.
+Antiseptique;Substance appliquée sur la peau pour prévenir ou traiter une infection.
+Alcool à 70°;Solution d'éthanol à 70% utilisée pour désinfecter la peau ou le matériel médical.
+Vitamines;Composés organiques essentiels nécessaires au bon fonctionnement du corps.
+Compléments alimentaires;Produits contenant des nutriments pour compléter l'alimentation.
+Crème hydratante;Produit cosmétique qui aide à maintenir l'hydratation de la peau.
+Crème solaire;Produit appliqué sur la peau pour la protéger des rayons UV du soleil.
+Crème pour le visage;Produit cosmétique hydratant ou traitant spécifiquement pour la peau du visage.
+Crème pour les mains;Produit hydratant conçu pour adoucir et protéger les mains.
+Gel antibactérien;Solution en gel utilisée pour désinfecter les mains sans eau.
+Baume à lèvres;Produit utilisé pour hydrater et protéger les lèvres sèches ou gercées.
+Gel pour les muscles;Produit appliqué localement pour soulager les douleurs musculaires.
+Gel contre les piqûres d'insectes;Produit qui calme les démangeaisons et irritations causées par les piqûres.
+Déodorant;Produit utilisé pour réduire les odeurs corporelles en contrôlant la transpiration.
+Savon antiseptique;Savon conçu pour éliminer les bactéries et désinfecter la peau.
+Lotion capillaire;Produit appliqué sur les cheveux ou le cuir chevelu pour traiter des problèmes capillaires.
+Shampoing antipelliculaire;Shampoing formulé pour traiter et prévenir les pellicules.
+Crème anti-âge;Produit conçu pour ralentir les signes visibles du vieillissement cutané.
+Pommade cicatrisante;Crème qui aide à la réparation des plaies ou des cicatrices.
+Poudre de talc;Poudre absorbante utilisée pour réduire l'humidité et apaiser la peau.
+Lotion pour le corps;Produit hydratant appliqué pour nourrir et adoucir la peau.
+Sérum hydratant;Solution concentrée pour hydrater en profondeur la peau.
+Gels pour les yeux;Produits appliqués pour hydrater ou apaiser le contour des yeux.
+Collyres;Gouttes oculaires utilisées pour traiter des irritations ou infections des yeux.
+Lunettes de lecture;Lunettes conçues pour corriger la vision de près.
+Lentilles de contact;Dispositifs optiques placés sur l'œil pour corriger la vision.
+Solution pour lentilles;Liquide utilisé pour nettoyer et conserver les lentilles de contact.
+Crème pour les éruptions cutanées;Produit utilisé pour apaiser et traiter les irritations cutanées.
+Lotion pour les pieds;Produit hydratant spécialement conçu pour la peau des pieds.
+Crème antifongique;Produit destiné à traiter les infections fongiques de la peau.
+Crème contre les brûlures;Produit qui apaise et soigne les brûlures légères.
+Désinfectant pour les mains;Produit pour désinfecter les mains en l'absence de savon et d'eau.
+Sérum physiologique;Solution saline utilisée pour nettoyer les yeux, le nez ou les plaies.
+Solution de rinçage buccal;Liquide utilisé pour l'hygiène buccale et réduire les bactéries.
+Brosses à dents;Outil utilisé pour nettoyer les dents et les gencives.
+Dentifrice;Pâte ou gel utilisé avec une brosse à dents pour nettoyer les dents.
+Fil dentaire;Fil fin utilisé pour enlever les débris alimentaires entre les dents.
+Coton-tiges;Petit bâtonnet avec du coton aux extrémités pour l'hygiène ou le maquillage.
+Ciseaux pour ongles;Outils utilisés pour couper les ongles des mains ou des pieds.
+Coupe-ongles;Accessoire utilisé pour tailler les ongles.
+Crème pour les hémorroïdes;Produit destiné à apaiser et traiter les symptômes des hémorroïdes.
+Médicaments pour les allergies;Traitements pour réduire ou éliminer les réactions allergiques.
+Médicaments contre la grippe;Médicaments visant à traiter les symptômes de la grippe.
+Médicaments contre le rhume;Traitements pour soulager les symptômes du rhume.
+Médicaments contre les nausées;Médicaments pour prévenir ou traiter les nausées et vomissements.
+Médicaments contre les maux de tête;Traitements pour soulager les céphalées.
+Médicaments pour l'indigestion;Traitements pour faciliter la digestion ou réduire les brûlures d'estomac.
+Médicaments contre la diarrhée;Produits pour stopper ou réduire les diarrhées.
+Médicaments contre la constipation;Traitements pour faciliter le transit intestinal.
+Médicaments pour les douleurs menstruelles;Antalgiques pour soulager les douleurs pendant les menstruations.
+Médicaments contre les douleurs musculaires;Produits pour soulager les douleurs ou crampes musculaires.
+Médicaments pour les douleurs articulaires;Traitements pour apaiser les douleurs dans les articulations.
+Oxygène en bouteille;Oxygène stocké sous pression pour usage médical.
+Tensiomètre;Dispositif pour mesurer la pression artérielle.
+Gants médicaux;Gants utilisés pour protéger contre les contaminations médicales.
+Masques chirurgicaux;Masques jetables pour limiter la propagation des infections.
+Compresses froides;Poches froides pour réduire l'inflammation ou la douleur.
+Compresses chaudes;Poches chaudes utilisées pour détendre les muscles ou soulager la douleur.
+Crème contre l'acné;Traitement pour réduire et prévenir les boutons d'acné.
+Antiviraux;Médicaments pour traiter ou prévenir les infections virales.
+Médicaments pour la tension artérielle;Traitements pour réguler ou abaisser la pression artérielle.
+Médicaments pour la digestion;Produits qui facilitent la digestion et soulagent les troubles gastro-intestinaux.
+Body bébé;Sous-vêtement une pièce pour bébé, couvrant le haut du corps et fermant entre les jambes.
+Pyjama bébé;Vêtement confortable pour dormir, couvrant tout le corps du bébé.
+Chaussettes bébé;Petits vêtements pour protéger et garder au chaud les pieds du bébé.
+Bonnet bébé;Couvre-chef utilisé pour garder la tête du bébé au chaud.
+Gants bébé;Petits gants pour protéger les mains du bébé du froid.
+Bavoir;Accessoire placé autour du cou pour protéger les vêtements pendant les repas.
+Tétine;Objet en silicone ou caoutchouc que le bébé suce pour se calmer.
+Couches;Articles absorbants portés par les bébés pour retenir l'urine et les selles.
+Couverture;Pièce de tissu utilisée pour couvrir et réchauffer le bébé.
+Gigoteuse;Sac de couchage pour bébé qui permet de dormir en toute sécurité.
+Draps de lit bébé;Ensemble de linge destiné au matelas d'un lit pour bébé.
+Couverture en laine;Couverture chaude fabriquée en laine pour protéger du froid.
+Pyjama en coton;Vêtement de nuit doux en coton pour assurer le confort du bébé.
+Ensemble de naissance;Vêtements et accessoires spécialement conçus pour les nouveau-nés.
+Robe de naissance;Petite robe conçue pour être portée par les bébés à la naissance.
+Ensemble bébé;Lot de vêtements assortis pour habiller un bébé.
+Salopette bébé;Vêtement composé d'un pantalon avec des bretelles pour bébé.
+Pantalon bébé;Bas de vêtement destiné aux bébés.
+Vêtements en laine pour bébé;Vêtements fabriqués en laine pour tenir les bébés au chaud.
+Moufles bébé;Petits gants sans séparation pour protéger les mains du bébé.
+Pantalon en coton;Bas confortable en coton adapté pour les bébés.
+Cache-couche;Sous-vêtement bébé qui s'attache entre les jambes.
+Poussette;Équipement roulant pour transporter un bébé lors de promenades.
+Sac à langer;Sac conçu pour transporter les affaires du bébé, comme les couches et vêtements.
+Cale-bébé;Accessoire utilisé pour maintenir le bébé dans une position sécurisée.
+Berceau;Petit lit pour les nourrissons, souvent à bascule.
+Lit bébé;Lit sécurisé conçu pour les bébés.
+Transat bébé;Siège inclinable où le bébé peut se reposer ou jouer.
+Siège-auto bébé;Siège de sécurité installé dans une voiture pour les bébés.
+Tapis de jeu;Tapis doux conçu pour que les bébés puissent jouer en toute sécurité.
+Peluche;Jouet doux en tissu, souvent utilisé pour rassurer le bébé.
+Doudou;Objet doux et réconfortant auquel le bébé s'attache.
+Hochet;Jouet qui fait du bruit lorsque secoué, utilisé pour stimuler les sens du bébé.
+Trousse de toilette bébé;Trousse contenant les produits d'hygiène essentiels pour bébé.
+Crème pour bébé;Crème hydratante douce adaptée à la peau sensible des bébés.
+Shampooing pour bébé;Produit doux pour laver les cheveux des bébés sans irriter les yeux.
+Brosse à cheveux bébé;Brosse douce pour coiffer les cheveux délicats des bébés.
+Serviette bébé;Serviette douce et absorbante pour sécher le bébé après le bain.
+Rideau de chambre bébé;Rideau décoratif ou occultant pour la chambre du bébé.
+Mobile musical;Objet suspendu qui joue de la musique pour apaiser le bébé.
+Chiffon de bain;Petit linge doux pour nettoyer délicatement le bébé.
+Coussin allaitement;Coussin utilisé pour soutenir le bébé pendant l'allaitement.
+Matelas bébé;Matelas spécialement conçu pour le lit ou le berceau d'un bébé.
+Plan à langer;Surface utilisée pour changer les couches du bébé.
+Bol;Petit récipient utilisé pour les repas des bébés.
+Cuillère bébé;Cuillère douce adaptée à la bouche des bébés.
+Bouteille d'allaitement;Biberon utilisé pour nourrir les bébés au lait maternel ou infantile.
+Bavoir en silicone;Bavoir résistant et facile à nettoyer, utilisé pendant les repas.
+Sac de couchage bébé;Sac conçu pour garder le bébé au chaud pendant le sommeil.
+Ensemble de linge de lit;Ensemble comprenant des draps, couvertures et taies pour lit bébé.
+Tapis d'éveil;Tapis conçu pour stimuler les sens et le développement des bébés.
+Manteau bébé;Vêtement d'extérieur chaud pour protéger le bébé du froid.
+Pull bébé;Haut chaud pour bébé, souvent en laine ou en coton.
+Chaussures bébé;Petits souliers conçus pour les bébés.
+Cahier;Carnet utilisé pour écrire ou prendre des notes.
+Livre;Ouvrage contenant du texte et des illustrations pour lire ou apprendre.
+Sac de classe;Sac utilisé pour transporter les fournitures scolaires.
+Crayon;Outil d'écriture ou de dessin, souvent en graphite ou en bois.
+Bic;Stylo à bille pour écrire.
+Stylo;Instrument d'écriture contenant de l'encre.
+Couleur;Crayons ou feutres utilisés pour dessiner ou colorier.
+Feutre;Outil de dessin avec une pointe en fibre imbibée d'encre.
+Format;Taille ou dimensions d'une feuille ou d'un support papier.
+Ardoise;Surface réutilisable pour écrire, souvent utilisée à l'école.
+Tableau;Surface verticale pour écrire ou dessiner, souvent utilisée en classe.
+Chaises;Sièges avec dossier, souvent utilisés pour s'asseoir autour d'une table.
+Tables;Meubles plats sur pieds servant à poser des objets ou manger.
+Canapés;Assises rembourrées pour plusieurs personnes, souvent dans un salon.
+Fauteuils;Sièges individuels confortables avec dossier et accoudoirs.
+Lits;Meubles sur lesquels on dort, composés d'un sommier et d'un matelas.
+Matelas;Coussin épais placé sur un lit pour dormir.
+Armoires;Meubles de rangement fermés pour vêtements ou objets divers.
+Commodes;Meubles bas avec tiroirs pour ranger des affaires.
+Étagères;Meubles ouverts composés de planches pour ranger ou exposer des objets.
+Buffets;Meubles bas pour ranger la vaisselle ou les ustensiles de cuisine.
+Bibliothèques;Meubles avec étagères pour ranger des livres.
+Meubles TV;Meubles bas conçus pour poser et organiser une télévision et ses accessoires.
+Lampes;Accessoires d'éclairage portatifs ou fixes.
+Lustres;Éclairages suspendus au plafond, souvent décoratifs.
+Tapis;Revêtement de sol textile servant de décoration ou d'isolant.
+Rideaux;Tissus suspendus devant les fenêtres pour la décoration ou pour occulter la lumière.
+Coussins;Accessoires rembourrés pour le confort ou la décoration.
+Miroirs;Surfaces réfléchissantes en verre servant à voir son reflet.
+Cadres photo;Supports pour encadrer et exposer des photos.
+Accessoires de rangement;Objets servant à organiser et stocker divers articles.
+Tabourets;Sièges sans dossier souvent plus petits et faciles à déplacer.
+Bureaux;Tables de travail souvent utilisées dans les bureaux ou les maisons.
+Coiffeuses;Meubles avec miroir et tiroirs utilisés pour se maquiller.
+Tables de chevet;Petites tables placées près du lit pour poser des objets.
+Meubles à chaussures;Meubles conçus pour ranger les chaussures.
+Consoles d'entrée;Tables étroites placées dans l'entrée pour poser des objets décoratifs.
+Bancs;Assises longues sans dossier, souvent pour plusieurs personnes.
+Paravents;Panneaux mobiles servant de séparation ou de décoration.
+Coffres de rangement;Meubles fermés permettant de stocker divers objets.
+Poufs;Assises rembourrées, souvent petites et mobiles.
+Tables basses;Petites tables placées devant un canapé dans le salon.
+Meubles de jardin;Meubles conçus pour l'extérieur comme les chaises et tables.
+Chaises pliantes;Chaises qui peuvent être pliées pour un rangement facile.
+Chaises hautes;Sièges élevés, souvent utilisés pour les repas.
+Bars et tabourets de bar;Meubles pour servir des boissons avec des sièges hauts adaptés.
+Meubles sous lavabo;Meubles pour organiser l'espace sous un lavabo.
+Colonnes de rangement;Meubles étroits avec étagères pour maximiser le rangement.
+Vitrines;Meubles avec des portes en verre pour exposer des objets.
+Buffets hauts;Buffets de grande hauteur pour offrir plus de rangement.
+Tables extensibles;Tables pouvant être agrandies grâce à un mécanisme extensible.
+Plafonniers;Éclairages fixes installés au plafond.
+Appliques murales;Éclairages fixés sur les murs.
+Guirlandes lumineuses;Fils lumineux décoratifs pour éclairer ou décorer un espace.
+Stores enrouleurs;Rideaux enroulables pour couvrir les fenêtres.
+Horloges murales;Horloges fixées au mur pour afficher l'heure.
+Plantes artificielles;Décorations imitant des plantes naturelles.
+Paniers de rangement;Contenants souvent en osier ou tissu pour stocker des objets.
+Dessous de verre;Accessoires placés sous les verres pour protéger les surfaces.
+Dessus de lit;Couverture décorative placée sur le lit.
+Housses de canapé;Couvrures en tissu pour protéger ou décorer les canapés.
+Clous;Petites tiges métalliques utilisées pour fixer des objets.
+Vis;Éléments métalliques filetés pour l'assemblage.
+Marteaux;Outils utilisés pour enfoncer des clous.
+Tournevis;Outils servant à visser ou dévisser.
+Clés à molette;Outils réglables pour serrer ou desserrer des boulons.
+Ruban adhésif;Bande collante utilisée pour fixer des objets.
+Peinture;Produit appliqué sur des surfaces pour les décorer ou les protéger.
+Pinceaux;Outils utilisés pour appliquer de la peinture.
+Cadenas;Dispositifs de verrouillage portatifs.
+Câbles électriques;Conducteurs permettant de transmettre l'électricité.
+Tuyaux;Conduits permettant le passage de liquides ou de gaz.
+Gants de protection;Accessoires pour protéger les mains.
+Échelles;Outils permettant d'accéder à des hauteurs.
+Perceuses;Outils électriques utilisés pour percer des trous.
+Colles;Substances adhésives pour fixer des objets ensemble.
+Ampoules;Dispositifs d'éclairage produisant de la lumière.
+Scies;Outils pour couper du bois, du métal ou du plastique.
+Niveau à bulle;Outil pour vérifier l'horizontalité ou la verticalité.
+Ponceuses;Outils pour lisser des surfaces.
+Rouleaux de peinture;Outils pour appliquer de la peinture sur de grandes surfaces.
+Serres-joints;Outils pour maintenir des objets ensemble pendant le travail.
+Fils de fer;Fils métalliques utilisés pour attacher ou fixer.
+Chaînes métalliques;Assemblages de maillons métalliques.
+Crochets;Éléments utilisés pour suspendre des objets.
+Équerres métalliques;Supports métalliques pour fixer des étagères.
+Mèches de perceuse;Outils insérés dans une perceuse pour percer des trous.
+Douilles électriques;Pièces permettant de connecter les ampoules.
+Interrupteurs;Dispositifs pour allumer ou éteindre un circuit électrique.
+Multiprises;Prises électriques multiples permettant de connecter plusieurs appareils.
+Ventilateurs muraux;Appareils fixés au mur pour ventiler un espace.
+Tuyaux d’arrosage;Conduits souples pour arroser les plantes.
+Robinets;Dispositifs permettant d'ouvrir ou fermer l'écoulement de l'eau.
+Joints de plomberie;Éléments pour assurer l'étanchéité des raccords de plomberie.
+Colle à PVC;Adhésif pour assembler des tuyaux en PVC.
+Bâches de protection;Toiles utilisées pour protéger des surfaces.
+Charnières;Pièces métalliques permettant l'ouverture de portes ou fenêtres.
+Moto;Véhicule à deux roues motorisé.
+Voiture;Véhicule motorisé à quatre roues destiné au transport de personnes.
+Tomate;Légume-fruit rouge utilisé dans divers plats.
+Carotte;Légume racine orange riche en vitamines.
+Oignons;Légume bulbe utilisé pour assaisonner les plats.
+Ail;Condiment à saveur forte utilisé pour relever les plats.
+Poivrons;Légume coloré et croquant, doux ou épicé.
+Aubergines;Légume violet allongé, souvent utilisé dans les plats mijotés.
+Courgettes;Légume vert tendre, souvent cuisiné en ratatouille.
+Concombre;Légume croquant, souvent utilisé dans les salades.
+Laitue;Feuilles vertes utilisées pour préparer des salades.
+Chou;Légume rond à feuilles vertes ou blanches.
+Radis;Légume racine croquant et piquant.
+Choux-fleurs;Légume blanc en forme de fleur, riche en vitamines.
+Pommes de terre;Légume racine, base de nombreux plats.
+Patates douces;Tubercule sucré à chair orange, riche en fibres.
+Haricots verts;Légume en gousses vertes, tendre et croquant.
+Poireaux;Légume long et vert, utilisé dans les soupes et potages.
+Banane;Fruit tropical allongé à chair douce et sucrée.
+Orange;Agrume juteux, riche en vitamine C.
+Mangue;Fruit tropical à chair sucrée et parfumée.
+Ananas;Fruit tropical à peau dure et chair juteuse.
+Papaye;Fruit tropical doux et orangé.
+Citron;Agrume acide, souvent utilisé en jus ou pour assaisonner.
+Pêche;Fruit à chair douce, juteuse et peau duveteuse.
+Prune;Petit fruit rond à peau lisse, doux ou acidulé.
+Fraises;Petits fruits rouges sucrés et parfumés.
+Pastèque;Gros fruit à chair rouge, très rafraîchissant.
+Melon;Fruit rond et sucré, souvent consommé en été.
+Grenade;Fruit à graines juteuses et légèrement acidulées.
+Noix de coco;Fruit tropical à chair blanche et coque dure.
+Litchi;Petit fruit tropical à chair blanche sucrée.
+Poires;Fruit doux et juteux en forme de poire.
+Pommes;Fruit croquant, sucré ou acidulé.
+Raisins;Petits fruits en grappes, utilisés pour le vin ou en dessert.
+Figues;Fruits sucrés et charnus avec une peau fine.
+Abricots;Fruits orangés, doux et juteux.
+Glace;Dessert froid et sucré à base de crème ou de lait.
+Pizza;Plat italien composé d'une pâte garnie de sauce tomate, fromage et divers ingrédients.
+Shawarma;Plat de viande grillée enroulée dans un pain plat.
+Eru;Plat africain à base de feuilles d'eru et de viande ou poisson fumé.
+Dolet;Plat africain à base de pâte de maïs ou de manioc.
+Riz;Céréale souvent utilisée comme base de plats.
+Soupe;Plat liquide chaud à base de légumes, viandes ou bouillon.
+Salade;Plat composé de légumes crus, souvent assaisonné.
+Poulet rôti;Poulet cuit au four ou à la broche.
+Bœuf grillé;Viande de bœuf cuite sur un grill.
+Poisson grillé;Poisson cuit au grill ou au feu.
+Crevettes;Fruits de mer consommés grillés, frits ou en sauce.
+Couscous;Plat d'origine nord-africaine à base de semoule.
+Spaghetti;Pâtes longues originaires d'Italie.
+Lasagnes;Plats italiens composés de couches de pâtes, viande et sauce béchamel.
+Paella;Plat espagnol à base de riz, fruits de mer et légumes.
+Brochettes;Morceaux de viande ou légumes enfilés sur des bâtons et grillés.
+Frites;Pommes de terre coupées et frites dans l'huile.
+Purée;Pommes de terre cuites et écrasées avec du beurre et du lait.
+Légumes sautés;Légumes cuits rapidement dans une poêle.
+Ratatouille;Plat provençal à base de légumes mijotés.
+Quiche;Tarte salée garnie d'œufs, crème et autres ingrédients.
+Sandwich;Pain garni de divers ingrédients.
+Burger;Sandwich chaud garni de viande, fromage et légumes.
+Omelette;Plat à base d'œufs battus cuits à la poêle.
+Croque-monsieur;Sandwich chaud au jambon et fromage.
+Sushis;Spécialités japonaises à base de riz et de poisson cru.
+Tacos;Plat mexicain composé de tortillas garnies.
+Wraps;Galettes roulées garnies de légumes ou viande.
+Risotto;Plat italien crémeux à base de riz.
+Nems;Rouleaux frits garnis de légumes ou viande.
+Raviolis;Pâtes farcies originaires d'Italie.
+Gnocchis;Petites pâtes italiennes à base de pommes de terre.
+Chili con carne;Plat épicé à base de viande hachée et haricots rouges.
+Saucisses;Préparation de viande hachée dans un boyau.
+Ragoût;Plat mijoté avec viande, légumes et sauce.
+Tapas;Petites portions d'origine espagnole servies en apéritif.
+Fondue;Plat consistant à faire fondre du fromage ou du chocolat.
+Raclette;Plat à base de fromage fondu accompagné de pommes de terre et charcuterie.
+Laptop;Ordinateur portable compact conçu pour un usage mobile.
+Téléphone;Appareil de communication permettant les appels, messages et autres fonctionnalités multimédias.
+Chargeur;Dispositif utilisé pour recharger la batterie d'un appareil électronique.
+Clé USB;Périphérique de stockage portable utilisé pour transférer des fichiers.
+Télécommande;Dispositif permettant de contrôler à distance des appareils électroniques.
+Air pod;Écouteurs sans fil produits par Apple.
+Écouteur;Petit dispositif audio porté dans les oreilles pour écouter des sons ou de la musique.
+Souris;Dispositif de pointage pour contrôler le curseur d'un ordinateur.
+Baffle;Appareil qui amplifie et diffuse le son.
+Imprimante;Appareil permettant d'imprimer des documents et des images sur papier.
+Photocopieuse;Machine permettant de reproduire des copies d'un document.
+Disques durs externes;Périphériques de stockage externes pour sauvegarder des fichiers.
+SSD;Disque de stockage rapide utilisant la mémoire flash pour améliorer les performances.
+Claviers;Périphérique d'entrée utilisé pour taper des caractères et des commandes sur un ordinateur.
+Tapis de souris;Surface lisse utilisée pour améliorer le déplacement de la souris.
+Moniteurs;Écrans utilisés pour afficher les informations d'un ordinateur.
+Onduleurs;Appareils permettant de fournir une alimentation de secours en cas de coupure électrique.
+Adaptateurs HDMI/VGA/USB;Dispositifs convertissant les signaux vidéo ou de connexion entre différents ports.
+Batteries pour ordinateurs;Sources d'énergie portables pour alimenter un ordinateur portable.
+Projecteurs;Appareils permettant de projeter des images ou des vidéos sur une surface.
+Caméras web;Périphériques permettant la capture vidéo pour les appels et enregistrements.
+Microphones;Appareils servant à capter et amplifier le son.
+Haut-parleurs Bluetooth;Dispositifs sans fil permettant de diffuser du son via Bluetooth.
+Routeurs Wi-Fi;Appareils fournissant un réseau Internet sans fil aux appareils connectés.
+Switch Ethernet;Appareil réseau permettant de connecter plusieurs périphériques via des câbles Ethernet.
+Câbles Ethernet;Câbles servant à connecter des appareils pour la transmission de données réseau.
+Cartouches d'encre;Réservoirs contenant de l'encre pour imprimantes.
+Toners;Poudres utilisées dans les imprimantes laser pour imprimer des documents.
+Supports pour ordinateurs;Accessoires permettant de surélever ou positionner un ordinateur.
+Stations d'accueil;Dispositifs permettant de connecter plusieurs périphériques à un ordinateur portable.
+Clé HDMI;Appareil permettant de diffuser du contenu sur un écran via un port HDMI.
+Scanner;Appareil qui numérise des documents pour les transformer en fichiers numériques.
+Tablette graphique;Outil permettant de dessiner ou écrire numériquement.
+Écran tactile;Écran réagissant au toucher pour interagir directement avec un appareil.
+Hub USB;Dispositif permettant d'étendre le nombre de ports USB disponibles.
+Adaptateur Wi-Fi;Accessoire permettant d'ajouter une connexion sans fil à un appareil.
+Carte mère;Circuit imprimé central qui relie tous les composants d'un ordinateur.
+Processeur;Unité centrale de traitement qui exécute les commandes d'un ordinateur.
+RAM;Mémoire vive utilisée pour stocker temporairement les données en cours de traitement.
+Carte graphique;Composant responsable de l'affichage et du traitement des graphiques.
+Alimentation;Unité fournissant l'énergie nécessaire pour alimenter les composants d'un ordinateur.
+Boîtier PC;Enveloppe contenant les composants internes d'un ordinateur.
+Ventilateur;Dispositif permettant de refroidir les composants électroniques.
+Lecteur de cartes SD;Appareil permettant de lire ou écrire sur des cartes mémoire SD.
+Batterie externe;Dispositif portable permettant de recharger des appareils électroniques.
+Chargeur solaire;Chargeur utilisant l'énergie solaire pour recharger des appareils.
+Support de téléphone;Accessoire permettant de maintenir un téléphone en position fixe.
+Station de charge sans fil;Dispositif permettant de recharger les appareils compatibles sans câble.
+Adaptateur secteur;Accessoire permettant de brancher un appareil électronique sur une prise électrique.
+Convertisseur USB;Dispositif permettant de convertir un port USB pour d'autres usages ou types de connecteurs.
+Pain;Produit de boulangerie à base de farine, d'eau, de levure et de sel.
+Croissants;Viennoiseries en forme de croissant, fabriquées avec de la pâte feuilletée et du beurre.
+Gâteaux;Desserts sucrés composés de farine, sucre, œufs et autres ingrédients.
+Baguettes;Pain français allongé et croustillant.
+Pains spéciaux;Variétés de pains réalisés avec des farines différentes ou enrichis d'ingrédients.
+Pain complet;Pain préparé avec de la farine complète, riche en fibres.
+Pain de mie;Pain moelleux, souvent utilisé pour les sandwichs.
+Brioche;Pain sucré et léger, enrichi en beurre et en œufs.
+Pain au chocolat;Viennoiserie rectangulaire garnie de chocolat.
+Chaussons aux pommes;Viennoiseries garnies de compote de pommes.
+Beignets;Pâte frite souvent sucrée et parfois garnie.
+Donuts;Beignets en forme d'anneau, souvent glacés ou garnis.
+Éclairs;Pâtisseries allongées garnies de crème pâtissière et nappées de glaçage.
+Tartes;Desserts constitués d'une pâte garnie de fruits ou de crème.
+Torsades;Viennoiseries feuilletées en forme torsadée.
+Madeleines;Petits gâteaux moelleux en forme de coquillage.
+Financiers;Petits gâteaux à base d'amandes.
+Macarons;Petits biscuits ronds croquants à l'extérieur, garnis de crème.
+Muffins;Petits gâteaux individuels, souvent garnis de pépites de chocolat ou de fruits.
+Brownies;Gâteaux au chocolat fondants coupés en carrés.
+Cookies;Biscuits ronds et croquants, souvent garnis de pépites de chocolat.
+Meringues;Desserts à base de blancs d'œufs et de sucre, cuits au four.
+Tiramisu;Dessert italien composé de mascarpone, café et biscuits imbibés.
+Mille-feuilles;Pâtisserie feuilletée garnie de crème pâtissière.
+Crêpes;Pâtes fines cuites à la poêle, sucrées ou salées.
+Galettes des rois;Pâtisserie traditionnelle composée de pâte feuilletée et de frangipane.
+Choux à la crème;Petits choux garnis de crème pâtissière.
+Religieuses;Pâtisseries composées de deux choux superposés et garnis de crème.
+Viennoiseries;Ensemble de produits de boulangerie sucrés (croissants, pains au chocolat, etc.).
+Flans pâtissiers;Desserts à base de pâte brisée garnie de crème aux œufs.
+Cakes;Gâteaux moelleux souvent agrémentés de fruits ou de chocolat.
+Pains aux raisins;Viennoiseries roulées garnies de raisins secs et de crème.
+Pains pita;Pains plats originaires du Moyen-Orient.
+Bagels;Pains en forme d'anneau souvent garnis pour des sandwichs.
+Kouglofs;Brioches alsaciennes en forme de couronne.
+Gaufres;Pâtisseries croustillantes cuites dans un moule à alvéoles.
+Chocolatines;Synonyme régional de pain au chocolat.
+Pastels de nata;Tartelettes portugaises garnies de crème pâtissière.
+Brioches tressées;Brioche en forme de tresse.
+Panettones;Brioches italiennes garnies de fruits secs.
+Tartes aux fruits;Tartes garnies de fruits frais.
+Roulés à la cannelle;Pâtisseries roulées garnies de cannelle et de sucre.
+Biscuits sablés;Petits biscuits friables à base de farine, beurre et sucre.
+Épices;Ingrédients utilisés pour assaisonner ou parfumer les plats.
+Jus;Boissons obtenues à partir de fruits pressés.
+Jus naturels;Boissons sans additifs, à base de fruits frais.
+Vinaigre;Liquide acide utilisé pour assaisonner ou conserver.
+Miel;Substance sucrée produite par les abeilles.
+Beurre de cacahuète;Pâte obtenue à partir de cacahuètes broyées.
+Pâte d'amande;Mélange sucré d'amandes et de sucre.
+Flocons d'avoine;Céréales complètes souvent consommées au petit-déjeuner.
+Céréales;Graines ou préparations pour le petit-déjeuner.
+Confiture;Préparation sucrée de fruits cuits et de sucre.
+Sauce soja;Condiment salé d'origine asiatique.
+Huile d'olive;Huile extraite des olives, utilisée en cuisine.
+Mayonnaise;Sauce crémeuse à base d'œufs, d'huile et de moutarde.
+Moutarde;Condiment épicé à base de graines de moutarde.
+Sauce tomate;Sauce à base de tomates cuisinées.
+Légumineuses (lentilles, pois chiches);Graines comestibles riches en protéines végétales.
+Chocolat;Produit à base de cacao, souvent sucré.
+Bonbons;Friandises sucrées aux saveurs variées.
+Chips;Tranches de pommes de terre frites et salées.
+Biscuits;Petits gâteaux secs souvent sucrés.
+Pâtes à tartiner;Préparation sucrée à étaler sur du pain ou des crêpes.

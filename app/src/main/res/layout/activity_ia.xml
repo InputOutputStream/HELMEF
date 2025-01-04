@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- AppBar (reste fixe en haut) -->
+    <LinearLayout
+        android:id="@+id/idLayout1"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:layout_alignParentTop="true">
+        <ImageView
+            android:id="@+id/buttonBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:tint="?attr/iconTint"
+            android:layout_marginTop="8dp"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:src="@drawable/baseline_arrow_back_ios_new_24"
+            android:layout_gravity="center"
+            android:layout_marginStart="16dp" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="0.5" />
+
+        <TextView
+            android:id="@+id/titleTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="HELMEF Chatbot"
+            style="@style/TextColor"
+            android:layout_marginTop="8dp"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:layout_marginStart="24dp" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_below="@id/idLayout1"
+        android:background="@color/black_sombre"
+        android:layout_marginTop="4dp"/>
+
+    <!-- Zone de contenu -->
+    <ScrollView
+        android:id="@+id/scrollviewText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/idLayout1"
+        android:layout_above="@+id/layout2">
+
+        <LinearLayout
+            android:id="@+id/layoutText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_gravity="center"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="16dp"
+                style="@style/TextColor"
+                android:text="Décris un object et je te donne son nom"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+
+    </ScrollView>
+
+    <!-- Barre inférieure -->
+    <LinearLayout
+        android:id="@+id/layout2"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/searchBar"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:hint="Message"
+            android:background="@drawable/search_bar_background"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="8dp"
+            android:paddingStart="16dp"
+            style="@style/TextColor"
+            android:paddingEnd="16dp"
+            android:textColorHint="#B3B3B3"
+            android:inputType="text"
+            android:textSize="14sp"
+            android:layout_gravity="center" />
+
+        <LinearLayout
+            android:id="@+id/boutonSend"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="16dp"
+            android:layout_gravity="center"
+            android:orientation="horizontal"
+            android:foreground="?android:attr/selectableItemBackground"
+            android:background="@drawable/search_bar_background">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                app:tint="?attr/iconTint"
+                android:layout_marginStart="8dp"
+                android:src="@drawable/baseline_arrow_upward_24" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_messages"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/layout2"
+        android:layout_below="@+id/idLayout1"
+        tools:itemCount="4"
+        android:layout_marginTop="8dp"
+        android:visibility="gone"
+        tools:listitem="@layout/message_item" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="8dp"
+        android:background="#42A5F5"
+        android:id="@+id/dark_divider"/>
+
+</RelativeLayout>
+

@@ -1,0 +1,787 @@
+IdProduit,NomProduit,Description,NomCategorie
+1,Connexion,,Specialiste dans les outilis informatiques
+2,cles usb,,Specialiste dans les outilis informatiques
+3,Pain,,Spécialiste des pains et pâtisseries
+4,Croissants,,Spécialiste des pains et pâtisseries
+5,Pains spéciaux,,Spécialiste des pains et pâtisseries
+6,Pain complet,,Spécialiste des pains et pâtisseries
+7,Pain de mie,,Spécialiste des pains et pâtisseries
+8,Brioche,,Spécialiste des pains et pâtisseries
+9,Pain au chocolat,,Spécialiste des pains et pâtisseries
+10,Chaussons aux pommes,,Spécialiste des pains et pâtisseries
+11,Beignets,,Spécialiste des pains et pâtisseries
+12,Donuts,,Spécialiste des pains et pâtisseries
+13,Éclairs,,Spécialiste des pains et pâtisseries
+14,Tartes,,Spécialiste des pains et pâtisseries
+15,Torsades,,Spécialiste des pains et pâtisseries
+16,Madeleines,,Spécialiste des pains et pâtisseries
+17,Financiers,,Spécialiste des pains et pâtisseries
+18,Macarons,,Spécialiste des pains et pâtisseries
+19,Muffins,,Spécialiste des pains et pâtisseries
+20,Brownies,,Spécialiste des pains et pâtisseries
+21,Cookies,,Spécialiste des pains et pâtisseries
+22,Meringues,,Spécialiste des pains et pâtisseries
+23,Tiramisu,,Spécialiste des pains et pâtisseries
+24,Mille- feuilles,,Spécialiste des pains et pâtisseries
+25,Crêpes,,Spécialiste des pains et pâtisseries
+26,Galettes des rois,,Spécialiste des pains et pâtisseries
+27,Choux à la crème,,Spécialiste des pains et pâtisseries
+28,Religieuses,,Spécialiste des pains et pâtisseries
+29,Viennoiseries,,Spécialiste des pains et pâtisseries
+30,Flans pâtissiers,,Spécialiste des pains et pâtisseries
+31,Cakes,,Spécialiste des pains et pâtisseries
+32,Pains aux raisins,,Spécialiste des pains et pâtisseries
+33,Pizzas miniatures,,Spécialiste des pains et pâtisseries
+34,Repas,,Specialise dans la nouriture
+35,boissons,,Specialise dans la nouriture
+36,Tomate,,Produit alimentaires
+37,jus,,Produit alimentaires
+38,jus naturels,,Produit alimentaires
+39,Ail,,Produit alimentaires
+40,Poivrons,,Produit alimentaires
+41,Aubergines,,Produit alimentaires
+42,Courgettes,,Produit alimentaires
+43,Concombre,,Produit alimentaires
+44,Laitue,,Produit alimentaires
+45,Chou,,Produit alimentaires
+46,Radis,,Produit alimentaires
+47,Choux- fleurs,,Produit alimentaires
+48,Poireaux,,Produit alimentaires
+49,Haricots verts,,Produit alimentaires
+50,Pommes de terre,,Produit alimentaires
+51,Patates douces,,Produit alimentaires
+52,Banane,,Produit alimentaires
+53,Beurre de cacahuète,,Produit alimentaires
+54,Pâte d'amande,,Produit alimentaires
+55,Flocons d'avoine,,Produit alimentaires
+56,Céréales,,Produit alimentaires
+57,Confiture,,Produit alimentaires
+58,Sauce soja,,Produit alimentaires
+59,Herbes fraîches,,Produit alimentaires
+60,Cresson,,Produit alimentaires
+61,Basilic,,Produit alimentaires
+62,Orange,,Fruits
+63,Mangue,,Fruits
+64,Ananas,,Fruits
+65,Papaye,,Fruits
+66,Citron,,Fruits
+67,Pêche,,Fruits
+68,Prune,,Fruits
+69,Fraises,,Fruits
+70,Pastèque,,Fruits
+71,Melon,,Fruits
+72,Grenade,,Fruits
+73,Noix de coco,,Fruits
+74,Litchi,,Fruits
+75,Poires,,Fruits
+76,Pommes,,Fruits
+77,Raisins,,Fruits
+78,Figues,,Fruits
+79,Abricots,,Fruits
+80,Fèves,,Fruits
+81,Pois cassés,,Fruits
+82,Lentilles,,Fruits
+83,Amandes,,Fruits
+84,Noisettes,,Fruits
+85,Cacahuètes,,Fruits
+86,Dattes,,Fruits
+87,Figues sèches,,Fruits
+88,Pois chiches,,Fruits
+89,Vinaigre,,Fruits
+90,sapins,,Fruits
+91,guillande,,Fruits
+92,decoration,,Fruits
+93,cahier,,Fruits
+94,bic,,Fruits
+95,Laptop,,Grossite en informatique
+96,telephone,,Grossite en informatique
+97,chargeur,,Grossite en informatique
+98,cle usb,,Grossite en informatique
+99,telecommande,,Grossite en informatique
+100,air pod,,Grossite en informatique
+101,ecouteur,,Grossite en informatique
+102,bafle,,Grossite en informatique
+103,Robe,,Accessoire de mode
+104,tenis,,Accessoire de mode
+105,pantallon,,Accessoire de mode
+106,sac,,Accessoire de mode
+107,chaine,,Accessoire de mode
+108,colier,,Accessoire de mode
+109,Chemises,,Accessoire de mode
+110,Jeans,,Accessoire de mode
+111,Jupes,,Accessoire de mode
+112,Vestes,,Accessoire de mode
+113,Pulls,,Accessoire de mode
+114,Cardigans,,Accessoire de mode
+115,Manteaux,,Accessoire de mode
+116,Pantalons,,Accessoire de mode
+117,Shorts,,Accessoire de mode
+118,Salopettes,,Accessoire de mode
+119,Blouses,,Accessoire de mode
+120,Débardeurs,,Accessoire de mode
+121,Pantalons de sport,,Accessoire de mode
+122,Chaussettes,,Accessoire de mode
+123,Caleçons,,Accessoire de mode
+124,Soutiens-gorge,,Accessoire de mode
+125,Culottes,,Accessoire de mode
+126,Boxers,,Accessoire de mode
+127,Leggings,,Accessoire de mode
+128,Chapeaux,,Accessoire de mode
+129,Casquettes,,Accessoire de mode
+130,Écharpes,,Accessoire de mode
+131,Gants,,Accessoire de mode
+132,Cravates,,Accessoire de mode
+133,Ceintures,,Accessoire de mode
+134,Pyjamas,,Accessoire de mode
+135,Robes de chambre,,Accessoire de mode
+136,Laptop,,Magasin informatique
+137,telephone,,Magasin informatique
+138,chargeur,,Magasin informatique
+139,cle usb,,Magasin informatique
+140,telecommande,,Magasin informatique
+141,air pod,,Magasin informatique
+142,ecouteur,,Magasin informatique
+143,souris,,Magasin informatique
+144,bafle,,Magasin informatique
+145,photocopieuse,,Magasin informatique
+146,Laptop,,Assistance et services informatiques
+147,telephone,,Assistance et services informatiques
+148,chargeur,,Assistance et services informatiques
+149,cle usb,,Assistance et services informatiques
+150,telecommande,,Assistance et services informatiques
+151,air pod,,Assistance et services informatiques
+152,ecouteur,,Assistance et services informatiques
+153,bafle,,Assistance et services informatiques
+154,ouffeur,,Assistance et services informatiques
+155,Laptop,,Consultation d informatique
+156,telephone,,Consultation d informatique
+157,chargeur,,Consultation d informatique
+158,cle usb,,Consultation d informatique
+159,eru,,restaurant
+160,Salade,,restaurant
+161,Poulet rôti,,restaurant
+162,Bœuf grillé,,restaurant
+163,Poisson grillé,,restaurant
+164,Crevettes,,restaurant
+165,Calamars,,restaurant
+166,Couscous,,restaurant
+167,Spaghetti,,restaurant
+168,Lasagnes,,restaurant
+169,Paella,,restaurant
+170,Brochettes,,restaurant
+171,Cahier,,Fourniture scolaire
+172,livre,,Fourniture scolaire
+173,sac de classe,,Fourniture scolaire
+174,crayon,,Fourniture scolaire
+175,bic,,Fourniture scolaire
+176,stylo,,Fourniture scolaire
+177,couleur,,Fourniture scolaire
+178,sac de classe,,Fourniture scolaire
+179,ardoise,,Fourniture scolaire
+180,tableau,,Fourniture scolaire
+181,Cahier,,supermarche
+182,livre,,supermarche
+183,sac de classe,,supermarche
+184,crayon,,supermarche
+185,bic,,supermarche
+186,stylo,,supermarche
+187,couleur,,supermarche
+188,sac de classe,,supermarche
+189,ardoise,,supermarche
+190,telephone,,supermarche
+191,chargeur,,supermarche
+192,cle usb,,supermarche
+193,telecommande,,supermarche
+194,air pod,,supermarche
+195,Clous,,Outil pour construction de maison
+196,Vis,,Outil pour construction de maison
+197,Marteaux,,Outil pour construction de maison
+198,Tournevis,,Outil pour construction de maison
+199,Clés à molette,,Outil pour construction de maison
+200,Ruban adhésif,,Outil pour construction de maison
+201,Peinture,,Outil pour construction de maison
+202,Pinceaux,,Outil pour construction de maison
+203,Cadenas,,Outil pour construction de maison
+204,Câbles électriques,,Outil pour construction de maison
+205,Tuyaux,,Outil pour construction de maison
+206,Gants de protection,,Outil pour construction de maison
+207,Échelles,,Outil pour construction de maison
+208,Perceuses,,Outil pour construction de maison
+209,Colles,,Outil pour construction de maison
+210,Ampoules,,Outil pour construction de maison
+211,Scies,,quincallerie
+212,Niveau à bulle,,quincallerie
+213,Ponceuses,,quincallerie
+214,Rouleaux de peinture,,quincallerie
+215,Serres-joints,,quincallerie
+216,Fils de fer,,quincallerie
+217,Chaînes métalliques,,quincallerie
+218,Crochets,,quincallerie
+219,Équerres métalliques,,quincallerie
+220,Mèches de perceuse,,quincallerie
+221,Douilles électriques,,quincallerie
+222,Interrupteurs,,quincallerie
+223,Multiprises,,quincallerie
+224,Ventilateurs muraux,,quincallerie
+225,Tuyaux d’arrosage,,quincallerie
+226,Robinets,,quincallerie
+227,Joints de plomberie,,quincallerie
+228,Colle à PVC,,quincallerie
+229,Bâches de protection,,quincallerie
+230,Chaises,,Mobilier
+231,Tables,,Mobilier
+232,Canapés,,Mobilier
+233,Fauteuils,,Mobilier
+234,Lits,,Mobilier
+235,Matelas,,Mobilier
+236,Armoires,,Mobilier
+237,Commodes,,Mobilier
+238,Étagères,,Mobilier
+239,Buffets,,Mobilier
+240,Bibliothèques,,Mobilier
+241,Meubles TV,,Mobilier
+242,Lampes,,Mobilier
+243,Lustres,,Mobilier
+244,Tapis,,Mobilier
+245,Rideaux,,Mobilier
+246,Coussins,,Mobilier
+247,Miroirs,,Mobilier
+248,Cadres photo,,Mobilier
+249,Tabourets,,Décoration intérieure
+250,Bureaux,,Décoration intérieure
+251,Coiffeuses,,Décoration intérieure
+252,Tables de chevet,,Décoration intérieure
+253,Meubles à chaussures,,Décoration intérieure
+254,Consoles d'entrée,,Décoration intérieure
+255,Bancs,,Décoration intérieure
+256,Paravents,,Décoration intérieure
+257,Coffres de rangement,,Décoration intérieure
+258,Poufs,,Décoration intérieure
+259,Tables basses,,Décoration intérieure
+260,Meubles de jardin,,Décoration intérieure
+261,Chaises pliantes,,Décoration intérieure
+262,Chaises hautes,,Décoration intérieure
+263,Bars et tabourets de bar,,Décoration intérieure
+264,Meubles sous lavabo,,Décoration intérieure
+265,Colonnes de rangement,,Décoration intérieure
+266,Vitrines,,Décoration intérieure
+267,Buffets hauts,,Décoration intérieure
+268,Tables extensibles,,Décoration intérieure
+269,Plafonniers,,Décoration intérieure
+270,Appliques murales,,Décoration intérieure
+271,Guirlandes lumineuses,,Décoration intérieure
+272,Stores enrouleurs,,Décoration intérieure
+273,Horloges murales,,Décoration intérieure
+274,Plantes artificielles,,Décoration intérieure
+275,Paniers de rangement,,Décoration intérieure
+276,Dessous de verre,,Décoration intérieure
+277,Dessus de lit,,Décoration intérieure
+278,Housses de canapé,,Décoration intérieure
+279,Lait,,Produits alimentaires
+280,Pain,,Produits alimentaires
+281,Beurre,,Produits alimentaires
+282,Fromage,,Produits alimentaires
+283,Yaourt,,Produits alimentaires
+284,Crème,,Produits alimentaires
+285,Miel,,Produits alimentaires
+286,Confiture,,Produits alimentaires
+287,Céréales,,Produits alimentaires
+288,Riz basmati,,Produits alimentaires
+289,Pâtes,,Produits alimentaires
+290,Huile d'olive,,Produits alimentaires
+291,Sauce tomate,,Produits alimentaires
+292,Mayonnaise,,Produits alimentaires
+293,Moutarde,,Produits alimentaires
+294,Vinaigre,,Produits alimentaires
+295,Salade,,Produits alimentaires
+296,Oignons,,Produits alimentaires
+297,Ail,,Produits alimentaires
+298,Poivrons,,Produits alimentaires
+299,Courgettes,,Produits alimentaires
+300,Aubergines,,Produits alimentaires
+301,Pommes,,Produits alimentaires
+302,Sandwichs,,Boulangerie
+303,Quiches,,Boulangerie
+304,Pains aux noix,,Boulangerie
+305,Pains aux céréales,,Boulangerie
+306,Pains sans gluten,,Boulangerie
+307,Pains de campagne,,Boulangerie
+308,Pains aux olives,,Boulangerie
+309,Fougasses,,Boulangerie
+310,Tartines garnies,,Boulangerie
+311,Brioches tressées,,Boulangerie
+312,Pains viennois,,Boulangerie
+313,Pains d’épices,,Boulangerie
+314,Pains au lait,,Boulangerie
+315,Panettones,,Boulangerie
+316,Kouglofs,,Boulangerie
+317,Choux craquelins,,Boulangerie
+318,Tartes aux fruits,,Boulangerie
+319,Tartelettes au citron,,Boulangerie
+320,Tartelettes aux fraises,,Boulangerie
+321,Tarte tatin,,Boulangerie
+322,Fondants au chocolat,,Boulangerie
+323,Crumbles,,Boulangerie
+324,Pains pita,,Boulangerie
+325,Bagels,,Boulangerie
+326,Croque-monsieur,,Boulangerie
+327,Gaufres,,Boulangerie
+328,Chocolatines,,Boulangerie
+329,Pastels de nata,,Boulangerie
+330,Roulés à la cannelle,,Boulangerie
+331,Biscuits sablés,,Boulangerie
+332,Paracétamol,,Pharmacie
+333,Ibuprofène,,Pharmacie
+334,Aspirine,,Pharmacie
+335,Antihistaminiques,,Pharmacie
+336,Sirop pour la toux,,Pharmacie
+337,Thermomètre,,Pharmacie
+338,Pansements,,Pharmacie
+339,Body bébé,,Bébé
+340,Pyjama bébé,,Bébé
+341,Chaussettes bébé,,Bébé
+342,Bonnet bébé,,Bébé
+343,Gants bébé,,Bébé
+344,Bavoir,,Bébé
+345,Tétine,,Bébé
+346,Couches,,Bébé
+347,Couverture,,Bébé
+348,Gigoteuse,,Bébé
+349,Draps de lit bébé,,Bébé
+350,Couverture en laine,,Bébé
+351,Pyjama en coton,,Bébé
+352,Ensemble de naissance,,Bébé
+353,Robe de naissance,,Bébé
+354,Ensemble bébé,,Bébé
+355,Salopette bébé,,Bébé
+356,Pantalon bébé,,Bébé
+357,Vêtements en laine pour bébé,,Bébé
+358,Moufles bébé,,Bébé
+359,Pantalon en coton,,Bébé
+360,Cache-couche,,Bébé
+361,Poussette,,Bébé
+362,Sac à langer,,Bébé
+363,Cale-bébé,,Bébé
+364,Berceau,,Bébé
+365,Lit bébé,,Bébé
+366,Transat bébé,,Bébé
+367,Siège-auto bébé,,Bébé
+368,Tapis de jeu,,Bébé
+369,Peluche,,Bébé
+370,Doudou,,Bébé
+371,Hochet,,Bébé
+372,Trousse de toilette bébé,,Bébé
+373,Crème pour bébé,,Bébé
+374,Shampooing pour bébé,,Bébé
+375,Brosse à cheveux bébé,,Bébé
+376,Serviette bébé,,Bébé
+377,Rideau de chambre bébé,,Bébé
+378,Mobile musical,,Bébé
+379,Chiffon de bain,,Bébé
+380,Coussin allaitement,,Bébé
+381,Matelas bébé,,Bébé
+382,Plan à langer,,Bébé
+383,Bol,,Bébé
+384,Cuillère bébé,,Bébé
+385,Bouteille d'allaitement,,Bébé
+386,Bavoir en silicone,,Bébé
+387,Sac de couchage bébé,,Bébé
+388,Ensemble de linge de lit,,Bébé
+389,Tapis d'éveil,,Bébé
+390,Manteau bébé,,Bébé
+391,Pull bébé,,Bébé
+392,Chaussures bébé,,Bébé
+393,Connexion,,Électronique
+394,Clés USB,,Électronique
+395,Connexion,,Électronique
+396,Clés USB,,Électronique
+397,Pain,,Boulangerie
+398,Croissants,,Boulangerie
+399,Pains spéciaux,,Boulangerie
+400,Pain complet,,Boulangerie
+401,Pain de mie,,Boulangerie
+402,Brioche,,Boulangerie
+403,Pain au chocolat,,Boulangerie
+404,Chaussons aux pommes,,Boulangerie
+405,Beignets,,Boulangerie
+406,Donuts,,Boulangerie
+407,Éclairs,,Boulangerie
+408,Tartes,,Boulangerie
+409,Torsades,,Boulangerie
+410,Madeleines,,Boulangerie
+411,Financiers,,Boulangerie
+412,Macarons,,Boulangerie
+413,Muffins,,Boulangerie
+414,Brownies,,Boulangerie
+415,Cookies,,Boulangerie
+416,Meringues,,Boulangerie
+417,Tiramisu,,Boulangerie
+418,Mille-feuilles,,Boulangerie
+419,Crêpes,,Boulangerie
+420,Galettes des rois,,Boulangerie
+421,Choux à la crème,,Boulangerie
+422,Religieuses,,Boulangerie
+423,Viennoiseries,,Boulangerie
+424,Flans pâtissiers,,Boulangerie
+425,Cakes,,Boulangerie
+426,Pains aux raisins,,Boulangerie
+427,Pizzas miniatures,,Boulangerie
+428,Repas,,Alimentation
+429,Boissons,,Alimentation
+430,Tomate,,Fruits et Légumes
+431,Jus,,Boissons
+432,Jus naturels,,Boissons
+433,Ail,,Fruits et Légumes
+434,Poivrons,,Fruits et Légumes
+435,Aubergines,,Fruits et Légumes
+436,Courgettes,,Fruits et Légumes
+437,Concombre,,Fruits et Légumes
+438,Laitue,,Fruits et Légumes
+439,Chou,,Fruits et Légumes
+440,Radis,,Fruits et Légumes
+441,Choux-fleurs,,Produit alimentaires
+442,Poireaux,,Produit alimentaires
+443,Haricots verts,,Produit alimentaires
+444,Pommes de terre,,Produit alimentaires
+445,Patates douces,,Produit alimentaires
+446,Banane,,Produit alimentaires
+447,Beurre de cacahuète,,Produit alimentaires
+448,Pâte d'amande,,Produit alimentaires
+449,Flocons d'avoine,,Produit alimentaires
+450,Céréales,,Produit alimentaires
+451,Confiture,,Produit alimentaires
+452,Sauce soja,,Produit alimentaires
+453,Herbes fraîches,,Produit alimentaires
+454,Cresson,,Produit alimentaires
+455,Basilic,,Produit alimentaires
+456,Orange,,Fruits
+457,Mangue,,Fruits
+458,Ananas,,Fruits
+459,Papaye,,Fruits
+460,Citron,,Fruits
+461,Pêche,,Fruits
+462,Prune,,Fruits
+463,Fraises,,Fruits
+464,Pastèque,,Fruits
+465,Melon,,Fruits
+466,Grenade,,Fruits
+467,Noix de coco,,Fruits
+468,Litchi,,Fruits
+469,Poires,,Fruits
+470,Pommes,,Fruits
+471,Raisins,,Fruits
+472,Figues,,Fruits
+473,Abricots,,Fruits
+474,Fèves,,Fruits
+475,Pois cassés,,Fruits
+476,Lentilles,,Fruits
+477,Amandes,,Fruits
+478,Noisettes,,Fruits
+479,Cacahuètes,,Fruits
+480,Dattes,,Fruits
+481,Figues sèches,,Fruits
+482,Pois chiches,,Fruits
+483,Vinaigre,,Fruits
+484,Sapins,,Fruits
+485,Guillande,,Fruits
+486,Decoration,,Fruits
+487,Cahier,,Fourniture scolaire
+488,Bic,,Fourniture scolaire
+489,Laptop,,Magasin informatique
+490,Telephone,,Magasin informatique
+491,Chargeur,,Magasin informatique
+492,Cle usb,,Magasin informatique
+493,Telecommande,,Magasin informatique
+494,Air pod,,Magasin informatique
+495,Ecouteur,,Magasin informatique
+496,Bafle,,Magasin informatique
+497,Robe,,Accessoire de mode
+498,Tenis,,Accessoire de mode
+499,Pantallon,,Accessoire de mode
+500,Sac,,Accessoire de mode
+501,Chaine,,Accessoire de mode
+502,Colier,,Accessoire de mode
+503,Chemises,,Accessoire de mode
+504,Jeans,,Accessoire de mode
+505,Jupes,,Accessoire de mode
+506,Vestes,,Accessoire de mode
+507,Pulls,,Accessoire de mode
+508,Cardigans,,Accessoire de mode
+509,Manteaux,,Accessoire de mode
+510,Pantalons,,Accessoire de mode
+511,Shorts,,Accessoire de mode
+512,Salopettes,,Accessoire de mode
+513,Blouses,,Accessoire de mode
+514,Débardeurs,,Accessoire de mode
+515,Pantalons de sport,,Accessoire de mode
+516,Chaussettes,,Accessoire de mode
+517,Caleçons,,Accessoire de mode
+518,Soutiens-gorge,,Accessoire de mode
+519,Culottes,,Accessoire de mode
+520,Boxers,,Accessoire de mode
+521,Leggings,,Accessoire de mode
+522,Chapeaux,,Accessoire de mode
+523,Casquettes,,Accessoire de mode
+524,Écharpes,,Accessoire de mode
+525,Gants,,Accessoire de mode
+526,Cravates,,Accessoire de mode
+527,Ceintures,,Accessoire de mode
+528,Pyjamas,,Accessoire de mode
+529,Robes de chambre,,Accessoire de mode
+530,Laptop,,Magasin informatique
+531,Telephone,,Magasin informatique
+532,Chargeur,,Magasin informatique
+533,Cle usb,,Magasin informatique
+534,Telecommande,,Magasin informatique
+535,Air pod,,Magasin informatique
+536,Ecouteur,,Magasin informatique
+537,Souris,,Magasin informatique
+538,Bafle,,Magasin informatique
+539,Photocopieuse,,Magasin informatique
+540,Laptop,,Assistance et services informatiques
+541,Telephone,,Assistance et services informatiques
+542,Chargeur,,Assistance et services informatiques
+543,Cle usb,,Assistance et services informatiques
+544,Telecommande,,Assistance et services informatiques
+545,Air pod,,Assistance et services informatiques
+546,Ecouteur,,Assistance et services informatiques
+547,Bafle,,Assistance et services informatiques
+548,Ouffeur,,Assistance et services informatiques
+549,Laptop,,Consultation d informatique
+550,Telephone,,Consultation d informatique
+551,Chargeur,,Consultation d informatique
+552,Cle usb,,Consultation d informatique
+553,Eru,,restaurant
+554,Salade,,restaurant
+555,Poulet rôti,,restaurant
+556,Bœuf grillé,,restaurant
+557,Poisson grillé,,restaurant
+558,Crevettes,,restaurant
+559,Calamars,,restaurant
+560,Couscous,,restaurant
+561,Spaghetti,,restaurant
+562,Lasagnes,,restaurant
+563,Paella,,restaurant
+564,Brochettes,,restaurant
+565,Cahier,,Fourniture scolaire
+566,Livre,,Fourniture scolaire
+567,Sac de classe,,Fourniture scolaire
+568,Crayon,,Fourniture scolaire
+569,Bic,,Fourniture scolaire
+570,Stylo,,Fourniture scolaire
+571,Couleur,,Fourniture scolaire
+572,Sac de classe,,Fourniture scolaire
+573,Ardoise,,Fourniture scolaire
+574,Tableau,,Fourniture scolaire
+575,Cahier,,supermarche
+576,Livre,,supermarche
+577,Sac de classe,,supermarche
+578,Crayon,,supermarche
+579,Bic,,supermarche
+580,Stylo,,supermarche
+581,Couleur,,supermarche
+582,Sac de classe,,supermarche
+583,Ardoise,,supermarche
+584,Telephone,,supermarche
+585,Chargeur,,supermarche
+586,Cle usb,,supermarche
+587,Telecommande,,supermarche
+588,Air pod,,supermarche
+589,Clous,,Outil pour construction de maison
+590,Vis,,Outil pour construction de maison
+591,Marteaux,,Outil pour construction de maison
+592,Tournevis,,Outil pour construction de maison
+593,Clés à molette,,Outil pour construction de maison
+594,Ruban adhésif,,Outil pour construction de maison
+595,Peinture,,Outil pour construction de maison
+596,Pinceaux,,Outil pour construction de maison
+597,Cadenas,,Outil pour construction de maison
+598,Câbles électriques,,Outil pour construction de maison
+599,Tuyaux,,Outil pour construction de maison
+600,Gants de protection,,Outil pour construction de maison
+601,Échelles,,Outil pour construction de maison
+602,Perceuses,,Outil pour construction de maison
+603,Colles,,Outil pour construction de maison
+604,Ampoules,,Outil pour construction de maison
+605,Scies,,Quincaillerie
+606,Niveau à bulle,,Quincaillerie
+607,Ponceuses,,Quincaillerie
+608,Rouleaux de peinture,,Quincaillerie
+609,Serres-joints,,Quincaillerie
+610,Fils de fer,,Quincaillerie
+611,Chaînes métalliques,,Quincaillerie
+612,Crochets,,Quincaillerie
+613,Équerres métalliques,,Quincaillerie
+614,Mèches de perceuse,,Quincaillerie
+615,Douilles électriques,,Quincaillerie
+616,Interrupteurs,,Quincaillerie
+617,Multiprises,,Quincaillerie
+618,Ventilateurs muraux,,Quincaillerie
+619,Tuyaux d’arrosage,,Quincaillerie
+620,Robinets,,Quincaillerie
+621,Joints de plomberie,,Quincaillerie
+622,Colle à PVC,,Quincaillerie
+623,Bâches de protection,,Quincaillerie
+624,Chaises,,Magasin d ameublement et decoration
+625,Tables,,Magasin d ameublement et decoration
+626,Canapés,,Magasin d ameublement et decoration
+627,Fauteuils,,Magasin d ameublement et decoration
+628,Lits,,Magasin d ameublement et decoration
+629,Matelas,,Magasin d ameublement et decoration
+630,Armoires,,Magasin d ameublement et decoration
+631,Commodes,,Magasin d ameublement et decoration
+632,Étagères,,Magasin d ameublement et decoration
+633,Buffets,,Magasin d ameublement et decoration
+634,Bibliothèques,,Magasin d ameublement et decoration
+635,Meubles TV,,Magasin d ameublement et decoration
+636,Lampes,,Magasin d ameublement et decoration
+637,Lustres,,Magasin d ameublement et decoration
+638,Tapis,,Magasin d ameublement et decoration
+639,Rideaux,,Magasin d ameublement et decoration
+640,Coussins,,Magasin d ameublement et decoration
+641,Miroirs,,Magasin d ameublement et decoration
+642,Cadres photo,,Magasin d ameublement et decoration
+643,Tabourets,,Magasin de meubles
+644,Bureaux,,Magasin de meubles
+645,Coiffeuses,,Magasin de meubles
+646,Tables de chevet,,Magasin de meubles
+647,Meubles à chaussures,,Magasin de meubles
+648,Consoles d'entrée,,Magasin de meubles
+649,Bancs,,Magasin de meubles
+650,Paravents,,Magasin de meubles
+651,Coffres de rangement,,Magasin de meubles
+652,Poufs,,Magasin de meubles
+653,Tables basses,,Magasin de meubles
+654,Meubles de jardin,,Magasin de meubles
+655,Chaises pliantes,,Magasin de meubles
+656,Chaises hautes,,Magasin de meubles
+657,Bars et tabourets de bar,,Magasin de meubles
+658,Meubles sous lavabo,,Magasin de meubles
+659,Colonnes de rangement,,Magasin de meubles
+660,Vitrines,,Magasin de meubles
+661,Buffets hauts,,Magasin de meubles
+662,Tables extensibles,,Magasin de meubles
+663,Plafonniers,,Magasin de meubles
+664,Appliques murales,,Magasin de meubles
+665,Guirlandes lumineuses,,Magasin de meubles
+666,Stores enrouleurs,,Magasin de meubles
+667,Horloges murales,,Magasin de meubles
+668,Plantes artificielles,,Magasin de meubles
+669,Paniers de rangement,,Magasin de meubles
+670,Dessous de verre,,Magasin de meubles
+671,Dessus de lit,,Magasin de meubles
+672,Housses de canapé,,Magasin de meubles
+673,Lait,,Produit alimentaires
+674,Pain,,Produit alimentaires
+675,Beurre,,Produit alimentaires
+676,Fromage,,Produit alimentaires
+677,Yaourt,,Produit alimentaires
+678,Crème,,Produit alimentaires
+679,Miel,,Produit alimentaires
+680,Confiture,,Produit alimentaires
+681,Céréales,,Produit alimentaires
+682,Riz basmati,,Produit alimentaires
+683,Pâtes,,Produit alimentaires
+684,Huile d'olive,,Produit alimentaires
+685,Sauce tomate,,Produit alimentaires
+686,Mayonnaise,,Produit alimentaires
+687,Moutarde,,Produit alimentaires
+688,Vinaigre,,Produit alimentaires
+689,Salade,,Produit alimentaires
+690,Oignons,,Produit alimentaires
+691,Ail,,Produit alimentaires
+692,Poivrons,,Produit alimentaires
+693,Courgettes,,Produit alimentaires
+694,Aubergines,,Produit alimentaires
+695,Pommes,,Produit alimentaires
+696,Sandwichs,,Boulangerie
+697,Quiches,,Boulangerie
+698,Pains aux noix,,Boulangerie
+699,Pains aux céréales,,Boulangerie
+700,Pains sans gluten,,Boulangerie
+701,Pains de campagne,,Boulangerie
+702,Pains aux olives,,Boulangerie
+703,Fougasses,,Boulangerie
+704,Tartines garnies,,Boulangerie
+705,Brioches tressées,,Boulangerie
+706,Pains viennois,,Boulangerie
+707,Pains d’épices,,Boulangerie
+708,Pains au lait,,Boulangerie
+709,Panettones,,Boulangerie
+710,Kouglofs,,Boulangerie
+711,Choux craquelins,,Boulangerie
+712,Tartes aux fruits,,Boulangerie
+713,Tartelettes au citron,,Boulangerie
+714,Tartelettes aux fraises,,Boulangerie
+715,Tarte tatin,,Boulangerie
+716,Fondants au chocolat,,Boulangerie
+717,Crumbles,,Boulangerie
+718,Pains pita,,Boulangerie
+719,Bagels,,Boulangerie
+720,Croque-monsieur,,Boulangerie
+721,Gaufres,,Boulangerie
+722,Chocolatines,,Boulangerie
+723,Pastels de nata,,Boulangerie
+724,Roulés à la cannelle,,Boulangerie
+725,Biscuits sablés,,Boulangerie
+726,Paracétamol,,Médicaments
+727,Ibuprofène,,Médicaments
+728,Aspirine,,Médicaments
+729,Antihistaminiques,,Médicaments
+730,Sirop pour la toux,,Médicaments
+731,Thermomètre,,Médicaments
+732,Pansements,,Médicaments
+733,Body bébé,,Vêtements pour bébé
+734,Pyjama bébé,,Vêtements pour bébé
+735,Chaussettes bébé,,Vêtements pour bébé
+736,Bonnet bébé,,Vêtements pour bébé
+737,Gants bébé,,Vêtements pour bébé
+738,Bavoir,,Vêtements pour bébé
+739,Tétine,,Vêtements pour bébé
+740,Couches,,Vêtements pour bébé
+741,Couverture,,Vêtements pour bébé
+742,Gigoteuse,,Vêtements pour bébé
+743,Draps de lit bébé,,Vêtements pour bébé
+744,Couverture en laine,,Vêtements pour bébé
+745,Pyjama en coton,,Vêtements pour bébé
+746,Ensemble de naissance,,Vêtements pour bébé
+747,Robe de naissance,,Vêtements pour bébé
+748,Ensemble bébé,,Vêtements pour bébé
+749,Salopette bébé,,Vêtements pour bébé
+750,Pantalon bébé,,Vêtements pour bébé
+751,Vêtements en laine pour bébé,,Vêtements pour bébé
+752,Moufles bébé,,Vêtements pour bébé
+753,Pantalon en coton,,Vêtements pour bébé
+754,Cache-couche,,Vêtements pour bébé
+755,Poussette,,Vêtements pour bébé
+756,Sac à langer,,Vêtements pour bébé
+757,Cale-bébé,,Vêtements pour bébé
+758,Berceau,,Vêtements pour bébé
+759,Lit bébé,,Vêtements pour bébé
+760,Transat bébé,,Vêtements pour bébé
+761,Siège-auto bébé,,Vêtements pour bébé
+762,Tapis de jeu,,Vêtements pour bébé
+763,Peluche,,Vêtements pour bébé
+764,Doudou,,Vêtements pour bébé
+765,Hochet,,Vêtements pour bébé
+766,Trousse de toilette bébé,,Vêtements pour bébé
+767,Crème pour bébé,,Vêtements pour bébé
+768,Shampooing pour bébé,,Vêtements pour bébé
+769,Brosse à cheveux bébé,,Vêtements pour bébé
+770,Serviette bébé,,Vêtements pour bébé
+771,Rideau de chambre bébé,,Vêtements pour bébé
+772,Mobile musical,,Vêtements pour bébé
+773,Chiffon de bain,,Vêtements pour bébé
+774,Coussin allaitement,,Vêtements pour bébé
+775,Matelas bébé,,Vêtements pour bébé
+776,Plan à langer,,Vêtements pour bébé
+777,Bol,,Vêtements pour bébé
+778,Cuillère bébé,,Vêtements pour bébé
+779,Bouteille d'allaitement,,Vêtements pour bébé
+780,Bavoir en silicone,,Vêtements pour bébé
+781,Sac de couchage bébé,,Vêtements pour bébé
+782,Ensemble de linge de lit,,Vêtements pour bébé
+783,Tapis d'éveil,,Vêtements pour bébé
+784,Manteau bébé,,Vêtements pour bébé
+785,Pull bébé,,Vêtements pour bébé
+786,Chaussures bébé,,Vêtements pour bébé

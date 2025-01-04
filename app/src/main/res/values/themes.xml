@@ -3,7 +3,36 @@
     <style name="Base.Theme.HELMEF" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="android:windowBackground">@color/white</item>
+        <item name="iconTint">@color/black</item> <!-- Couleur des icônes -->
+        <item name="backgroundColor">@color/white</item>
+        <!-- Couleur de la barre d'état -->
+        <item name="android:statusBarColor">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item> <!-- Si le fond est clair -->
     </style>
 
     <style name="Theme.HELMEF" parent="Base.Theme.HELMEF" />
+
+    <style name="Theme.HELMEF.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.HELMEF.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+    <style name="Theme.HELMEF.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+
+    <style name="Theme.HELMEF.Fullscreen" parent="Theme.HELMEF">
+        <item name="android:actionBarStyle">@style/Widget.Theme.HELMEF.ActionBar.Fullscreen</item>
+        <item name="android:windowActionBarOverlay">true</item>
+        <item name="android:windowBackground">@color/white</item>
+    </style>
+
+    <style name="ThemeOverlay.HELMEF.FullscreenContainer" parent="">
+        <item name="fullscreenBackgroundColor">@color/light_blue_600</item>
+        <item name="fullscreenTextColor">@color/light_blue_A200</item>
+    </style>
+    <style name="TextColor">
+        <item name="android:textColor">@color/black</item>
+    </style>
 </resources>

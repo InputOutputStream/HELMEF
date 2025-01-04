@@ -1,0 +1,756 @@
+package com.example.mapbox
+
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.drawable.BitmapDrawable
+import android.graphics.drawable.Drawable
+import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
+import android.widget.Button
+import android.widget.Toast
+import androidx.annotation.DrawableRes
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.graphics.drawable.toBitmap
+import androidx.lifecycle.lifecycleScope
+import com.mapbox.api.directions.v5.DirectionsCriteria
+import com.mapbox.api.directions.v5.MapboxDirections
+import com.mapbox.api.directions.v5.models.DirectionsResponse
+import com.mapbox.api.directions.v5.models.RouteOptions
+import com.example.mapbox.databinding.ActivityLocationComponentBinding
+import com.google.firebase.crashlytics.buildtools.reloc.org.apache.commons.io.output.ByteArrayOutputStream
+import com.mapbox.android.core.permissions.PermissionsListener
+import com.mapbox.android.core.permissions.PermissionsManager
+
+import com.mapbox.geojson.utils.PolylineUtils
+import com.mapbox.maps.CameraOptions
+import com.mapbox.maps.CoordinateBounds
+import com.mapbox.maps.EdgeInsets
+import com.mapbox.maps.ImageHolder
+import com.mapbox.maps.MapView
+import com.mapbox.maps.MapboxExperimental
+import com.mapbox.maps.Style
+import com.mapbox.maps.extension.style.expressions.dsl.generated.interpolate
+import com.mapbox.maps.extension.style.layers.properties.generated.Anchor
+import com.mapbox.maps.extension.style.layers.properties.generated.ProjectionName
+import com.mapbox.maps.extension.style.light.generated.flatLight
+import com.mapbox.maps.extension.style.light.setLight
+import com.mapbox.maps.extension.style.projection.generated.getProjection
+import com.mapbox.maps.extension.style.projection.generated.projection
+import com.mapbox.maps.extension.style.projection.generated.setProjection
+import com.mapbox.maps.plugin.LocationPuck2D
+import com.mapbox.maps.plugin.LocationPuck3D
+import com.mapbox.maps.plugin.PuckBearing
+import com.mapbox.maps.plugin.animation.MapAnimationOptions
+import com.mapbox.maps.plugin.animation.easeTo
+import com.mapbox.maps.plugin.annotation.annotations
+import com.mapbox.maps.plugin.annotation.generated.PointAnnotationOptions
+import com.mapbox.maps.plugin.annotation.generated.PolylineAnnotationOptions
+import com.mapbox.maps.plugin.annotation.generated.createPointAnnotationManager
+import com.mapbox.maps.plugin.annotation.generated.createPolylineAnnotationManager
+import com.mapbox.maps.plugin.gestures.gestures
+import com.mapbox.maps.plugin.locationcomponent.DefaultLocationProvider
+import com.mapbox.maps.plugin.locationcomponent.LocationProvider
+import com.mapbox.maps.plugin.locationcomponent.OnIndicatorBearingChangedListener
+import com.mapbox.maps.plugin.locationcomponent.OnIndicatorPositionChangedListener
+import com.mapbox.maps.plugin.locationcomponent.createDefault2DPuck
+import com.mapbox.maps.plugin.locationcomponent.location
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import java.lang.ref.WeakReference
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.sin
+import kotlin.math.sqrt
+import com.mapbox.geojson.Point
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+
+
+class MainActivity : AppCompatActivity() {
+    private var mapView: MapView? = null
+
+        private lateinit var locationPermissionHelper: LocationPermissionHelper
+
+        /*
+        * These coordinates a supposed to be read from from the data base on calculation of the
+        * shortest path using A*
+        * */
+
+    // Destination coordinates (example)
+    private val destinationLon = 11.4436362
+        private val destinationLat = 3.8705187
+        private val destinationPoint = Point.fromLngLat(destinationLon, destinationLat)
+        private lateinit var userLocation : Point
+        private var routeDrawn: Int = 0
+
+        // Camera animation states
+        private var currentCameraPhase = CameraPhase.FOLLOWING_USER
+        private enum class CameraPhase {
+            FOLLOWING_USER,
+            SHOWING_PATH,
+            SHOWING_DESTINATION,
+            RETURNING_TO_USER
+        }
+
+        @SuppressLint("MissingInflatedId")
+        override fun onCreate(savedInstanceState: Bundle?) {
+            super.onCreate(savedInstanceState)
+            setContentView(R.layout.activity_main)
+
+            // Initialize MapView
+            mapView = findViewById(R.id.mapView)
+
+            // Load map style and add destination marker
+            mapView?.getMapboxMap()?.loadStyleUri(
+                Style.MAPBOX_STREETS
+            )
+
+            // Setup location permission helper
+            locationPermissionHelper = LocationPermissionHelper(WeakReference(this))
+
+            // Check and request location permissions
+            locationPermissionHelper.checkPermissions {
+                // Configure location component once permissions are granted
+                // Add destination marker
+                  addAnnotationToMap(destinationPoint)
+                routeDrawn = 0;
+                setupLocationComponent()
+            }
+
+            // Add button to trigger path overview
+            findViewById<Button>(R.id.showPathButton).setOnClickListener {
+                startPathOverview()
+                if(routeDrawn == 0)
+                {
+                    drawRoute(userLocation, destinationPoint)
+                    routeDrawn = 1
+                }
+            }
+
+
+        }
+
+        private fun setupLocationComponent() {
+            mapView?.mapboxMap?.loadStyle(Style.STANDARD) { _ ->
+                // Enable location component
+                val locationComponentPlugin = mapView?.location
+                locationComponentPlugin?.enabled = true
+
+                // Configure location puck (position indicator)
+                locationComponentPlugin?.locationPuck = LocationPuck2D(
+                    topImage = ImageHolder.from(R.drawable.mapbox_user_icon), // Main position indicator
+                    bearingImage = ImageHolder.from(R.drawable.mapbox_user_bearing_icon), // User direction
+                    shadowImage = ImageHolder.from(R.drawable.mapbox_user_shadow_icon) // Shadow effect
+                )
+
+                // Optional: Center camera on user's location
+                locationComponentPlugin?.addOnIndicatorPositionChangedListener { point ->
+
+                    if (currentCameraPhase == CameraPhase.FOLLOWING_USER) {
+                        followUser(point)
+                    }
+
+                    // Add listener for position changes
+                    handleLocationUpdate(point)
+                    mapView?.mapboxMap?.easeTo(
+                        CameraOptions.Builder()
+                            .center(point)
+                            .zoom(20.0) // Adjust zoom level as needed
+                            .build()
+                    )
+                }
+            }
+        }
+
+
+//..........................................................................................................
+
+
+    private fun startPathOverview() {
+        lifecycleScope.launch {
+            userLocation.let { userPoint ->
+                // Phase 1: Zoom out to show both points
+                currentCameraPhase = CameraPhase.SHOWING_PATH
+                showEntirePath(userPoint, destinationPoint)
+                delay(4000) // Show entire path for 7 seconds
+
+                // Phase 2: Move to destination
+                currentCameraPhase = CameraPhase.SHOWING_DESTINATION
+                animateToDestination(destinationPoint)
+                delay(3000) // Show destination for 3 seconds
+
+                // Phase 3: Return to user
+                currentCameraPhase = CameraPhase.FOLLOWING_USER
+                animateToUser(userPoint)
+            }
+        }
+    }
+
+
+    private fun showEntirePath(userPoint: Point, destinationPoint: Point) {
+        // Create a CoordinateBounds object
+        val bounds = CoordinateBounds(userPoint, destinationPoint)
+
+        mapView?.mapboxMap?.easeTo(
+            CameraOptions.Builder()
+                .center(bounds.center())
+                .zoom(15.0)
+                .padding(EdgeInsets(50.0, 50.0, 50.0, 50.0))
+                .build(),
+            MapAnimationOptions.mapAnimationOptions {
+                duration(1500)
+            }
+        )
+    }
+
+
+    private fun animateToDestination(point: Point) {
+        mapView?.mapboxMap?.easeTo(
+            CameraOptions.Builder()
+                .center(point)
+                .zoom(18.0)
+                .build(),
+            MapAnimationOptions.mapAnimationOptions {
+                duration(3000)
+            }
+        )
+    }
+
+    private fun animateToUser(point: Point) {
+        mapView?.mapboxMap?.easeTo(
+            CameraOptions.Builder()
+                .center(point)
+                .zoom(20.0)
+                .build(),
+            MapAnimationOptions.mapAnimationOptions {
+                duration(3000)
+            }
+        )
+    }
+
+    private fun addAnnotationToMap(point: Point) {
+        val annotationApi = mapView?.annotations
+        val pointAnnotationManager = annotationApi?.createPointAnnotationManager()
+
+        // Convert drawable to bitmap
+        val bitmap = BitmapFactory.decodeResource(resources, R.drawable.red_marker)
+
+        // Create pointAnnotationOptions
+        val pointAnnotationOptions = PointAnnotationOptions()
+            .withPoint(point)
+            .withIconImage(bitmap)  // Now passing a Bitmap instead of ByteArray
+
+        // Add the resulting annotation to the map
+        pointAnnotationManager?.create(pointAnnotationOptions)
+    }
+
+    private fun loadDrawableFromResources(resourceId: Int): ByteArray {
+        val drawable = AppCompatResources.getDrawable(this, resourceId)
+        val bitmap = drawable?.toBitmap()
+        val stream = ByteArrayOutputStream()
+        bitmap?.compress(Bitmap.CompressFormat.PNG, 100, stream)
+        return stream.toByteArray()
+    }
+
+    @SuppressLint("Lifecycle")
+    override fun onDestroy() {
+        super.onDestroy()
+        mapView?.onDestroy()
+    }
+
+
+
+    private fun followUser(point: Point) {
+        mapView?.mapboxMap?.easeTo(
+            CameraOptions.Builder()
+                .center(point)
+                .zoom(18.0)
+                .build(),
+            MapAnimationOptions.mapAnimationOptions {
+                duration(500)
+            }
+        )
+    }
+
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+private fun drawRoute(userPoint: Point, destinationPoint: Point) {
+    MapboxDirections.builder()
+        .baseUrl("https://api.mapbox.com")
+        .accessToken(getString(R.string.mapbox_access_token))
+        .origin(userPoint)          // Set starting point
+        .destination(destinationPoint)  // Set end point
+        .profile(DirectionsCriteria.PROFILE_DRIVING)
+        .geometries(DirectionsCriteria.GEOMETRY_POLYLINE6)
+        .steps(true)
+        .build()
+        .enqueueCall(object : Callback<DirectionsResponse> {
+            override fun onResponse(
+                call: Call<DirectionsResponse>,
+                response: Response<DirectionsResponse>
+            ) {
+                if (response.body() != null) {
+                    val routes = response.body()!!.routes()
+                    if (routes.isNotEmpty()) {
+                        val route = routes.first()
+                        route.geometry()?.let { drawLine(it) }
+
+                        val distanceInMeters = route.distance() ?: 0.0
+                        val distanceInKm = distanceInMeters / 1000
+                        Toast.makeText(
+                            this@MainActivity,
+                            "Route distance: %.2f km".format(distanceInKm),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+            }
+
+            override fun onFailure(call: Call<DirectionsResponse>, t: Throwable) {
+                Toast.makeText(
+                    this@MainActivity,
+                    "Error fetching route: ${t.message}",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        })
+}
+
+    private fun drawLine(routeGeometry: String) {
+        // Create a LineManager if it doesn't exist
+        val lineAnnotationManager = mapView?.annotations?.createPolylineAnnotationManager()
+
+        // Decode the polyline
+        val coordinates = PolylineUtils.decode(routeGeometry, 6)
+            .map { Point.fromLngLat(it.longitude(), it.latitude()) }
+
+        // Create the polyline options
+        val polylineAnnotationOptions = PolylineAnnotationOptions()
+            .withPoints(coordinates)  // Use withPoints instead of withLineString
+            .withLineColor("#FF0000")
+            .withLineWidth(5.0)
+
+        // Add the polyline to the map
+        lineAnnotationManager?.create(polylineAnnotationOptions)
+    }
+//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+//..........................................................................................................
+
+        private fun handleLocationUpdate(point: Point) {
+            val latitude = point.latitude()
+            val longitude = point.longitude()
+            userLocation = Point.fromLngLat(longitude, latitude)
+
+            // Check distance to destination
+            val distanceToDestination = calculateDistance(latitude, longitude, destinationLat, destinationLon)
+
+            // Example logic: show toast when close to destination
+            if (distanceToDestination < 0.1) { // 0.1 degrees is roughly 11 km
+                Toast.makeText(
+                    this,
+                    "You are near the destination!",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+
+        // Haversine formula to calculate distance between two points
+        private fun calculateDistance(
+            lat1: Double, lon1: Double,
+            lat2: Double, lon2: Double
+        ): Double {
+            val earthRadius = 6371.0 // kilometers
+
+            val dLat = Math.toRadians(lat2 - lat1)
+            val dLon = Math.toRadians(lon2 - lon1)
+            val a = sin(dLat / 2) * sin(dLat / 2) +
+                    cos(Math.toRadians(lat1)) * cos(Math.toRadians(lat2)) *
+                    sin(dLon / 2) * sin(dLon / 2)
+            val c = 2 * atan2(sqrt(a), sqrt(1 - a))
+
+            return earthRadius * c
+        }
+
+        // Method to add destination marker (same as before)
+        private fun addAnnotationToMap(lon: Double, lat: Double, drawableResId: Int, labelText: String) {
+            val bitmap = BitmapFactory.decodeResource(resources, drawableResId)
+
+            mapView?.annotations?.let { annotationApi ->
+                // Create point annotation manager
+                val pointAnnotationManager = annotationApi.createPointAnnotationManager()
+
+                // Configure the point annotation options
+                val pointAnnotationOptions = PointAnnotationOptions()
+                    .withPoint(Point.fromLngLat(lon, lat))
+                    .withIconImage(bitmap)
+                    .withIconSize(1.0) // Adjust size as needed
+                    .withTextField(labelText) // Add the text
+                    .withTextOffset(listOf(1.0, 1.0)) // Offset text from the marker (adjust as needed)
+                    .withTextColor("#000000") // Black text
+                    .withTextHaloColor("#FFFFFF") // White halo around text
+                    .withTextHaloWidth(1.0) // Halo width
+                    //.withTextAnchor("right") // Text positioned to the left of the point
+                    .withTextSize(12.0) // Text size
+
+                // Create the annotation
+                pointAnnotationManager.create(pointAnnotationOptions)
+            }
+
+            /** Call syntax
+             *
+             * addAnnotationToMap(
+             *     lon = destinationLon,
+             *     lat = destinationLat,
+             *     drawableResId = R.drawable.red_marker,
+             *     labelText = "Destination"
+             * )
+             * */
+        }
+
+        // Permission handling methods (same as before)
+        override fun onRequestPermissionsResult(
+            requestCode: Int,
+            permissions: Array<String>,
+            grantResults: IntArray
+        ) {
+            super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+            locationPermissionHelper.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        }
+
+
+
+    private fun bitmapFromDrawableRes(context: Context, @DrawableRes resourceId: Int) =
+        convertDrawableToBitmap(AppCompatResources.getDrawable(context, resourceId))
+
+    private fun convertDrawableToBitmap(sourceDrawable: Drawable?): Bitmap? {
+        if (sourceDrawable == null) {
+            return null
+        }
+        return if (sourceDrawable is BitmapDrawable) {
+            sourceDrawable.bitmap
+        } else {
+            // copying drawable object to not manipulate on the same reference
+            val constantState = sourceDrawable.constantState ?: return null
+            val drawable = constantState.newDrawable().mutate()
+            val bitmap: Bitmap = Bitmap.createBitmap(
+                drawable.intrinsicWidth, drawable.intrinsicHeight,
+                Bitmap.Config.ARGB_8888
+            )
+            val canvas = Canvas(bitmap)
+            drawable.setBounds(0, 0, canvas.width, canvas.height)
+            drawable.draw(canvas)
+            bitmap
+        }
+    }
+}
+
+
+
+class LocationPermissionHelper(private val activity: WeakReference<Activity>) : PermissionsListener {
+    private lateinit var permissionsManager: PermissionsManager
+
+    fun checkPermissions(onPermissionGranted: () -> Unit) {
+        if (PermissionsManager.areLocationPermissionsGranted(activity.get() ?: return)) {
+            onPermissionGranted()
+        } else {
+            permissionsManager = PermissionsManager(this)
+            permissionsManager.requestLocationPermissions(activity.get() ?: return)
+        }
+    }
+
+    override fun onExplanationNeeded(permissionsToExplain: List<String>) {
+        activity.get()?.let {
+            Toast.makeText(it, "Location permission needed to show your position", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    override fun onPermissionResult(granted: Boolean) {
+        if (granted) {
+            // Permissions granted, you can now access location
+        } else {
+            activity.get()?.let {
+                Toast.makeText(it, "Location permissions not granted", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
+        permissionsManager.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    }
+}
+
+
+@OptIn(MapboxExperimental::class)
+class LocationComponentActivity : AppCompatActivity(){
+    private lateinit var binding: ActivityLocationComponentBinding
+
+    private lateinit var locationProvider: LocationProvider
+
+    private var lastStyleUri = Style.DARK
+    private lateinit var locationPermissionHelper: LocationPermissionHelper
+
+    private val onIndicatorPositionChangedListener = OnIndicatorPositionChangedListener {
+        // Jump to the current indicator position
+        binding.mapView.mapboxMap.easeTo(CameraOptions.Builder().center(it).build())
+        // Set the gestures plugin's focal point to the current indicator location.
+        binding.mapView.gestures.focalPoint = binding.mapView.mapboxMap.pixelForCoordinate(it)
+    }
+
+    private val onIndicatorBearingChangedListener = OnIndicatorBearingChangedListener { bearing ->
+        binding.mapView.mapboxMap.setCamera(
+            CameraOptions.Builder()
+                .bearing(bearing)
+                .build()
+        )
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityLocationComponentBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        locationProvider = DefaultLocationProvider(this@LocationComponentActivity)
+        locationPermissionHelper = LocationPermissionHelper(WeakReference(this))
+        locationPermissionHelper.checkPermissions {
+            binding.mapView.apply {
+                mapboxMap.loadStyle(Style.STANDARD) {
+                    it.setLight(
+                        flatLight {
+                            anchor(Anchor.MAP)
+                            color(Color.YELLOW)
+                            position(
+                                radialCoordinate = 10.0,
+                                azimuthalAngle = 40.0,
+                                polarAngle = 50.0
+                            )
+                        }
+                    )
+                    // Disable scroll gesture, since we are updating the camera position based on the indicator location.
+                    gestures.scrollEnabled = false
+                    gestures.addOnMapClickListener { point ->
+                        location
+                            .isLocatedAt(point) { isPuckLocatedAtPoint ->
+                                if (isPuckLocatedAtPoint) {
+                                    Toast.makeText(context, "Clicked on location puck", Toast.LENGTH_SHORT).show()
+                                }
+                            }
+                        true
+                    }
+                    gestures.addOnMapLongClickListener { point ->
+                        location.isLocatedAt(point) { isPuckLocatedAtPoint ->
+                            if (isPuckLocatedAtPoint) {
+                                Toast.makeText(context, "Long-clicked on location puck", Toast.LENGTH_SHORT)
+                                    .show()
+                            }
+                        }
+                        true
+                    }
+                    binding.mapView.location.apply {
+                        locationProvider = DefaultLocationProvider(this@LocationComponentActivity)
+                        puckBearingEnabled = true  // Enable bearing for the location puck
+                    }
+                    (locationProvider as DefaultLocationProvider).addOnCompassCalibrationListener {
+                        Toast.makeText(context, "Compass needs to be calibrated", Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        }
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.menu_location_component, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            R.id.action_customise_location_puck_change -> {
+                toggleCustomisedPuck()
+            }
+            R.id.action_map_style_change -> {
+                toggleMapStyle()
+            }
+            R.id.action_map_projection_change -> {
+                toggleMapProjection()
+            }
+            R.id.action_component_disable -> {
+                binding.mapView.location.enabled = false
+            }
+            R.id.action_component_enabled -> {
+                binding.mapView.location.enabled = true
+            }
+            R.id.action_show_bearing -> {
+                updateBearing(true)
+            }
+            R.id.action_hide_bearing -> {
+                updateBearing(false)
+            }
+            R.id.heading -> {
+                setPuckBearing(PuckBearing.HEADING, item)
+            }
+            R.id.course -> {
+                setPuckBearing(PuckBearing.COURSE, item)
+            }
+            R.id.location_no_animation -> {
+                setLocationAnimationDuration(0, item)
+            }
+            R.id.location_1s_animation -> {
+                setLocationAnimationDuration(1000, item)
+            }
+            R.id.location_300ms_animation -> {
+                setLocationAnimationDuration(300, item)
+            }
+            R.id.action_accuracy_enabled -> {
+                toggleAccuracyRing(true, item)
+            }
+            R.id.action_accuracy_disable -> {
+                toggleAccuracyRing(false, item)
+            }
+            R.id.toggle_opacity -> {
+                togglePuckOpacity()
+            }
+            R.id.move_to_bottom_slot -> {
+                updateSlot("bottom")
+            }
+            R.id.reset_slot -> {
+                updateSlot(null)
+            }
+            else -> {
+                return super.onOptionsItemSelected(item)
+            }
+        }
+        return true
+    }
+
+    private fun updateBearing(showBearing: Boolean) {
+        binding.mapView.location.puckBearingEnabled = showBearing
+        val puck = binding.mapView.location.locationPuck
+        if (puck is LocationPuck2D) {
+            binding.mapView.location.locationPuck = createDefault2DPuck(withBearing = showBearing)
+        }
+    }
+
+    private fun setPuckBearing(bearing: PuckBearing, item: MenuItem) {
+        binding.mapView.location.puckBearing = bearing
+        item.isChecked = true
+    }
+
+    private fun setLocationAnimationDuration(duration: Long, item: MenuItem) {
+        (binding.mapView.location.getLocationProvider() as? DefaultLocationProvider)?.locationAnimatorOptions {
+            this.duration = duration
+        }
+        item.isChecked = true
+    }
+
+    private fun toggleAccuracyRing(enabled: Boolean, item: MenuItem) {
+        binding.mapView.location.showAccuracyRing = enabled
+        item.isChecked = true
+    }
+
+    private fun togglePuckOpacity() {
+        val location = binding.mapView.location
+        location.locationPuck = location.locationPuck.run {
+            when (this) {
+                is LocationPuck3D -> copy(modelOpacity = if (modelOpacity == 1.0F) 0.5F else 1.0F)
+                is LocationPuck2D -> copy(opacity = if (opacity == 1.0F) 0.5F else 1.0F)
+                else -> this
+            }
+        }
+    }
+
+    private fun updateSlot(slot: String?) {
+        binding.mapView.location.slot = slot
+    }
+
+
+    private fun toggleCustomisedPuck() {
+        binding.mapView.location.let {
+            when (it.locationPuck) {
+                is LocationPuck3D -> it.locationPuck = LocationPuck2D(
+                    topImage = ImageHolder.from(com.mapbox.maps.plugin.locationcomponent.R.drawable.mapbox_user_icon),
+                    bearingImage = ImageHolder.from(com.mapbox.maps.plugin.locationcomponent.R.drawable.mapbox_user_bearing_icon),
+                    shadowImage = ImageHolder.from(R.drawable.mapbox_user_shadow_icon), // shadow effect
+                    scaleExpression = interpolate {
+                        linear()
+                        zoom()
+                        stop {
+                            literal(0.0)
+                            literal(0.6)
+                        }
+                        stop {
+                            literal(20.0)
+                            literal(1.0)
+                        }
+                    }.toJson()
+                )
+                is LocationPuck2D -> it.locationPuck = LocationPuck3D(
+                    modelUri = "asset://sport car.glb",
+                    modelScale = listOf(10f, 10f, 10f),
+                    modelTranslation = listOf(0.1f, 0.1f, 0.1f),
+                    modelRotation = listOf(0.0f, 0.0f, 180.0f),
+                    modelCastShadows = false,
+                    modelReceiveShadows = false,
+                    modelEmissiveStrength = 1.1f
+                )
+            }
+        }
+    }
+
+    private fun toggleMapStyle() {
+        val styleUrl = if (lastStyleUri == Style.DARK) Style.LIGHT else Style.DARK
+        binding.mapView.mapboxMap.loadStyle(styleUrl) {
+            lastStyleUri = styleUrl
+        }
+    }
+
+    private fun toggleMapProjection() {
+        binding.mapView.mapboxMap.getStyle { style ->
+            style.setProjection(
+                projection(
+                    when (style.getProjection()?.name) {
+                        ProjectionName.MERCATOR -> ProjectionName.GLOBE
+                        ProjectionName.GLOBE -> ProjectionName.MERCATOR
+                        else -> ProjectionName.GLOBE
+                    }
+                )
+            )
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        locationPermissionHelper.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        binding.mapView.location.apply {
+            addOnIndicatorPositionChangedListener(onIndicatorPositionChangedListener)
+            addOnIndicatorBearingChangedListener(onIndicatorBearingChangedListener)
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        binding.mapView.location.apply {
+            removeOnIndicatorPositionChangedListener(onIndicatorPositionChangedListener)
+            removeOnIndicatorBearingChangedListener(onIndicatorBearingChangedListener)
+        }
+    }
+}
