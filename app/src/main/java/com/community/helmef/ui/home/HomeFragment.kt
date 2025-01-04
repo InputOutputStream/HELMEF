@@ -154,17 +154,6 @@ class HomeFragment : Fragment() {
 
         binding.idCardviewrecyclerSearchResults.visibility = View.GONE
 
-        setupRecyclerView()
-        fetchBoutiquesFromFirestore()
-
-        // Initialize MapView
-        mapView = binding.root.findViewById(R.id.mapView)
-
-        // Load map style
-        mapView?.getMapboxMap()?.loadStyleUri(
-            Style.MAPBOX_STREETS
-        )
-
         // Setup location permission helper
         locationPermissionHelper = LocationPermissionHelper(WeakReference(requireActivity()))
 
@@ -176,11 +165,22 @@ class HomeFragment : Fragment() {
                 userLocation = Point.fromLngLat(location.longitude, location.latitude)
                 destinationPoint = userLocation
 
-               Log.d("HomeFragment", "User location initialized: $userLocation")
+                Log.d("HomeFragment", "User location initialized: $userLocation")
 
                 setupLocationComponent()
             }
         }
+
+        setupRecyclerView()
+        fetchBoutiquesFromFirestore()
+
+        // Initialize MapView
+        mapView = binding.root.findViewById(R.id.mapView)
+
+        // Load map style
+        mapView?.getMapboxMap()?.loadStyleUri(
+            Style.MAPBOX_STREETS
+        )
 
         // Lorsqu'on clique ou focus sur la barre de recherche
         binding.searchBarHome.setOnFocusChangeListener { _, hasFocus ->
